@@ -3,6 +3,10 @@
   gap: 0.35rem;
 }
 
+.recipe-header .chip-category {
+  background: #ede5da;
+}
+
 .kicker-row {
   display: flex;
   justify-content: space-between;
