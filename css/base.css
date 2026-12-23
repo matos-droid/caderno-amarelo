@@ -10,6 +10,7 @@
   --tag-bg: #e3ddd0;
   --tag-ink: #3a342c;
   --space: clamp(0.75rem, 1.6vw, 1.25rem);
+  --page-x: clamp(1rem, 3vw, 2.5rem);
   --title: clamp(1.7rem, 3.4vw, 2.6rem);
   --body: clamp(1rem, 1.35vw, 1.15rem);
   --ingredient: clamp(0.88rem, 1.15vw, 0.98rem);
@@ -39,7 +40,7 @@ body {
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
-  padding: var(--space) clamp(1rem, 3vw, 2.5rem) calc(var(--space) * 1.2);
+  padding: var(--space) var(--page-x) calc(var(--space) * 1.2);
   gap: var(--space);
 }
 
@@ -127,8 +128,12 @@ h1 {
 }
 
 @media (max-width: 640px) {
+  :root {
+    --page-x: 0.9rem;
+  }
+
   .page {
-    padding: 0.9rem 0.9rem 1.2rem;
+    padding: 0.9rem var(--page-x) 1.2rem;
   }
 }
 

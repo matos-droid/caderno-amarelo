@@ -1,6 +1,6 @@
 .recipe-header {
   display: grid;
-  gap: 0.35rem;
+  gap: var(--space);
 }
 
 .recipe-header .chip-category {
@@ -12,7 +12,16 @@
   justify-content: space-between;
   align-items: center;
   gap: 0.75rem 1rem;
-  padding-bottom: 0.7rem;
+}
+
+body[data-recipe] .page {
+  padding-top: 8px;
+}
+
+body[data-recipe] .kicker-row {
+  margin-left: calc(-1 * var(--page-x));
+  margin-right: calc(-1 * var(--page-x));
+  padding: 0 var(--page-x) 8px;
   border-bottom: 1px solid var(--line);
 }
 
