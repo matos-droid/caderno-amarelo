@@ -7,6 +7,10 @@
 
   const recipeBody = document.querySelector(".recipe-body");
   const method = recipeBody && recipeBody.querySelector(".method");
+  const methodList = method && method.querySelector("ol");
+  if (methodList) {
+    methodList.setAttribute("role", "list");
+  }
   const notes = recipeBody && recipeBody.querySelector(":scope > .notes");
   if (method && notes) {
     const column = document.createElement("div");
@@ -21,7 +25,6 @@
 
   const result = window.RecipeClassify.classify(recipe);
   fillChips("categories", result.categories);
-  fillChips("tags", result.tags);
 
   function fillChips(id, items) {
     const root = document.getElementById(id);

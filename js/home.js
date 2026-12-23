@@ -29,6 +29,13 @@
     }, [])
   );
 
+  const filterGroups = [
+    ["Pratos principais", "Acompanhamentos", "Molhos", "Sobremesas", "Arrozes", "Massas", "Sopas e caldos", "Saladas", "Lanches"],
+    ["Carnes", "Aves", "Peixes e frutos do mar"],
+    ["Assados", "Grelhados", "Fritos", "Salteados"],
+    ["Brasileira", "Italiana", "Peruana"],
+  ];
+
   let activeCategory = "";
 
   renderFilters();
@@ -41,15 +48,40 @@
   });
 
   function renderFilters() {
-    filtersRoot.innerHTML = categories
-      .map(function (category) {
-        return (
-          '<button type="button" class="chip chip-category chip-filter" data-category="' +
-          escapeHtml(category) +
-          '" aria-pressed="false">' +
-          escapeHtml(category) +
-          "</button>"
-        );
+    const grouped = filterGroups
+      .map(function (group) {
+        return group.filter(function (category) {
+          return categories.indexOf(category) !== -1;
+        });
+      })
+      .filter(function (group) {
+        return group.length > 0;
+      });
+
+    const groupedSet = grouped.reduce(function (all, group) {
+      return all.concat(group);
+    }, []);
+    const leftovers = categories.filter(function (category) {
+      return groupedSet.indexOf(category) === -1;
+    });
+    if (leftovers.length) grouped.push(leftovers);
+
+    filtersRoot.innerHTML = grouped
+      .map(function (group, index) {
+        const chips = group
+          .map(function (category) {
+            return (
+              '<button type="button" class="chip chip-category chip-filter" data-category="' +
+              escapeHtml(category) +
+              '" aria-pressed="false">' +
+              escapeHtml(category) +
+              "</button>"
+            );
+          })
+          .join("");
+        const separator =
+          index === 0 ? "" : '<span class="filter-separator" aria-hidden="true"></span>';
+        return separator + '<div class="filter-group" role="group">' + chips + "</div>";
       })
       .join("");
 

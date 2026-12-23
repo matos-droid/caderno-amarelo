@@ -29,15 +29,10 @@
   color: var(--muted);
   font-family: ui-sans-serif, system-ui, sans-serif;
   font-size: 0.78rem;
-  font-weight: 700;
+  font-weight: 500;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   white-space: nowrap;
-}
-
-.chip-list-tags {
-  grid-column: 1 / -1;
-  justify-content: flex-start;
 }
 
 .recipe-body {
@@ -106,16 +101,68 @@ section h2 {
 }
 
 .method {
-  font-size: var(--body);
+  --method-size: clamp(1.15rem, 1.6vw, 1.35rem);
+  --step-circle: var(--method-size);
+  --step-line: calc(var(--method-size) * 1.5);
+  --step-gap: 0.55rem;
+  font-size: var(--method-size);
+  line-height: 1.5;
 }
 
 .method ol {
   margin: 0;
-  padding-left: 1.3rem;
+  padding: 0;
+  list-style: none;
+  counter-reset: method-step;
 }
 
-.method li + li {
-  margin-top: 0.75rem;
+.method ol > li {
+  position: relative;
+  padding: 0.7rem 0 0.7rem calc(var(--step-circle) + var(--step-gap));
+  border-bottom: 1px solid var(--line);
+  counter-increment: method-step;
+}
+
+.method ol > li::before,
+.method ol > li::after {
+  position: absolute;
+  left: 0;
+  top: calc(0.7rem + (var(--step-line) - var(--step-circle)) / 2);
+  width: var(--step-circle);
+  height: var(--step-circle);
+  box-sizing: border-box;
+}
+
+.method ol > li::before {
+  content: "";
+  border: 1.5px solid var(--ink);
+  border-radius: 50%;
+}
+
+.method ol > li::after {
+  content: counter(method-step);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink);
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: calc(var(--method-size) * 0.62);
+  font-weight: 600;
+  line-height: 1;
+}
+
+.method ol > li:first-child {
+  padding-top: 0;
+}
+
+.method ol > li:first-child::before,
+.method ol > li:first-child::after {
+  top: calc((var(--step-line) - var(--step-circle)) / 2);
+}
+
+.method ol > li:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
 }
 
 .method .item-note {
@@ -133,8 +180,7 @@ section h2 {
 
 .notes {
   margin: 0;
-  padding: 0.6rem 0 0 1.1rem;
-  border-top: 1px solid var(--line);
+  padding: 0 0 0 1.1rem;
   color: var(--muted);
   font-size: var(--small);
   line-height: 1.4;
@@ -159,11 +205,6 @@ section h2 {
     max-width: calc(100% - 6.5rem);
   }
 
-  .chip-list-tags {
-    justify-content: flex-start;
-    max-width: none;
-  }
-
   .recipe-body {
     grid-template-columns: 1fr;
   }
@@ -183,7 +224,26 @@ section h2 {
 }
 
 @media (min-width: 701px) and (max-height: 820px) {
-  .method li + li {
-    margin-top: 0.55rem;
+  .method ol > li {
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+  }
+
+  .method ol > li::before,
+  .method ol > li::after {
+    top: calc(0.5rem + (var(--step-line) - var(--step-circle)) / 2);
+  }
+
+  .method ol > li:first-child {
+    padding-top: 0;
+  }
+
+  .method ol > li:first-child::before,
+  .method ol > li:first-child::after {
+    top: calc((var(--step-line) - var(--step-circle)) / 2);
+  }
+
+  .method ol > li:last-child {
+    padding-bottom: 0;
   }
 }
