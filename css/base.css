@@ -48,7 +48,7 @@ body {
   align-items: center;
   gap: 0.35rem;
   margin: 0;
-  color: var(--accent);
+  color: #ff7247;
   font-family: ui-sans-serif, system-ui, sans-serif;
   font-size: 0.72rem;
   font-weight: 700;
@@ -64,9 +64,10 @@ body {
 }
 
 .back-arrow {
-  font-size: 1rem;
-  line-height: 1;
-  letter-spacing: 0;
+  display: block;
+  width: 0.95rem;
+  height: 0.95rem;
+  flex: 0 0 auto;
 }
 
 h1 {
