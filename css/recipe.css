@@ -1,8 +1,6 @@
 .recipe-header {
   display: grid;
   gap: 0.35rem;
-  border-bottom: 1px solid var(--line);
-  padding-bottom: 0.7rem;
 }
 
 .kicker-row {
@@ -17,11 +15,12 @@
   justify-content: space-between;
   align-items: baseline;
   gap: 0.75rem;
-  margin-bottom: 0.7rem;
+  margin-bottom: 1rem;
 }
 
 .ingredients-head h2 {
   margin: 0;
+  color: #ff7247;
 }
 
 .servings {
@@ -38,7 +37,7 @@
 .recipe-body {
   flex: 1;
   display: grid;
-  grid-template-columns: minmax(16rem, 0.9fr) minmax(20rem, 1.3fr);
+  grid-template-columns: minmax(16rem, 0.6fr) minmax(20rem, 1.3fr);
   gap: var(--space);
   align-items: start;
   align-content: start;
@@ -52,11 +51,15 @@
 }
 
 section h2 {
-  margin: 0 0 0.7rem;
+  margin: 0 0 1rem;
   font-family: ui-sans-serif, system-ui, sans-serif;
   font-size: 0.82rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
+}
+
+.method h2 {
+  color: #ff7247;
 }
 
 .ingredients,
@@ -80,7 +83,7 @@ section h2 {
 
 .ingredients li {
   padding: 0.32rem 0;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid #f4d1d0;
 }
 
 .ingredients li:last-child {
@@ -119,7 +122,7 @@ section h2 {
 .method ol > li {
   position: relative;
   padding: 0.7rem 0 0.7rem calc(var(--step-circle) + var(--step-gap));
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid #f4d1d0;
   counter-increment: method-step;
 }
 

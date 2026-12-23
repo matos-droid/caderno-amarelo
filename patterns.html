@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Padrões · Caderno Amarelo</title>
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/home.css" />
+    <link rel="stylesheet" href="css/recipe.css" />
+    <link rel="stylesheet" href="css/patterns.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="patterns-header">
+        <a class="back-link" href="index.html"><span class="back-arrow" aria-hidden="true">←</span> Índice</a>
+        <h1>Padrões</h1>
+        <p class="patterns-lead">Consulta de cores, textos e componentes do Caderno Amarelo.</p>
+      </header>
+
+      <section class="patterns-section">
+        <h2>Cores</h2>
+        <p class="patterns-note">As cores vivem em variáveis no CSS. Qualquer peça nova deve partir destes nomes.</p>
+        <div class="swatch-list">
+          <article class="swatch">
+            <span class="swatch-chip" style="background: var(--ink)"></span>
+            <p class="swatch-name">Ink</p>
+            <p class="swatch-value">--ink · #1c1915 · texto principal</p>
+          </article>
+          <article class="swatch">
+            <span class="swatch-chip" style="background: var(--muted)"></span>
+            <p class="swatch-name">Muted</p>
+            <p class="swatch-value">--muted · #5c564c · texto secundário</p>
+          </article>
+          <article class="swatch">
+            <span class="swatch-chip" style="background: var(--line)"></span>
+            <p class="swatch-name">Line</p>
+            <p class="swatch-value">--line · #e4ddd0 · divisórias</p>
+          </article>
+          <article class="swatch">
+            <span class="swatch-chip" style="background: var(--paper)"></span>
+            <p class="swatch-name">Paper</p>
+            <p class="swatch-value">--paper · #f7f3ea · fundo da página</p>
+          </article>
+          <article class="swatch">
+            <span class="swatch-chip" style="background: var(--card)"></span>
+            <p class="swatch-name">Card</p>
+            <p class="swatch-value">--card · #fffdf8 · fundo dos cartões</p>
+          </article>
+          <article class="swatch">
+            <span class="swatch-chip" style="background: var(--accent)"></span>
+            <p class="swatch-name">Accent</p>
+            <p class="swatch-value">--accent · #8a3b12 · link de voltar</p>
+          </article>
+          <article class="swatch">
+            <span class="swatch-chip" style="background: var(--category-bg)"></span>
+            <p class="swatch-name">Category bg</p>
+            <p class="swatch-value">--category-bg · #ead7c8 · fundo do chip</p>
+          </article>
+          <article class="swatch">
+            <span class="swatch-chip" style="background: var(--category-ink)"></span>
+            <p class="swatch-name">Category ink</p>
+            <p class="swatch-value">--category-ink · #5a2a12 · texto do chip e botão Buscar</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="patterns-section">
+        <h2>Texto</h2>
+        <p class="patterns-note">Títulos e corpo usam a serifa do caderno. Rótulos, chips e busca usam a sans do sistema.</p>
+        <div class="type-list">
+          <article class="type-sample">
+            <div class="type-legend">
+              <p class="sample-name">Title</p>
+              <p class="sample-meta">--title · h1</p>
+            </div>
+            <div class="type-specimen">
+              <h1>Caderno Amarelo</h1>
+            </div>
+          </article>
+          <article class="type-sample">
+            <div class="type-legend">
+              <p class="sample-name">Body</p>
+              <p class="sample-meta">--body · texto corrido</p>
+            </div>
+            <div class="type-specimen">
+              <p>Tempere a carne com sal e doure em azeite bem quente.</p>
+            </div>
+          </article>
+          <article class="type-sample">
+            <div class="type-legend">
+              <p class="sample-name">Subtitle</p>
+              <p class="sample-meta">.subtitle · apoio do título</p>
+            </div>
+            <div class="type-specimen">
+              <p class="subtitle">Filé e fritas à moda peruana com aji panco</p>
+            </div>
+          </article>
+          <article class="type-sample">
+            <div class="type-legend">
+              <p class="sample-name">Method</p>
+              <p class="sample-meta">.method · modo de preparo</p>
+            </div>
+            <div class="type-specimen">
+              <p class="type-method">Frite as batatas e misture ao filé. Sirva imediatamente.</p>
+            </div>
+          </article>
+          <article class="type-sample">
+            <div class="type-legend">
+              <p class="sample-name">Ingredient</p>
+              <p class="sample-meta">--ingredient · ingredientes</p>
+            </div>
+            <div class="type-specimen">
+              <p class="type-ingredient">1 kg de filé mignon em tiras</p>
+            </div>
+          </article>
+          <article class="type-sample">
+            <div class="type-legend">
+              <p class="sample-name">Small</p>
+              <p class="sample-meta">--small · observações</p>
+            </div>
+            <div class="type-specimen">
+              <p class="type-small">Lomo saltado normalmente é servido com arroz.</p>
+            </div>
+          </article>
+          <article class="type-sample">
+            <div class="type-legend">
+              <p class="sample-name">Section label</p>
+              <p class="sample-meta">h2 · seções da receita</p>
+            </div>
+            <div class="type-specimen">
+              <p class="type-section-label">Ingredientes</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="patterns-section">
+        <h2>Espaço</h2>
+        <p class="patterns-note">O espaço principal da página acompanha a largura da tela.</p>
+        <div class="space-list">
+          <article class="space-sample">
+            <p class="sample-name">Space</p>
+            <p class="sample-meta">--space · intervalo entre blocos da página</p>
+            <span class="space-bar" style="width: var(--space)"></span>
+          </article>
+          <article class="space-sample">
+            <p class="sample-name">Card radius</p>
+            <p class="sample-meta">1rem · cantos dos cartões e da lista</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="patterns-section">
+        <h2>Navegação</h2>
+        <article class="type-sample">
+          <div class="type-legend">
+            <p class="sample-name">Back link</p>
+          </div>
+          <div class="type-specimen">
+            <a class="back-link" href="index.html"><span class="back-arrow" aria-hidden="true">←</span> Receita</a>
+          </div>
+        </article>
+      </section>
+
+      <section class="patterns-section">
+        <h2>Chips</h2>
+        <div class="type-list">
+          <article class="type-sample">
+            <div class="type-legend">
+              <p class="sample-name">Category chip</p>
+              <p class="sample-meta">Categoria da receita. Na home, o mesmo chip vira filtro.</p>
+            </div>
+            <div class="type-specimen">
+              <div class="patterns-row">
+                <span class="chip chip-category">Carnes</span>
+                <span class="chip chip-category">Pratos principais</span>
+                <span class="chip chip-category">Peruana</span>
+              </div>
+            </div>
+          </article>
+          <article class="type-sample">
+            <div class="type-legend">
+              <p class="sample-name">Filter chip</p>
+              <p class="sample-meta">Filtro da home. Um grupo por tipo, ingrediente, preparo e cozinha.</p>
+            </div>
+            <div class="type-specimen">
+              <div class="chip-list chip-list-filters" aria-label="Exemplo de filtros">
+                <div class="filter-group" role="group">
+                  <button type="button" class="chip chip-category chip-filter" aria-pressed="false">Pratos principais</button>
+                  <button type="button" class="chip chip-category chip-filter" aria-pressed="true">Molhos</button>
+                </div>
+                <span class="filter-separator" aria-hidden="true"></span>
+                <div class="filter-group" role="group">
+                  <button type="button" class="chip chip-category chip-filter" aria-pressed="false">Carnes</button>
+                  <button type="button" class="chip chip-category chip-filter" aria-pressed="false">Aves</button>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="patterns-section">
+        <h2>Busca</h2>
+        <article class="type-sample">
+          <div class="type-legend">
+            <p class="sample-name">Search bar</p>
+          </div>
+          <div class="type-specimen">
+            <form class="search-bar" role="search">
+              <span class="search-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                  <circle cx="11" cy="11" r="7"></circle>
+                  <path d="M20 20l-3.5-3.5"></path>
+                </svg>
+              </span>
+              <label class="search-field">
+                <span class="visually-hidden">Buscar receita</span>
+                <input class="search" type="search" placeholder="Buscar pelo nome" autocomplete="off" />
+              </label>
+              <button class="search-submit" type="submit">Buscar</button>
+            </form>
+          </div>
+        </article>
+      </section>
+
+      <section class="patterns-section">
+        <h2>Lista</h2>
+        <article class="type-sample">
+          <div class="type-legend">
+            <p class="sample-name">Recipe list</p>
+          </div>
+          <div class="type-specimen">
+            <ul class="recipe-list">
+              <li>
+                <a href="recipes/lomo-saltado.html">
+                  <span class="recipe-name">Lomo Saltado</span>
+                  <span class="recipe-subtitle">Filé e fritas à moda peruana com aji panco</span>
+                </a>
+              </li>
+              <li>
+                <a href="recipes/molho-sugo.html">
+                  <span class="recipe-name">Molho Sugo</span>
+                </a>
+              </li>
+            </ul>
+            <p class="empty">Nenhuma receita encontrada.</p>
+          </div>
+        </article>
+      </section>
+
+      <section class="patterns-section">
+        <h2>Receita</h2>
+        <div class="type-list">
+          <article class="type-sample">
+            <div class="type-legend">
+              <p class="sample-name">Recipe header</p>
+            </div>
+            <div class="type-specimen">
+              <header class="recipe-header">
+                <div class="kicker-row">
+                  <a class="back-link" href="index.html"><span class="back-arrow" aria-hidden="true">←</span> Receita</a>
+                  <div class="chip-list" aria-label="Categorias">
+                    <span class="chip chip-category">Carnes</span>
+                    <span class="chip chip-category">Peruana</span>
+                  </div>
+                </div>
+                <div>
+                  <h1>Lomo Saltado</h1>
+                  <p class="subtitle">Filé e fritas à moda peruana com aji panco</p>
+                </div>
+              </header>
+            </div>
+          </article>
+          <article class="type-sample">
+            <div class="type-legend">
+              <p class="sample-name">Porções</p>
+            </div>
+            <div class="type-specimen">
+              <div class="ingredients-head">
+                <h2>Ingredientes</h2>
+                <p class="servings">4 porções</p>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="recipe-body-demo">
+          <section class="ingredients">
+            <div class="ingredients-head">
+              <h2>Ingredientes</h2>
+              <p class="servings">4 porções</p>
+            </div>
+            <ul>
+              <li>1 kg de filé mignon em tiras</li>
+              <li>1 cebola em pétalas</li>
+              <li>Aji panco a gosto</li>
+            </ul>
+            <h3 class="ingredients-subtitle">Para a calda:</h3>
+            <ul>
+              <li>Morangos picados</li>
+              <li>Geleia de morango</li>
+            </ul>
+          </section>
+
+          <div class="method-column">
+            <section class="method">
+              <h2>Modo de preparo</h2>
+              <ol>
+                <li>
+                  Tempere a carne com sal. Doure em azeite bem quente.
+                  <ul class="item-note">
+                    <li>Doure em partes para não soltar suco demais.</li>
+                  </ul>
+                </li>
+                <li>Devolva a carne à panela e finalize com coentro.</li>
+                <li>Misture as batatas ao filé e sirva imediatamente.</li>
+              </ol>
+            </section>
+            <ul class="notes">
+              <li>Lomo saltado normalmente é servido com arroz.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

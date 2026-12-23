@@ -16,7 +16,7 @@
   gap: 0.55rem;
   width: 100%;
   padding: 0.35rem 0.35rem 0.35rem 0.95rem;
-  border: 1.5px solid var(--ink);
+  border: 1px solid var(--line);
   border-radius: 999px;
   background: var(--card);
 }
@@ -45,7 +45,7 @@
 
 .search::placeholder {
   color: var(--muted);
-  font-weight: 600;
+  font-weight: 400;
 }
 
 .search:focus {
@@ -65,7 +65,7 @@
   color: var(--card);
   font-family: ui-sans-serif, system-ui, sans-serif;
   font-size: 0.92rem;
-  font-weight: 700;
+  font-weight: 400;
   cursor: pointer;
 }
 

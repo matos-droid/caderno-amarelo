@@ -1,0 +1,232 @@
+.patterns-header {
+  display: grid;
+  gap: 0.35rem;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 0.7rem;
+}
+
+.patterns-lead {
+  margin: 0.35rem 0 0;
+  color: var(--muted);
+  font-size: var(--small);
+}
+
+.patterns-section {
+  display: grid;
+  gap: 0.85rem;
+  padding-bottom: 2rem;
+}
+
+.patterns-section > h2 {
+  margin: 0;
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.82rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.patterns-note {
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--small);
+}
+
+.swatch-list,
+.type-list,
+.space-list,
+.component-list {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.swatch-list {
+  grid-template-columns: repeat(auto-fill, minmax(11.5rem, 1fr));
+}
+
+.swatch,
+.type-sample,
+.space-sample,
+.component-card {
+  background: var(--card);
+  border-radius: 1rem;
+  padding: 0.9rem 1rem;
+}
+
+.swatch-chip {
+  display: block;
+  height: 3.2rem;
+  border-radius: 0.7rem;
+  border: 1px solid var(--line);
+  margin-bottom: 0.65rem;
+}
+
+.swatch-name,
+.sample-name,
+.component-name {
+  margin: 0;
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.swatch-value,
+.component-use {
+  margin: 0.2rem 0 0;
+  color: var(--muted);
+  font-size: var(--small);
+}
+
+.sample-meta {
+  margin: 0.2rem 0 0;
+  color: var(--muted);
+  font-size: 0.68rem;
+  line-height: 1.35;
+}
+
+.type-sample {
+  display: grid;
+  grid-template-columns: 10.5rem minmax(0, 1fr);
+  gap: 0.85rem 1.15rem;
+  align-items: center;
+}
+
+.type-legend {
+  border-right: 1px solid var(--line);
+  padding-right: 1rem;
+}
+
+.type-specimen p,
+.type-specimen h1 {
+  margin: 0;
+}
+
+.type-sample .type-specimen > .subtitle {
+  margin: 0;
+}
+
+.type-specimen .search-bar,
+.type-specimen .recipe-list,
+.type-specimen .recipe-header,
+.type-specimen .ingredients-head {
+  width: 100%;
+}
+
+.type-specimen .recipe-list {
+  border: 1px solid var(--line);
+}
+
+.type-specimen .ingredients-head {
+  margin-bottom: 0;
+}
+
+.type-specimen .chip-list,
+.type-specimen .chip-list-filters {
+  justify-content: flex-start;
+  margin-top: 0;
+}
+
+.type-specimen .empty {
+  margin: 0.7rem 0 0;
+}
+
+@media (max-width: 640px) {
+  .type-specimen .chip-list-filters {
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 640px) {
+  .type-sample {
+    grid-template-columns: 1fr;
+    align-items: start;
+  }
+
+  .type-legend {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+    padding-right: 0;
+    padding-bottom: 0.65rem;
+  }
+}
+
+.type-method {
+  margin: 0;
+  font-size: clamp(1.15rem, 1.6vw, 1.35rem);
+  line-height: 1.5;
+}
+
+.type-ingredient {
+  margin: 0;
+  font-size: var(--ingredient);
+  line-height: 1.4;
+}
+
+.type-small {
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--small);
+}
+
+.type-section-label {
+  margin: 0;
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.82rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.component-card .chip-list,
+.component-card .chip-list-filters {
+  justify-content: flex-start;
+  margin-top: 0;
+}
+
+@media (max-width: 640px) {
+  .component-card .chip-list-filters {
+    align-items: flex-start;
+  }
+}
+
+.space-bar {
+  display: block;
+  height: 0.7rem;
+  background: var(--category-bg);
+  border-radius: 999px;
+  margin-top: 0.55rem;
+}
+
+.component-card {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.component-demo {
+  display: grid;
+  gap: 0.7rem;
+}
+
+.component-demo .chip-list {
+  justify-content: flex-start;
+}
+
+.patterns-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.recipe-body-demo {
+  display: grid;
+  grid-template-columns: minmax(16rem, 0.6fr) minmax(20rem, 1.3fr);
+  gap: var(--space);
+  align-items: start;
+}
+
+@media (max-width: 700px) {
+  .recipe-body-demo {
+    grid-template-columns: 1fr;
+  }
+}
