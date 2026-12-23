@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Molho Sugo · Caderno de Receitas</title>
+    <link rel="stylesheet" href="../css/base.css" />
+    <link rel="stylesheet" href="../css/recipe.css" />
+  </head>
+  <body data-recipe="molho-sugo">
+    <article class="page">
+      <header class="recipe-header">
+        <div class="kicker-row">
+          <a class="back-link" href="../index.html"><span class="back-arrow" aria-hidden="true">←</span> Receita</a>
+          <div id="categories" class="chip-list" aria-label="Categorias"></div>
+        </div>
+        <div>
+          <h1>Molho Sugo</h1>
+        </div>
+      </header>
+
+      <div class="recipe-body">
+        <section class="ingredients">
+          <div class="ingredients-head">
+            <h2>Ingredientes</h2>
+            <p class="servings">4 porções</p>
+          </div>
+          <ul>
+            <li>06 tomates bem maduros</li>
+            <li>01 lata de tomates pelados</li>
+            <li>04 dentes de alho</li>
+            <li>01 cebola grande</li>
+            <li>Manjericão fresco a gosto</li>
+            <li>Sal e pimenta do reino a gosto</li>
+            <li>Pitada de açúcar</li>
+          </ul>
+        </section>
+
+        <section class="method">
+          <h2>Modo de preparo</h2>
+          <ol>
+            <li>Refogue a cebola e os tomates picados grosseiramente (em cubos grandes).</li>
+            <li>Deixe cozinhar bastante e adicione açúcar, caso esteja ácido.</li>
+            <li>Leve o refogado e o tomate pelado, juntamente com o manjericão ao liquidificador e bata até que fique homogêneo.</li>
+            <li>Retorne à panela e deixe cozinhar até que adquira um tom mais vermelho e corrija o tempero.</li>
+          </ol>
+        </section>
+
+        <div id="tags" class="chip-list chip-list-tags" aria-label="Tags"></div>
+      </div>
+    </article>
+
+    <script src="../js/recipes.js"></script>
+    <script>
+      window.RECIPE = (window.RECIPES || []).find(function (recipe) {
+        return recipe.slug === document.body.getAttribute("data-recipe");
+      });
+    </script>
+    <script src="../js/classify.js"></script>
+    <script src="../js/recipe-page.js"></script>
+  </body>
+</html>

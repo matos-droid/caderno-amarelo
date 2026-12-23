@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Molho Pesto · Caderno de Receitas</title>
+    <link rel="stylesheet" href="../css/base.css" />
+    <link rel="stylesheet" href="../css/recipe.css" />
+  </head>
+  <body data-recipe="molho-pesto">
+    <article class="page">
+      <header class="recipe-header">
+        <div class="kicker-row">
+          <a class="back-link" href="../index.html"><span class="back-arrow" aria-hidden="true">←</span> Receita</a>
+          <div id="categories" class="chip-list" aria-label="Categorias"></div>
+        </div>
+        <div>
+          <h1>Molho Pesto</h1>
+        </div>
+      </header>
+
+      <div class="recipe-body">
+        <section class="ingredients">
+          <div class="ingredients-head">
+            <h2>Ingredientes</h2>
+            <p class="servings">8 porções</p>
+          </div>
+          <ul>
+            <li>01 molho de manjericão</li>
+            <li>01 colher (sopa) de nozes</li>
+            <li>02 colheres (sopa) de queijo parmesão ralado</li>
+            <li>02 dentes de alho picados</li>
+            <li>100 ml de azeite extra virgem</li>
+            <li>Sal e pimenta-do-reino a gosto</li>
+          </ul>
+        </section>
+
+        <section class="method">
+          <h2>Modo de preparo</h2>
+          <ol>
+            <li>Processe as nozes e reserve-as.</li>
+            <li>Em um liquidificador, bata todos os ingredientes e adicione as nozes no final.</li>
+          </ol>
+        </section>
+
+        <div id="tags" class="chip-list chip-list-tags" aria-label="Tags"></div>
+      </div>
+    </article>
+
+    <script src="../js/recipes.js"></script>
+    <script>
+      window.RECIPE = (window.RECIPES || []).find(function (recipe) {
+        return recipe.slug === document.body.getAttribute("data-recipe");
+      });
+    </script>
+    <script src="../js/classify.js"></script>
+    <script src="../js/recipe-page.js"></script>
+  </body>
+</html>

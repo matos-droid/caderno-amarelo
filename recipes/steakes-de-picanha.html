@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Steakes de Picanha · Caderno de Receitas</title>
+    <link rel="stylesheet" href="../css/base.css" />
+    <link rel="stylesheet" href="../css/recipe.css" />
+  </head>
+  <body data-recipe="steakes-de-picanha">
+    <article class="page">
+      <header class="recipe-header">
+        <div class="kicker-row">
+          <a class="back-link" href="../index.html"><span class="back-arrow" aria-hidden="true">←</span> Receita</a>
+          <div id="categories" class="chip-list" aria-label="Categorias"></div>
+        </div>
+        <div>
+          <h1>Steakes de Picanha</h1>
+        </div>
+      </header>
+
+      <div class="recipe-body">
+        <section class="ingredients">
+          <div class="ingredients-head">
+            <h2>Ingredientes</h2>
+            <p class="servings">4 porções</p>
+          </div>
+          <ul>
+            <li>04 steakes de picanha, com aproximadamente 200 g cada</li>
+            <li>01 colher (sopa) de manteiga ou um fio de óleo</li>
+            <li>Sal e pimenta-do-reino a gosto</li>
+          </ul>
+        </section>
+
+        <section class="method">
+          <h2>Modo de preparo</h2>
+          <ol>
+            <li>Tempere a picanha pouco antes de grelhar.</li>
+            <li>Em uma frigideira, aqueça bem a manteiga ou óleo, até que adquira um tom dourado. Disponha os steakes. Não os vire até que o suco da carne venha à superfície da carne. Deixe atingir o ponto desejado.</li>
+          </ol>
+        </section>
+
+        <ul class="notes">
+          <li>A manteiga é mais saborosa, porém provoca mais fumaça que o óleo.</li>
+          <li>Peso ideal p/ picanha 1,5kg (acima disso provavelmente terá outras carnes no corte).</li>
+          <li>A gordura deve estar branca (animal novo).</li>
+        </ul>
+        <div id="tags" class="chip-list chip-list-tags" aria-label="Tags"></div>
+      </div>
+    </article>
+
+    <script src="../js/recipes.js"></script>
+    <script>
+      window.RECIPE = (window.RECIPES || []).find(function (recipe) {
+        return recipe.slug === document.body.getAttribute("data-recipe");
+      });
+    </script>
+    <script src="../js/classify.js"></script>
+    <script src="../js/recipe-page.js"></script>
+  </body>
+</html>

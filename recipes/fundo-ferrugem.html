@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fundo Ferrugem · Caderno de Receitas</title>
+    <link rel="stylesheet" href="../css/base.css" />
+    <link rel="stylesheet" href="../css/recipe.css" />
+  </head>
+  <body data-recipe="fundo-ferrugem">
+    <article class="page">
+      <header class="recipe-header">
+        <div class="kicker-row">
+          <a class="back-link" href="../index.html"><span class="back-arrow" aria-hidden="true">←</span> Receita</a>
+          <div id="categories" class="chip-list" aria-label="Categorias"></div>
+        </div>
+        <div>
+          <h1>Fundo Ferrugem</h1>
+        </div>
+      </header>
+
+      <div class="recipe-body">
+        <section class="ingredients">
+          <div class="ingredients-head">
+            <h2>Ingredientes</h2>
+
+          </div>
+          <ul>
+            <li>200 g de aparas de carne</li>
+            <li>01 colher (sopa) de óleo</li>
+            <li>½ cenoura</li>
+            <li>½ cebola</li>
+            <li>02 talos de salsão</li>
+            <li>01 folha de louro</li>
+            <li>01 colher (sopa) de extrato de tomate</li>
+            <li>100 ml de vinho tinto seco (exceto se o fundo ferrugem for para molho madeira)</li>
+            <li>Ervas a gosto</li>
+            <li>Água ou fundo de legumes</li>
+          </ul>
+        </section>
+
+        <section class="method">
+          <h2>Modo de preparo</h2>
+          <ol>
+            <li>Doure bem a carne em óleo. Acrescente o extrato de tomate, o vinho tinto (se for o caso) e os legumes. Deixe dourar bem.</li>
+            <li>Adicione o fundo de legumes ou água, as ervas e o louro e deixe ferver. Retire as impurezas durante toda a cocção com uma escumadeira. Coe e reserve.</li>
+          </ol>
+        </section>
+
+        <ul class="notes">
+          <li>O fundo deve cozinhar até que os legumes percam cor e textura.</li>
+        </ul>
+        <div id="tags" class="chip-list chip-list-tags" aria-label="Tags"></div>
+      </div>
+    </article>
+
+    <script src="../js/recipes.js"></script>
+    <script>
+      window.RECIPE = (window.RECIPES || []).find(function (recipe) {
+        return recipe.slug === document.body.getAttribute("data-recipe");
+      });
+    </script>
+    <script src="../js/classify.js"></script>
+    <script src="../js/recipe-page.js"></script>
+  </body>
+</html>

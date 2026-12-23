@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Roux (Rú) · Caderno de Receitas</title>
+    <link rel="stylesheet" href="../css/base.css" />
+    <link rel="stylesheet" href="../css/recipe.css" />
+  </head>
+  <body data-recipe="roux">
+    <article class="page">
+      <header class="recipe-header">
+        <div class="kicker-row">
+          <a class="back-link" href="../index.html"><span class="back-arrow" aria-hidden="true">←</span> Receita</a>
+          <div id="categories" class="chip-list" aria-label="Categorias"></div>
+        </div>
+        <div>
+          <h1>Roux (Rú)</h1>
+        </div>
+      </header>
+
+      <div class="recipe-body">
+        <section class="ingredients">
+          <div class="ingredients-head">
+            <h2>Ingredientes</h2>
+          </div>
+          <ul>
+            <li>50 g de manteiga</li>
+            <li>50 g de farinha de trigo</li>
+          </ul>
+        </section>
+
+        <section class="method">
+          <h2>Modo de preparo</h2>
+          <ol>
+            <li>Derreta a manteiga em fogo baixo, sem deixar ferver.</li>
+            <li>Junte a farinha de uma vez e mexa com fouet ou colher de pau até formar uma pasta lisa, sem grumos.</li>
+            <li>Continue mexendo até o ponto desejado: branco, cerca de 2 minutos, ainda claro; dourado, cerca de 5 minutos, amarelado; escuro, cerca de 10 minutos, cor de castanha e cheiro de biscoito.</li>
+          </ol>
+        </section>
+
+        <ul class="notes">
+          <li>Use o roux branco em molhos brancos, o dourado em molhos de tomate ou velouté e o escuro em molhos de carne. Quanto mais claro, maior o poder de engrossar. Para não empelotar, misture roux quente com líquido frio, ou roux frio com líquido quente.</li>
+        </ul>
+        <div id="tags" class="chip-list chip-list-tags" aria-label="Tags"></div>
+      </div>
+    </article>
+
+    <script src="../js/recipes.js"></script>
+    <script>
+      window.RECIPE = (window.RECIPES || []).find(function (recipe) {
+        return recipe.slug === document.body.getAttribute("data-recipe");
+      });
+    </script>
+    <script src="../js/classify.js"></script>
+    <script src="../js/recipe-page.js"></script>
+  </body>
+</html>

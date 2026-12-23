@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Feijão Pagão · Caderno de Receitas</title>
+    <link rel="stylesheet" href="../css/base.css" />
+    <link rel="stylesheet" href="../css/recipe.css" />
+  </head>
+  <body data-recipe="feijao-pagao">
+    <article class="page">
+      <header class="recipe-header">
+        <div class="kicker-row">
+          <a class="back-link" href="../index.html"><span class="back-arrow" aria-hidden="true">←</span> Receita</a>
+          <div id="categories" class="chip-list" aria-label="Categorias"></div>
+        </div>
+        <div>
+          <h1>Feijão Pagão</h1>
+          <p class="subtitle">Refogado com bacon e linguiça</p>
+        </div>
+      </header>
+
+      <div class="recipe-body">
+        <section class="ingredients">
+          <div class="ingredients-head">
+            <h2>Ingredientes</h2>
+            <p class="servings">4 porções</p>
+          </div>
+          <ul>
+            <li>300 g de feijão carioquinha ou preto (previamente de molho em água fria)</li>
+            <li>50 g de bacon</li>
+            <li>50 g de linguiça defumada</li>
+            <li>01 folha de louro</li>
+            <li>Cebolinha a gosto</li>
+            <li>Alho e sal a gosto</li>
+            <li>Molho de pimenta vermelha a gosto (sugestão: 2 ou 3 gotas)</li>
+            <li>Água (varia de acordo com o tamanho da panela)</li>
+          </ul>
+        </section>
+
+        <section class="method">
+          <h2>Modo de preparo</h2>
+          <ol>
+            <li>Retire a água do feijão, descarte e reserve.</li>
+            <li>Em uma panela de pressão, coloque o feijão para cozinhar com água, pele de bacon e folha de louro até a marca limite da panela (em uma panela pequena, isso deve ser o equivalente a 4-5 cm de água acima do feijão). Deve ser 2 dedos, em fogo alto. Deixe cozinhar 10 minutos a partir do momento em que iniciar a pressão. Reserve.</li>
+            <li>Em outra panela, refogue alho, bacon e linguiça calabresa ou outra defumada. Adicione o feijão, a folha de louro, sal e pimenta. Some a água do cozimento do feijão e deixe apurar.</li>
+            <li>Corrija o sal. Se desejar, acrescente molho de pimenta e finalize com cebolinha verde.</li>
+          </ol>
+        </section>
+
+        <ul class="notes">
+          <li>Deixe o feijão de molho na água (geladeira) da noite pro dia. Descartar a água.</li>
+        </ul>
+        <div id="tags" class="chip-list chip-list-tags" aria-label="Tags"></div>
+      </div>
+    </article>
+
+    <script src="../js/recipes.js"></script>
+    <script>
+      window.RECIPE = (window.RECIPES || []).find(function (recipe) {
+        return recipe.slug === document.body.getAttribute("data-recipe");
+      });
+    </script>
+    <script src="../js/classify.js"></script>
+    <script src="../js/recipe-page.js"></script>
+  </body>
+</html>

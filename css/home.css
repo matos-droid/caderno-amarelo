@@ -1,0 +1,147 @@
+.home-header {
+  display: grid;
+  gap: 0.7rem;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 1.15rem;
+}
+
+.home-header h1 {
+  margin-top: 0.15rem;
+  text-align: center;
+}
+
+.search-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  width: 100%;
+  padding: 0.35rem 0.35rem 0.35rem 0.95rem;
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  background: var(--card);
+}
+
+.search-icon {
+  display: flex;
+  color: var(--ink);
+  flex: 0 0 auto;
+}
+
+.search-field {
+  flex: 1;
+  min-width: 0;
+}
+
+.search {
+  width: 100%;
+  padding: 0.55rem 0.2rem;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.search::placeholder {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.search:focus {
+  outline: none;
+}
+
+.search-bar:focus-within {
+  border-color: var(--accent);
+}
+
+.search-submit {
+  flex: 0 0 auto;
+  padding: 0.55rem 1.05rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--category-ink);
+  color: var(--card);
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.search-submit:hover,
+.search-submit:focus-visible {
+  background: var(--ink);
+}
+
+.search::-webkit-search-decoration,
+.search::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+}
+
+.chip-list-filters {
+  justify-content: center;
+  margin-top: 0.85rem;
+}
+
+.chip-filter {
+  cursor: pointer;
+}
+
+.chip-filter[aria-pressed="true"] {
+  background: var(--category-ink);
+  color: var(--card);
+}
+
+.recipe-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  background: var(--card);
+  border-radius: 1rem;
+  overflow: hidden;
+}
+
+.recipe-list a {
+  display: flex;
+  align-items: baseline;
+  gap: 0.55rem;
+  padding: 0.8rem 1.1rem;
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.recipe-list li:last-child a {
+  border-bottom: 0;
+}
+
+.recipe-list a:hover,
+.recipe-list a:focus-visible {
+  background: #f3eee3;
+}
+
+.recipe-name {
+  flex: 0 0 auto;
+  color: var(--ink);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.recipe-subtitle {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 0.92rem;
+  font-weight: 400;
+  line-height: 1.3;
+  text-overflow: ellipsis;
+}
+
+.empty {
+  margin: 0;
+  color: var(--muted);
+}

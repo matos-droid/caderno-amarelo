@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pudim de Leite Condensado · Caderno de Receitas</title>
+    <link rel="stylesheet" href="../css/base.css" />
+    <link rel="stylesheet" href="../css/recipe.css" />
+  </head>
+  <body data-recipe="pudim-de-leite-condensado">
+    <article class="page">
+      <header class="recipe-header">
+        <div class="kicker-row">
+          <a class="back-link" href="../index.html"><span class="back-arrow" aria-hidden="true">←</span> Receita</a>
+          <div id="categories" class="chip-list" aria-label="Categorias"></div>
+        </div>
+        <div>
+          <h1>Pudim de Leite Condensado</h1>
+        </div>
+      </header>
+
+      <div class="recipe-body">
+        <section class="ingredients">
+          <div class="ingredients-head">
+            <h2>Ingredientes</h2>
+            <p class="servings">8 porções</p>
+          </div>
+          <ul>
+            <li>02 latas de leite condensado</li>
+            <li>02 medidas da lata de leite</li>
+            <li>04 ovos</li>
+            <li>200 g de açúcar</li>
+            <li>Água que baste</li>
+          </ul>
+        </section>
+
+        <section class="method">
+          <h2>Modo de preparo</h2>
+          <ol>
+            <li>Faça uma calda com água e açúcar, despeje na forma para pudim e deixe esfriar.</li>
+            <li>Bata todos os outros ingredientes ou misture até ficar homogêneo. Despeje esta mistura na forma e asse em banho-maria.</li>
+          </ol>
+        </section>
+
+        <ul class="notes">
+          <li>Para evitar que a água ferva, e agite em demasia a forma de pudim, coloque um papel toalha na água do banho-maria. Isso evita que a agitação forme muitas bolhas na massa do doce. Asse a 200°C no forno.</li>
+        </ul>
+        <div id="tags" class="chip-list chip-list-tags" aria-label="Tags"></div>
+      </div>
+    </article>
+
+    <script src="../js/recipes.js"></script>
+    <script>
+      window.RECIPE = (window.RECIPES || []).find(function (recipe) {
+        return recipe.slug === document.body.getAttribute("data-recipe");
+      });
+    </script>
+    <script src="../js/classify.js"></script>
+    <script src="../js/recipe-page.js"></script>
+  </body>
+</html>

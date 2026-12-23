@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Frango Assado com Ervas · Caderno de Receitas</title>
+    <link rel="stylesheet" href="../css/base.css" />
+    <link rel="stylesheet" href="../css/recipe.css" />
+  </head>
+  <body data-recipe="frango-assado-com-ervas">
+    <article class="page">
+      <header class="recipe-header">
+        <div class="kicker-row">
+          <a class="back-link" href="../index.html"><span class="back-arrow" aria-hidden="true">←</span> Receita</a>
+          <div id="categories" class="chip-list" aria-label="Categorias"></div>
+        </div>
+        <div>
+          <h1>Frango Assado com Ervas</h1>
+        </div>
+      </header>
+
+      <div class="recipe-body">
+        <section class="ingredients">
+          <div class="ingredients-head">
+            <h2>Ingredientes</h2>
+            <p class="servings">6 porções</p>
+          </div>
+          <ul>
+            <li>01 frango médio</li>
+            <li>Ervas frescas diversas (tomilho, manjericão, alecrim, sálvia) a gosto</li>
+            <li>Ervas secas (orégano, manjerona) a gosto</li>
+            <li>Alho, sal, limão, vinagre e pimenta-do-reino a gosto</li>
+            <li>Vinagre que baste</li>
+            <li>Quanto baste de óleo</li>
+          </ul>
+        </section>
+
+        <section class="method">
+          <h2>Modo de preparo</h2>
+          <ol>
+            <li>
+              Limpe e lave bem o frango com vinagre. Tempere o frango com ervas secas, limão, sal e pimenta-do-reino e alho triturado. Jogue o alho depois, para ele não queimar.
+              <ul class="item-note">
+                <li>Caso queira, substitua os temperos acima por pasta de alho pronta, limão e ervas secas.</li>
+              </ul>
+            </li>
+            <li>Em uma panela grande, tabuleiro ou braseiro, coloque o óleo. Doure o frango dos dois lados e leve ao forno pré-aquecido a 220°C.</li>
+            <li>Coloque fundo de frango, cerveja ou água quente no fundo da assadeira e vá regando o frango.</li>
+            <li>Deixe assando por aproximadamente 40 minutos.</li>
+          </ol>
+        </section>
+
+        <ul class="notes">
+          <li>Molhe o frango com a colher caso comece a ressecar.</li>
+        </ul>
+        <div id="tags" class="chip-list chip-list-tags" aria-label="Tags"></div>
+      </div>
+    </article>
+
+    <script src="../js/recipes.js"></script>
+    <script>
+      window.RECIPE = (window.RECIPES || []).find(function (recipe) {
+        return recipe.slug === document.body.getAttribute("data-recipe");
+      });
+    </script>
+    <script src="../js/classify.js"></script>
+    <script src="../js/recipe-page.js"></script>
+  </body>
+</html>

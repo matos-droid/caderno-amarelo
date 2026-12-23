@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Taça Napolitana · Caderno de Receitas</title>
+    <link rel="stylesheet" href="../css/base.css" />
+    <link rel="stylesheet" href="../css/recipe.css" />
+  </head>
+  <body data-recipe="taca-napolitana">
+    <article class="page">
+      <header class="recipe-header">
+        <div class="kicker-row">
+          <a class="back-link" href="../index.html"><span class="back-arrow" aria-hidden="true">←</span> Receita</a>
+          <div id="categories" class="chip-list" aria-label="Categorias"></div>
+        </div>
+        <div>
+          <h1>Taça Napolitana</h1>
+        </div>
+      </header>
+
+      <div class="recipe-body">
+        <section class="ingredients">
+          <div class="ingredients-head">
+            <h2>Ingredientes</h2>
+            <p class="servings">4 porções</p>
+          </div>
+          <ul>
+            <li>250 g de chocolate meio amargo</li>
+            <li>04 gemas</li>
+            <li>03 claras</li>
+            <li>¼ de xícara (chá) de açúcar refinado</li>
+            <li>100 ml de creme de leite de caixinha</li>
+            <li>02 colheres (sopa) de manteiga</li>
+            <li>Para o creme de mascarpone: 03 gemas peneiradas</li>
+            <li>400 g de mascarpone</li>
+            <li>03 claras batidas em neve</li>
+            <li>150 g de açúcar</li>
+          </ul>
+          <h3 class="ingredients-subtitle">Para a calda de morangos:</h3>
+          <ul>
+            <li>01 bandeja de morangos picados em cubos</li>
+            <li>Quanto baste de açúcar (se necessário)</li>
+            <li>50 ml de vodka para flambar</li>
+            <li>02 colheres (sopa) de geleia de morango</li>
+          </ul>
+        </section>
+
+        <section class="method">
+          <h2>Modo de preparo</h2>
+          <ol>
+            <li>Mousse: bata as gemas com o açúcar até que adquiram a cor creme (de sorvete de creme). Reserve. Bata as claras em ponto de neve. Reserve. Derreta o chocolate com a manteiga e o creme de leite em micro-ondas, de 30 em 30 segundos, mexendo, até que se homogeneíze por completo. Incorpore, delicadamente, o chocolate com as claras em neve e leve para gelar, por, no mínimo 04 horas.</li>
+            <li>Creme: numa batedeira bata as gemas com açúcar até obter um creme esbranquiçado. Acrescente o mascarpone e bata mais um pouco. Desligue a batedeira e incorpore levemente (no creme) as claras batidas em ponto de neve. Reserve em geladeira.</li>
+            <li>Calda: leve ao fogo os morangos e a geleia. Quando começar a ferver, acrescente a vodka. Deixe que o álcool evapore e prove. Se necessário, acrescente mais açúcar.</li>
+            <li>Montagem: disponha a mousse de chocolate no fundo da taça e, quando estiver “firme”, coloque o creme de mascarpone por cima. Mantenha em geladeira para adquirir consistência e finalize com a calda de morangos.</li>
+          </ol>
+        </section>
+
+        <div id="tags" class="chip-list chip-list-tags" aria-label="Tags"></div>
+      </div>
+    </article>
+
+    <script src="../js/recipes.js"></script>
+    <script>
+      window.RECIPE = (window.RECIPES || []).find(function (recipe) {
+        return recipe.slug === document.body.getAttribute("data-recipe");
+      });
+    </script>
+    <script src="../js/classify.js"></script>
+    <script src="../js/recipe-page.js"></script>
+  </body>
+</html>
