@@ -3,16 +3,14 @@
   gap: var(--space);
 }
 
+.recipe-header .back-link {
+  color: var(--accent);
+}
+
 .recipe-header .chip-category {
-  padding: 0.14rem 0.42rem;
-  border: 0;
-  border-radius: 999px;
-  background: #ede5da;
-  color: var(--category-ink);
-  font-family: ui-sans-serif, system-ui, sans-serif;
-  font-size: 0.62rem;
-  font-weight: 700;
-  letter-spacing: 0.05em;
+  border-radius: 0;
+  background: transparent;
+  color: var(--accent);
 }
 
 .kicker-row {
