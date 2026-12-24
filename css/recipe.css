@@ -41,7 +41,7 @@ body[data-recipe] .kicker-row {
 
 .ingredients-head h2 {
   margin: 0;
-  color: #ff7247;
+  color: var(--accent);
 }
 
 .servings {
@@ -80,7 +80,7 @@ section h2 {
 }
 
 .method h2 {
-  color: #ff7247;
+  color: var(--accent);
 }
 
 .ingredients,
