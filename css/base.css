@@ -2,11 +2,12 @@
   --ink: #1c1915;
   --muted: #5c564c;
   --line: #e4ddd0;
-  --paper: #f7f3ea;
+  --paper: #f9f2e2;
   --card: #fffdf8;
-  --accent: #8a3b12;
+  --accent: #501303;
+  --search: #efe8d9;
   --category-bg: #ead7c8;
-  --category-ink: #5a2a12;
+  --category-ink: #501303;
   --tag-bg: #e3ddd0;
   --tag-ink: #3a342c;
   --space: clamp(0.75rem, 1.6vw, 1.25rem);
@@ -92,25 +93,23 @@ h1 {
 
 .chip {
   display: inline-block;
-  padding: 0.14rem 0.42rem;
-  border: 0;
-  border-radius: 999px;
-  font-family: ui-sans-serif, system-ui, sans-serif;
-  font-size: 0.62rem;
-  font-weight: 700;
-  letter-spacing: 0.05em;
+  padding: 0.18rem 0.42rem;
+  border: 1px solid var(--accent);
+  border-radius: 0.18rem;
+  background: transparent;
+  color: var(--accent);
+  font-family: "IBM Plex Sans Condensed", ui-sans-serif, system-ui, sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
   line-height: 1.3;
   text-transform: uppercase;
 }
 
-.chip-category {
-  background: var(--category-bg);
-  color: var(--category-ink);
-}
-
+.chip-category,
 .chip-tag {
-  background: var(--tag-bg);
-  color: var(--tag-ink);
+  background: transparent;
+  color: var(--accent);
 }
 
 .visually-hidden {

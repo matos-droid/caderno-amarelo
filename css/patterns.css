@@ -102,6 +102,10 @@
   margin: 0;
 }
 
+.type-specimen .home-title {
+  margin-top: 0;
+}
+
 .type-sample .type-specimen > .subtitle {
   margin: 0;
 }
