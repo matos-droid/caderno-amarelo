@@ -103,7 +103,8 @@
 }
 
 .type-specimen .home-title {
-  margin-top: 0;
+  margin: 0;
+  padding: 48px 0;
 }
 
 .type-sample .type-specimen > .subtitle {
@@ -115,6 +116,10 @@
 .type-specimen .recipe-header,
 .type-specimen .ingredients-head {
   width: 100%;
+}
+
+.type-specimen .search-bar {
+  max-width: 650px;
 }
 
 .type-specimen .recipe-list {

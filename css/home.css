@@ -1,11 +1,17 @@
+body.home .page {
+  padding-top: 0;
+}
+
 .home-header {
   display: grid;
   gap: 0.85rem;
+  margin-left: calc(-1 * var(--page-x));
+  margin-right: calc(-1 * var(--page-x));
 }
 
 .home-title {
-  margin-top: 0.15rem;
-  padding-bottom: 0.85rem;
+  margin: 0;
+  padding: 48px var(--page-x);
   border-bottom: 1px solid var(--accent);
   color: var(--accent);
   font-family: "Poller One", "Iowan Old Style", Palatino, Georgia, serif;
@@ -21,7 +27,9 @@
   display: flex;
   align-items: center;
   gap: 0.55rem;
-  width: 100%;
+  width: calc(100% - 2 * var(--page-x));
+  max-width: 650px;
+  margin-inline: auto;
   padding: 0.35rem 0.35rem 0.35rem 0.95rem;
   border: 0;
   border-radius: 999px;
@@ -90,6 +98,7 @@
   justify-content: center;
   align-items: center;
   margin-top: 0.85rem;
+  padding-inline: var(--page-x);
   gap: 0.45rem 0.55rem;
 }
 
@@ -120,6 +129,7 @@
 }
 
 .chip-filter {
+  border-radius: 0;
   cursor: pointer;
 }
 
