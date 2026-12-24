@@ -1,6 +1,18 @@
 .recipe-header {
   display: grid;
-  gap: 0.35rem;
+  gap: var(--space);
+}
+
+.recipe-header .chip-category {
+  padding: 0.14rem 0.42rem;
+  border: 0;
+  border-radius: 999px;
+  background: #ede5da;
+  color: var(--category-ink);
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
 }
 
 .kicker-row {
@@ -8,6 +20,17 @@
   justify-content: space-between;
   align-items: center;
   gap: 0.75rem 1rem;
+}
+
+body[data-recipe] .page {
+  padding-top: 8px;
+}
+
+body[data-recipe] .kicker-row {
+  margin-left: calc(-1 * var(--page-x));
+  margin-right: calc(-1 * var(--page-x));
+  padding: 0 var(--page-x) 8px;
+  border-bottom: 1px solid var(--line);
 }
 
 .ingredients-head {
