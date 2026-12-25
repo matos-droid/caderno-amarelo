@@ -32,6 +32,11 @@
   );
 
   const featured = ["Pratos principais", "Acompanhamentos", "Molhos", "Sobremesas", "Arrozes"];
+  const overflowGroups = [
+    ["Carnes", "Aves", "Peixes e frutos do mar"],
+    ["Assados", "Grelhados", "Fritos", "Salteados"],
+    ["Brasileira", "Italiana", "Peruana"],
+  ];
   const featuredVisible = featured.filter(function (category) {
     return categories.indexOf(category) !== -1;
   });
@@ -59,7 +64,7 @@
   function renderFilters() {
     filtersRoot.innerHTML = featuredVisible.map(chipHtml).join("");
     filtersRoot.appendChild(toggle);
-    moreRoot.innerHTML = overflow.map(chipHtml).join("");
+    moreRoot.innerHTML = groupedOverflowHtml();
     toggle.hidden = overflow.length === 0;
     syncExpanded();
 
@@ -77,6 +82,31 @@
       }
       renderList();
     });
+  }
+
+  function groupedOverflowHtml() {
+    const known = overflowGroups.reduce(function (all, group) {
+      return all.concat(group);
+    }, []);
+    const groups = overflowGroups
+      .map(function (group) {
+        return group.filter(function (category) {
+          return overflow.indexOf(category) !== -1;
+        });
+      })
+      .filter(function (group) {
+        return group.length > 0;
+      });
+    const rest = overflow.filter(function (category) {
+      return known.indexOf(category) === -1;
+    });
+    if (rest.length) groups.push(rest);
+
+    return groups
+      .map(function (group) {
+        return group.map(chipHtml).join("");
+      })
+      .join('<span class="filter-sep" aria-hidden="true"></span>');
   }
 
   function chipHtml(category) {
