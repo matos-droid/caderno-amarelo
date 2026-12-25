@@ -13,7 +13,9 @@
   if (handNote) {
     const rotate = (Math.random() * 8 - 4).toFixed(2);
     const right = Math.round(32 + Math.random() * 58);
+    const shift = Math.round(Math.random() * 16 - 8);
     handNote.style.setProperty("--hand-note-rotate", rotate + "deg");
+    handNote.style.setProperty("--hand-note-shift", shift + "px");
     handNote.style.right = right + "px";
   }
 
