@@ -1,0 +1,115 @@
+(function () {
+  var root = document.documentElement;
+  var motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var crossDoc = "onpagereveal" in window;
+  var leaving = false;
+
+  function reducedMotion() {
+    return motionQuery.matches;
+  }
+
+  function kindOf(href) {
+    var url;
+    try {
+      url = new URL(href, window.location.href);
+    } catch (error) {
+      return null;
+    }
+    if (url.origin !== window.location.origin) return null;
+    if (/\/recipes\/[^/]+\.html$/.test(url.pathname)) return "forward";
+    if (url.pathname === "/" || /\/index\.html$/.test(url.pathname)) return "back";
+    return null;
+  }
+
+  function remember(kind) {
+    try {
+      sessionStorage.setItem("cadernoNav", kind);
+    } catch (error) {}
+  }
+
+  function clearMotion() {
+    root.classList.remove(
+      "page-enter",
+      "page-enter-forward",
+      "page-enter-back",
+      "page-leave",
+      "page-leave-forward",
+      "page-leave-back",
+      "page-nav-forward",
+      "page-nav-back"
+    );
+  }
+
+  function leave(href, kind) {
+    if (leaving) return;
+    leaving = true;
+    remember(kind);
+    root.classList.add("page-leave", "page-leave-" + kind);
+    window.setTimeout(function () {
+      window.location.href = href;
+    }, 280);
+  }
+
+  window.cadernoNavigate = function (href) {
+    var kind = kindOf(href) || "back";
+    if (reducedMotion()) {
+      window.location.href = href;
+      return;
+    }
+    if (crossDoc) {
+      remember(kind);
+      window.location.href = href;
+      return;
+    }
+    leave(href, kind);
+  };
+
+  document.addEventListener("click", function (event) {
+    if (reducedMotion() || leaving || event.defaultPrevented || event.button !== 0) return;
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    var link = event.target.closest("a[href]");
+    if (!link || link.target === "_blank" || link.hasAttribute("download")) return;
+
+    var onHome = document.body.classList.contains("home");
+    var onRecipe = document.body.hasAttribute("data-recipe");
+    var kind = kindOf(link.href);
+    if (!((onHome && kind === "forward") || (onRecipe && kind === "back"))) return;
+
+    remember(kind);
+    if (crossDoc) return;
+    event.preventDefault();
+    leave(link.href, kind);
+  });
+
+  window.addEventListener("pageswap", function (event) {
+    if (!event.viewTransition || reducedMotion()) return;
+    var kind = null;
+    try {
+      kind = sessionStorage.getItem("cadernoNav");
+    } catch (error) {}
+    if (kind === "forward" || kind === "back") {
+      try {
+        event.viewTransition.types.add(kind);
+      } catch (error) {}
+      root.classList.add("page-nav-" + kind);
+    }
+  });
+
+  window.addEventListener("pagereveal", function (event) {
+    if (!event.viewTransition) return;
+    root.classList.remove("page-enter", "page-enter-forward", "page-enter-back");
+    event.viewTransition.finished.finally(clearMotion);
+  });
+
+  document.body.addEventListener("animationend", function (event) {
+    if (event.target !== document.body) return;
+    if (root.classList.contains("page-enter")) clearMotion();
+  });
+
+  window.addEventListener("pageshow", function (event) {
+    if (event.persisted) {
+      leaving = false;
+      clearMotion();
+    }
+  });
+})();

@@ -15,6 +15,19 @@
     <script>
       (function () {
         try {
+          var nav = sessionStorage.getItem("cadernoNav");
+          sessionStorage.removeItem("cadernoNav");
+          if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+          if (nav !== "forward" && nav !== "back") return;
+          var root = document.documentElement;
+          if ("onpagereveal" in window) root.classList.add("page-nav-" + nav);
+          else root.classList.add("page-enter", "page-enter-" + nav);
+        } catch (error) {}
+      })();
+    </script>
+    <script>
+      (function () {
+        try {
           if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
           var fromRecipe = false;
           try {
@@ -82,6 +95,7 @@
       <p id="empty" class="empty" hidden>Nenhuma receita encontrada.</p>
     </main>
 
+    <script src="js/page-transition.js"></script>
     <script src="js/recipes.js"></script>
     <script src="js/classify.js"></script>
     <script src="js/home.js"></script>

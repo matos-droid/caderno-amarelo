@@ -143,6 +143,122 @@ h1 {
   border: 0;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  ::view-transition-group(root) {
+    animation: none;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+}
+
+html.page-nav-forward::view-transition-old(root),
+html.page-nav-back::view-transition-old(root),
+html.page-nav-forward::view-transition-new(root),
+html.page-nav-back::view-transition-new(root) {
+  animation-duration: 460ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  animation-fill-mode: both;
+  mix-blend-mode: normal;
+}
+
+html.page-nav-forward::view-transition-old(root) {
+  animation-name: page-shift-left;
+}
+
+html.page-nav-forward::view-transition-new(root) {
+  animation-name: page-slide-from-right;
+}
+
+html.page-nav-back::view-transition-old(root) {
+  animation-name: page-shift-right;
+}
+
+html.page-nav-back::view-transition-new(root) {
+  animation-name: page-slide-from-left;
+}
+
+html.page-enter,
+html.page-leave {
+  overflow-x: hidden;
+}
+
+html.page-enter-forward body,
+html.page-enter-back body,
+html.page-leave-forward body,
+html.page-leave-back body {
+  will-change: transform;
+}
+
+html.page-enter-forward body {
+  animation: page-slide-from-right 460ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+html.page-enter-back body {
+  animation: page-slide-from-left 460ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+html.page-leave-forward body {
+  animation: page-shift-left 280ms cubic-bezier(0.4, 0, 1, 1) both;
+}
+
+html.page-leave-back body {
+  animation: page-shift-right 280ms cubic-bezier(0.4, 0, 1, 1) both;
+}
+
+@keyframes page-slide-from-right {
+  from {
+    transform: translate3d(100%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes page-slide-from-left {
+  from {
+    transform: translate3d(-100%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes page-shift-left {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-22%, 0, 0);
+  }
+}
+
+@keyframes page-shift-right {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(22%, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.page-enter-forward body,
+  html.page-enter-back body,
+  html.page-leave-forward body,
+  html.page-leave-back body {
+    animation: none;
+    transform: none;
+  }
+}
+
 @media (max-width: 700px) {
   :root {
     --page-x: 24px;

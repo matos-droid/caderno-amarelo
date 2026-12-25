@@ -5,7 +5,8 @@
 
   document.addEventListener("keydown", function (event) {
     if (event.key === "Escape") {
-      window.location.href = "../index.html";
+      if (window.cadernoNavigate) window.cadernoNavigate("../index.html");
+      else window.location.href = "../index.html";
     }
   });
 

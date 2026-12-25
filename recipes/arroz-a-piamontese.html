@@ -12,6 +12,19 @@
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@400;500;600&family=Lora:wght@400;500;600;700&family=Syne:wght@800&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="../css/base.css" />
     <link rel="stylesheet" href="../css/recipe.css" />
+    <script>
+      (function () {
+        try {
+          var nav = sessionStorage.getItem("cadernoNav");
+          sessionStorage.removeItem("cadernoNav");
+          if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+          if (nav !== "forward" && nav !== "back") return;
+          var root = document.documentElement;
+          if ("onpagereveal" in window) root.classList.add("page-nav-" + nav);
+          else root.classList.add("page-enter", "page-enter-" + nav);
+        } catch (error) {}
+      })();
+    </script>
   </head>
   <body data-recipe="arroz-a-piamontese">
     <article class="page">
@@ -72,6 +85,7 @@
       });
     </script>
     <script src="../js/classify.js"></script>
+    <script src="../js/page-transition.js"></script>
     <script src="../js/recipe-page.js"></script>
   </body>
 </html>
