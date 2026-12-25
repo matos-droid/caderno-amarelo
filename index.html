@@ -9,8 +9,21 @@
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600&family=Lora:wght@400;500;600;700&family=Syne:wght@800&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="css/base.css" />
     <link rel="stylesheet" href="css/home.css" />
+    <script>
+      (function () {
+        try {
+          if (sessionStorage.getItem("cadernoHomeSeen")) return;
+          if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            sessionStorage.setItem("cadernoHomeSeen", "1");
+            return;
+          }
+          document.documentElement.classList.add("home-intro");
+        } catch (error) {}
+      })();
+    </script>
   </head>
   <body class="home">
+    <div class="home-intro-rule" aria-hidden="true"></div>
     <main class="page">
       <header class="home-header">
         <h1 class="home-title">Caderno Amarelo</h1>
@@ -63,5 +76,6 @@
     <script src="js/recipes.js"></script>
     <script src="js/classify.js"></script>
     <script src="js/home.js"></script>
+    <script src="js/home-intro.js"></script>
   </body>
 </html>

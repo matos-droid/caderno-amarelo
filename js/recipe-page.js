@@ -1,4 +1,8 @@
 (function () {
+  try {
+    sessionStorage.setItem("cadernoHomeSeen", "1");
+  } catch (error) {}
+
   document.addEventListener("keydown", function (event) {
     if (event.key === "Escape") {
       window.location.href = "../index.html";

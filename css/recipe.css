@@ -343,8 +343,12 @@ section h2 {
     --step-circle: 22px;
     line-height: 26px;
     margin-bottom: 0;
-    padding-bottom: 4px;
+    padding-bottom: 0;
     border-top: 1px solid var(--ink);
+  }
+
+  .method ol > li:last-child {
+    padding-bottom: 14px;
   }
 
   .method h2 {
