@@ -29,10 +29,9 @@
   function fillChips(id, items) {
     const root = document.getElementById(id);
     if (!root) return;
-    const chipClass = id === "categories" ? "chip chip-category" : "chip chip-tag";
     root.innerHTML = items
       .map(function (item) {
-        return '<span class="' + chipClass + '">' + escapeHtml(item) + "</span>";
+        return '<span class="chip chip-category">' + escapeHtml(item) + "</span>";
       })
       .join("");
   }

@@ -19,7 +19,7 @@
 
 .patterns-section > h2 {
   margin: 0;
-  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--sans);
   font-size: 0.82rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -47,8 +47,9 @@
 .type-sample,
 .space-sample,
 .component-card {
-  background: var(--card);
-  border-radius: 1rem;
+  background: transparent;
+  border: 1px solid var(--ink);
+  border-radius: 0;
   padding: 0.9rem 1rem;
 }
 
@@ -64,7 +65,7 @@
 .sample-name,
 .component-name {
   margin: 0;
-  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--sans);
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.06em;
@@ -104,7 +105,7 @@
 
 .type-specimen .home-title {
   margin: 0;
-  padding: 48px 0;
+  padding: 24px 0;
 }
 
 .type-sample .type-specimen > .subtitle {
@@ -119,7 +120,7 @@
 }
 
 .type-specimen .search-bar {
-  max-width: 650px;
+  max-width: 243px;
 }
 
 .type-specimen .recipe-list {
@@ -180,7 +181,7 @@
 
 .type-section-label {
   margin: 0;
-  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--sans);
   font-size: 0.82rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -201,7 +202,7 @@
 .space-bar {
   display: block;
   height: 0.7rem;
-  background: var(--category-bg);
+  background: var(--muted);
   border-radius: 999px;
   margin-top: 0.55rem;
 }

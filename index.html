@@ -6,7 +6,7 @@
     <title>Caderno Amarelo</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@600&family=Poller+One&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600&family=Lora:wght@400;500;600;700&family=Syne:wght@800&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="css/base.css" />
     <link rel="stylesheet" href="css/home.css" />
   </head>
@@ -14,26 +14,44 @@
     <main class="page">
       <header class="home-header">
         <h1 class="home-title">Caderno Amarelo</h1>
-        <form class="search-bar" id="search-form" role="search">
-          <span class="search-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-              <circle cx="11" cy="11" r="7"></circle>
-              <path d="M20 20l-3.5-3.5"></path>
-            </svg>
-          </span>
-          <label class="search-field">
-            <span class="visually-hidden">Buscar receita</span>
-            <input
-              class="search"
-              id="search"
-              type="search"
-              placeholder="Buscar pelo nome"
-              autocomplete="off"
-            />
-          </label>
-          <button class="search-submit" type="submit">Buscar</button>
-        </form>
-        <div id="filters" class="chip-list chip-list-filters" aria-label="Filtrar por categoria"></div>
+        <div class="home-toolbar">
+          <form class="search-bar" id="search-form" role="search">
+            <label class="search-field">
+              <span class="visually-hidden">Buscar receita</span>
+              <input
+                class="search"
+                id="search"
+                type="search"
+                placeholder="Busca"
+                autocomplete="off"
+              />
+            </label>
+            <span class="search-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <circle cx="11" cy="11" r="7"></circle>
+                <path d="M20 20l-3.5-3.5"></path>
+              </svg>
+            </span>
+            <button class="search-submit" type="submit">Buscar</button>
+          </form>
+          <div class="filter-bar">
+            <div id="filters" class="chip-list chip-list-filters" aria-label="Filtrar por categoria">
+              <button
+                class="filter-toggle"
+                id="filter-toggle"
+                type="button"
+                aria-expanded="false"
+                aria-controls="filters-more"
+                aria-label="Mostrar mais categorias"
+              >
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true">
+                  <path d="M3.5 6 8 10.5 12.5 6"></path>
+                </svg>
+              </button>
+            </div>
+            <div id="filters-more" class="chip-list chip-list-more" hidden></div>
+          </div>
+        </div>
       </header>
 
       <ul id="recipe-list" class="recipe-list"></ul>

@@ -1,21 +1,23 @@
 :root {
-  --ink: #1c1915;
-  --muted: #5c564c;
-  --line: #e4ddd0;
-  --paper: #f9f2e2;
-  --card: #fffdf8;
-  --accent: #501303;
-  --search: #efe8d9;
-  --category-bg: #ead7c8;
-  --category-ink: #501303;
-  --tag-bg: #e3ddd0;
-  --tag-ink: #3a342c;
-  --space: clamp(0.75rem, 1.6vw, 1.25rem);
-  --page-x: clamp(1rem, 3vw, 2.5rem);
-  --title: clamp(1.7rem, 3.4vw, 2.6rem);
-  --body: clamp(1rem, 1.35vw, 1.15rem);
-  --ingredient: clamp(0.88rem, 1.15vw, 0.98rem);
-  --small: clamp(0.82rem, 1.1vw, 0.95rem);
+  --ink: #010403;
+  --muted: #846f3c;
+  --list: #543d0d;
+  --line: #010403;
+  --paper: #edd08b;
+  --card: #edd08b;
+  --accent: #010403;
+  --search: #edd08b;
+  --category-bg: transparent;
+  --category-ink: #010403;
+  --tag-bg: transparent;
+  --tag-ink: #010403;
+  --page-x: 40px;
+  --title: 32px;
+  --body: 18px;
+  --ingredient: 18px;
+  --small: 15px;
+  --sans: "IBM Plex Sans Condensed", ui-sans-serif, system-ui, sans-serif;
+  --serif: "Lora", "Iowan Old Style", Palatino, Georgia, serif;
 }
 
 * {
@@ -28,7 +30,7 @@ body {
   min-height: 100%;
   background: var(--paper);
   color: var(--ink);
-  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  font-family: var(--serif);
   font-size: var(--body);
   line-height: 1.45;
 }
@@ -41,26 +43,25 @@ body::before {
   content: "";
   display: block;
   height: 8px;
-  background: var(--accent);
+  background: var(--ink);
 }
 
 .page {
-  min-height: 100dvh;
+  min-height: calc(100dvh - 8px);
   display: flex;
   flex-direction: column;
-  padding: var(--space) var(--page-x) calc(var(--space) * 1.2);
-  gap: var(--space);
+  padding: 0 var(--page-x) 40px;
 }
 
 .back-link {
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
+  gap: 0.45rem;
   margin: 0;
-  color: #ff7247;
-  font-family: ui-sans-serif, system-ui, sans-serif;
-  font-size: 0.72rem;
-  font-weight: 700;
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   text-decoration: none;
@@ -69,7 +70,7 @@ body::before {
 
 .back-link:hover,
 .back-link:focus-visible {
-  color: var(--ink);
+  color: var(--list);
 }
 
 .back-arrow {
@@ -81,44 +82,51 @@ body::before {
 
 h1 {
   margin: 0;
+  font-family: var(--serif);
   font-size: var(--title);
-  line-height: 1.05;
+  font-weight: 700;
+  line-height: 1.15;
   letter-spacing: -0.02em;
 }
 
 .subtitle {
-  margin: 0.2rem 0 0;
+  margin: 0.35rem 0 0;
   color: var(--muted);
-  font-size: clamp(0.9rem, 1.3vw, 1.05rem);
+  font-family: var(--serif);
+  font-size: 16px;
+  font-weight: 400;
 }
 
 .chip-list {
   display: flex;
   flex-wrap: wrap;
   justify-content: flex-end;
-  gap: 0.3rem;
+  gap: 6px;
   margin: 0;
 }
 
 .chip {
-  display: inline-block;
-  padding: 0.18rem 0.42rem;
-  border: 1px solid var(--accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 23px;
+  padding: 3px 8px 2px;
+  border: 1px solid var(--ink);
   border-radius: 0;
   background: transparent;
-  color: var(--accent);
-  font-family: "IBM Plex Sans Condensed", ui-sans-serif, system-ui, sans-serif;
+  color: var(--ink);
+  font-family: var(--sans);
   font-size: 10px;
   font-weight: 600;
-  letter-spacing: 0.04em;
-  line-height: 1.3;
+  letter-spacing: 0.06em;
+  line-height: 1.2;
   text-transform: uppercase;
 }
 
 .chip-category,
 .chip-tag {
   background: transparent;
-  color: var(--accent);
+  color: var(--ink);
 }
 
 .visually-hidden {
@@ -133,24 +141,26 @@ h1 {
   border: 0;
 }
 
-@media (max-width: 640px) {
+@media (max-width: 700px) {
   :root {
-    --page-x: 0.9rem;
+    --page-x: 24px;
+    --title: 28px;
+    --body: 16px;
+    --ingredient: 16px;
+  }
+
+  body::before {
+    height: 6px;
   }
 
   .page {
-    padding: 0.9rem var(--page-x) 1.2rem;
+    min-height: calc(100dvh - 6px);
+    padding-bottom: 32px;
   }
 
-  body.home .page {
-    padding-top: 0;
-  }
-}
-
-@media (min-width: 701px) and (max-height: 820px) {
-  :root {
-    --title: clamp(1.5rem, 3vw, 2.1rem);
-    --body: 1rem;
-    --ingredient: 0.9rem;
+  .chip {
+    min-height: 28px;
+    padding: 5px 10px 4px;
+    font-size: 11px;
   }
 }

@@ -6,7 +6,7 @@
     <title>Molho Putanesca · Caderno Amarelo</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@600&family=Poller+One&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600&family=Lora:wght@400;500;600;700&family=Syne:wght@800&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="../css/base.css" />
     <link rel="stylesheet" href="../css/recipe.css" />
   </head>
@@ -14,13 +14,14 @@
     <article class="page">
       <header class="recipe-header">
         <div class="kicker-row">
-          <a class="back-link" href="../index.html"><svg class="back-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M9.5 3.25 4 8l5.5 4.75"></path><path d="M4 8h8.5"></path></svg> Receita</a>
-          <div id="categories" class="chip-list" aria-label="Categorias"></div>
+          <a class="back-link" href="../index.html"><svg class="back-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M9.5 3.25 4 8l5.5 4.75"></path><path d="M4 8h8.5"></path></svg> Receitas</a>
         </div>
-        <div>
+        <div class="recipe-heading">
           <h1>Molho Putanesca</h1>
         </div>
       </header>
+
+      <div class="recipe-rule" aria-hidden="true"><span></span><span></span></div>
 
       <div class="recipe-body">
         <section class="ingredients">
@@ -52,6 +53,10 @@
         </section>
 
       </div>
+      <footer class="recipe-footer">
+        <img class="recipe-leaf" src="../assets/leaf.png" alt="" width="34" height="38" />
+        <div id="categories" class="chip-list" aria-label="Categorias"></div>
+      </footer>
     </article>
 
     <script src="../js/recipes.js"></script>

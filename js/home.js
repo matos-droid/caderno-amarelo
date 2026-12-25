@@ -6,6 +6,8 @@
   const searchForm = document.getElementById("search-form");
   const searchInput = document.getElementById("search");
   const filtersRoot = document.getElementById("filters");
+  const moreRoot = document.getElementById("filters-more");
+  const toggle = document.getElementById("filter-toggle");
   const listRoot = document.getElementById("recipe-list");
   const emptyRoot = document.getElementById("empty");
 
@@ -29,14 +31,16 @@
     }, [])
   );
 
-  const filterGroups = [
-    ["Pratos principais", "Acompanhamentos", "Molhos", "Sobremesas", "Arrozes", "Massas", "Sopas e caldos", "Saladas", "Lanches"],
-    ["Carnes", "Aves", "Peixes e frutos do mar"],
-    ["Assados", "Grelhados", "Fritos", "Salteados"],
-    ["Brasileira", "Italiana", "Peruana"],
-  ];
+  const featured = ["Pratos principais", "Acompanhamentos", "Molhos", "Sobremesas", "Arrozes"];
+  const featuredVisible = featured.filter(function (category) {
+    return categories.indexOf(category) !== -1;
+  });
+  const overflow = categories.filter(function (category) {
+    return featuredVisible.indexOf(category) === -1;
+  });
 
   let activeCategory = "";
+  let expanded = false;
 
   renderFilters();
   renderList();
@@ -47,54 +51,48 @@
     renderList();
   });
 
+  toggle.addEventListener("click", function () {
+    expanded = !expanded;
+    syncExpanded();
+  });
+
   function renderFilters() {
-    const grouped = filterGroups
-      .map(function (group) {
-        return group.filter(function (category) {
-          return categories.indexOf(category) !== -1;
-        });
-      })
-      .filter(function (group) {
-        return group.length > 0;
-      });
+    filtersRoot.innerHTML = featuredVisible.map(chipHtml).join("");
+    filtersRoot.appendChild(toggle);
+    moreRoot.innerHTML = overflow.map(chipHtml).join("");
+    toggle.hidden = overflow.length === 0;
+    syncExpanded();
 
-    const groupedSet = grouped.reduce(function (all, group) {
-      return all.concat(group);
-    }, []);
-    const leftovers = categories.filter(function (category) {
-      return groupedSet.indexOf(category) === -1;
-    });
-    if (leftovers.length) grouped.push(leftovers);
-
-    filtersRoot.innerHTML = grouped
-      .map(function (group, index) {
-        const chips = group
-          .map(function (category) {
-            return (
-              '<button type="button" class="chip chip-category chip-filter" data-category="' +
-              escapeHtml(category) +
-              '" aria-pressed="false">' +
-              escapeHtml(category) +
-              "</button>"
-            );
-          })
-          .join("");
-        const separator =
-          index === 0 ? "" : '<span class="filter-separator" aria-hidden="true"></span>';
-        return separator + '<div class="filter-group" role="group">' + chips + "</div>";
-      })
-      .join("");
-
-    filtersRoot.addEventListener("click", function (event) {
+    document.querySelector(".filter-bar").addEventListener("click", function (event) {
       const button = event.target.closest("[data-category]");
       if (!button) return;
       const category = button.getAttribute("data-category");
       activeCategory = activeCategory === category ? "" : category;
-      Array.prototype.forEach.call(filtersRoot.querySelectorAll("[data-category]"), function (item) {
+      Array.prototype.forEach.call(document.querySelectorAll("[data-category]"), function (item) {
         item.setAttribute("aria-pressed", item.getAttribute("data-category") === activeCategory ? "true" : "false");
       });
+      if (overflow.indexOf(activeCategory) !== -1) {
+        expanded = true;
+        syncExpanded();
+      }
       renderList();
     });
+  }
+
+  function chipHtml(category) {
+    return (
+      '<button type="button" class="chip chip-category chip-filter" data-category="' +
+      escapeHtml(category) +
+      '" aria-pressed="false">' +
+      escapeHtml(category) +
+      "</button>"
+    );
+  }
+
+  function syncExpanded() {
+    moreRoot.hidden = !expanded;
+    toggle.setAttribute("aria-expanded", expanded ? "true" : "false");
+    toggle.setAttribute("aria-label", expanded ? "Mostrar menos categorias" : "Mostrar mais categorias");
   }
 
   function renderList() {
@@ -112,11 +110,7 @@
           escapeHtml(item.recipe.href) +
           '"><span class="recipe-name">' +
           escapeHtml(item.recipe.name) +
-          "</span>" +
-          (item.recipe.subtitle
-            ? '<span class="recipe-subtitle">' + escapeHtml(item.recipe.subtitle) + "</span>"
-            : "") +
-          "</a></li>"
+          "</span></a></li>"
         );
       })
       .join("");
