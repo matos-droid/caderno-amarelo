@@ -51,7 +51,7 @@
     if (started) return;
     started = true;
     finalPadding = setIntroPadding();
-    window.setTimeout(play, 2000);
+    window.setTimeout(play, 1400);
   }
 
   function play() {
@@ -59,7 +59,7 @@
     title.getBoundingClientRect();
     root.style.setProperty("--intro-pad-top", finalPadding.top);
     root.style.setProperty("--intro-pad-bottom", finalPadding.bottom);
-    window.setTimeout(showHome, 800);
+    window.setTimeout(showHome, 450);
   }
 
   if (document.fonts && document.fonts.ready) {

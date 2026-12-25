@@ -15,7 +15,7 @@ html.home-intro-play .home-title {
 }
 
 html.home-intro-play .home-title {
-  transition: padding-top 800ms ease, padding-bottom 800ms ease;
+  transition: padding-top 450ms ease, padding-bottom 450ms ease;
 }
 
 html.home-intro:not(.home-intro-play) .home-toolbar {
