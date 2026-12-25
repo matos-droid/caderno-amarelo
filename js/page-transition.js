@@ -81,21 +81,48 @@
     leave(link.href, kind);
   });
 
+  function kindFromHistory(event) {
+    var activation = event.activation;
+    var dest = activation && activation.entry && activation.entry.url;
+    if (!dest) return null;
+    var kind = kindOf(dest);
+    var onHome = document.body.classList.contains("home");
+    var onRecipe = document.body.hasAttribute("data-recipe");
+    if (onHome && kind === "forward") return "forward";
+    if (onRecipe && kind === "back") return "back";
+    return null;
+  }
+
+  function applyNavClass(kind) {
+    if (kind !== "forward" && kind !== "back") return;
+    if ("onpagereveal" in window) root.classList.add("page-nav-" + kind);
+    else root.classList.add("page-enter", "page-enter-" + kind);
+  }
+
   window.addEventListener("pageswap", function (event) {
-    if (!event.viewTransition || reducedMotion()) return;
+    if (reducedMotion()) return;
     var kind = null;
     try {
       kind = sessionStorage.getItem("cadernoNav");
     } catch (error) {}
-    if (kind === "forward" || kind === "back") {
-      try {
-        event.viewTransition.types.add(kind);
-      } catch (error) {}
-      root.classList.add("page-nav-" + kind);
-    }
+    if (kind !== "forward" && kind !== "back") kind = kindFromHistory(event);
+    if (kind !== "forward" && kind !== "back") return;
+    remember(kind);
+    if (!event.viewTransition) return;
+    try {
+      event.viewTransition.types.add(kind);
+    } catch (error) {}
+    root.classList.add("page-nav-" + kind);
   });
 
   window.addEventListener("pagereveal", function (event) {
+    if (reducedMotion()) return;
+    var kind = null;
+    try {
+      kind = sessionStorage.getItem("cadernoNav");
+      if (kind === "forward" || kind === "back") sessionStorage.removeItem("cadernoNav");
+    } catch (error) {}
+    if (kind === "forward" || kind === "back") applyNavClass(kind);
     if (!event.viewTransition) return;
     root.classList.remove("page-enter", "page-enter-forward", "page-enter-back");
     event.viewTransition.finished.finally(clearMotion);

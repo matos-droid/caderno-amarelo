@@ -214,9 +214,20 @@ body.home .page {
   cursor: pointer;
 }
 
+.chip-filter:focus-visible,
+.filter-toggle:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
 .chip-filter[aria-pressed="true"] {
   background: var(--ink);
   color: var(--paper);
+}
+
+.chip-filter[aria-pressed="true"]:focus-visible {
+  outline-color: var(--ink);
+  box-shadow: 0 0 0 2px var(--paper);
 }
 
 .filter-toggle {
