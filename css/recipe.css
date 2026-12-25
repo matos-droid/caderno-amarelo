@@ -256,48 +256,128 @@ section h2 {
 }
 
 @media (max-width: 700px) {
+  body[data-recipe] .page {
+    padding-right: 0;
+    padding-bottom: 0;
+    padding-left: 0;
+  }
+
   .kicker-row {
     min-height: 48px;
-    padding: 14px 0 13px;
+    padding: 14px 24px 13px;
   }
 
   .back-link {
+    gap: 8px;
     font-size: 14px;
   }
 
+  .back-arrow {
+    width: 16px;
+    height: 16px;
+  }
+
   .recipe-heading {
-    padding: 28px 0 24px;
+    padding: 26px 24px 24px;
+  }
+
+  body[data-recipe] h1 {
+    font-size: 26px;
+    line-height: 34px;
+    letter-spacing: 0.03em;
+  }
+
+  .recipe-heading .subtitle {
+    margin-top: 6px;
+    font-family: var(--sans);
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 23px;
   }
 
   .recipe-rule,
   .recipe-body {
     grid-template-columns: 1fr;
-    gap: 28px;
-    padding-left: 0;
-    padding-right: 0;
+    gap: 26px;
+    padding-right: 24px;
+    padding-left: 24px;
   }
 
   .recipe-rule span + span {
     display: none;
   }
 
+  .ingredients,
   .method {
-    --method-size: 18px;
+    padding: 14px 0 0;
+  }
+
+  .ingredients {
+    line-height: 23px;
+  }
+
+  .ingredients-head {
+    margin-bottom: 8px;
+  }
+
+  .ingredients-head h2,
+  .method h2,
+  section h2 {
+    font-size: 15px;
+    line-height: 20px;
+  }
+
+  .servings {
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 20px;
+  }
+
+  .ingredients li {
+    padding: 8px 0;
+  }
+
+  .method {
+    --method-size: 17px;
+    --step-circle: 22px;
     line-height: 26px;
+    margin-bottom: 0;
+    padding-bottom: 4px;
     border-top: 1px solid var(--ink);
   }
 
+  .method h2 {
+    margin-bottom: 14px;
+  }
+
+  .notes {
+    margin-top: 24px;
+    padding: 0;
+    font-size: 15px;
+    line-height: 23px;
+  }
+
   .recipe-footer {
-    justify-items: start;
-    padding-top: 48px;
+    justify-items: center;
+    padding: 80px 24px 0;
   }
 
   .recipe-leaf {
-    justify-self: center;
     width: 28px;
+    margin-bottom: 80px;
   }
 
   .recipe-footer .chip-list {
-    justify-content: flex-start;
+    justify-content: center;
+    gap: 8px;
+    padding: 0 0 28px;
+  }
+
+  .recipe-footer .chip {
+    min-height: 0;
+    padding: 6px 10px;
+    font-size: 12px;
+    line-height: 16px;
   }
 }
