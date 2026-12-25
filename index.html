@@ -35,26 +35,28 @@
             <button class="search-submit" type="submit">Buscar</button>
           </form>
           <div class="filter-bar">
-            <div id="filters" class="chip-list chip-list-filters" aria-label="Filtrar por categoria">
-              <button
-                class="filter-toggle"
-                id="filter-toggle"
-                type="button"
-                aria-expanded="false"
-                aria-controls="filters-more"
-                aria-label="Mostrar mais categorias"
-              >
-                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true">
-                  <path d="M3.5 6 8 10.5 12.5 6"></path>
-                </svg>
-              </button>
+            <div class="filter-tags">
+              <div id="filters" class="chip-list chip-list-filters" aria-label="Filtrar por categoria"></div>
+              <div id="filters-more" class="chip-list chip-list-more" hidden></div>
             </div>
-            <div id="filters-more" class="chip-list chip-list-more" hidden></div>
+            <button
+              class="filter-toggle"
+              id="filter-toggle"
+              type="button"
+              aria-expanded="false"
+              aria-controls="filters-more"
+              aria-label="Mostrar mais categorias"
+            >
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true">
+                <path d="M3.5 6 8 10.5 12.5 6"></path>
+              </svg>
+            </button>
           </div>
         </div>
       </header>
 
       <ul id="recipe-list" class="recipe-list"></ul>
+      <img id="home-leaf" class="home-leaf" src="assets/leaf.png" alt="" width="34" height="38" />
       <p id="empty" class="empty" hidden>Nenhuma receita encontrada.</p>
     </main>
 

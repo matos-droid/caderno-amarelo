@@ -10,6 +10,7 @@
   const toggle = document.getElementById("filter-toggle");
   const listRoot = document.getElementById("recipe-list");
   const emptyRoot = document.getElementById("empty");
+  const leafRoot = document.getElementById("home-leaf");
 
   const catalog = recipes.map(function (recipe) {
     const result = classify.classify(recipe);
@@ -63,7 +64,6 @@
 
   function renderFilters() {
     filtersRoot.innerHTML = featuredVisible.map(chipHtml).join("");
-    filtersRoot.appendChild(toggle);
     moreRoot.innerHTML = groupedOverflowHtml();
     toggle.hidden = overflow.length === 0;
     syncExpanded();
@@ -147,6 +147,7 @@
 
     emptyRoot.hidden = visible.length > 0;
     listRoot.hidden = visible.length === 0;
+    leafRoot.hidden = visible.length === 0;
   }
 
   function normalize(value) {
