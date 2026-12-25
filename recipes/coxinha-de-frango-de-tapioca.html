@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="../favicon.ico" sizes="any" />
+    <link rel="icon" href="../assets/favicon.png" type="image/png" />
+    <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" />
+    <title>Coxinha de Frango de Tapioca · Caderno Amarelo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@400;500;600&family=Lora:wght@400;500;600;700&family=Syne:wght@800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../css/base.css" />
+    <link rel="stylesheet" href="../css/recipe.css" />
+    <script>
+      (function () {
+        try {
+          var nav = sessionStorage.getItem("cadernoNav");
+          sessionStorage.removeItem("cadernoNav");
+          if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+          if (nav !== "forward" && nav !== "back") return;
+          var root = document.documentElement;
+          if ("onpagereveal" in window) root.classList.add("page-nav-" + nav);
+          else root.classList.add("page-enter", "page-enter-" + nav);
+        } catch (error) {}
+      })();
+    </script>
+  </head>
+  <body data-recipe="coxinha-de-frango-de-tapioca">
+    <article class="page">
+      <header class="recipe-header">
+        <div class="kicker-row">
+          <a class="back-link" href="../index.html"><svg class="back-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M9.5 3.25 4 8l5.5 4.75"></path><path d="M4 8h8.5"></path></svg> Receitas</a>
+          <div class="wake-control">
+            <button class="wake-switch" type="button" role="switch" aria-checked="false" aria-labelledby="wake-label">
+              <span class="wake-switch-text" aria-hidden="true">Off</span>
+              <span class="wake-switch-thumb" aria-hidden="true"></span>
+            </button>
+            <span class="wake-label" id="wake-label">Tela acesa</span>
+          </div>
+        </div>
+        <div class="recipe-heading">
+          <h1>Coxinha de Frango de Tapioca</h1>
+        </div>
+      </header>
+
+      <div class="recipe-rule" aria-hidden="true"><span></span><span></span></div>
+
+      <div class="recipe-body">
+        <section class="ingredients">
+          <div class="ingredients-head">
+            <h2>Ingredientes</h2>
+          </div>
+          <ul>
+            <li>200 g de frango cozido e desfiado</li>
+            <li>100 g de goma de tapioca</li>
+            <li>1 ovo</li>
+            <li>1 colher de tempero verde</li>
+            <li>Queijo minas</li>
+            <li>Farinha de linhaça dourada para empanar</li>
+          </ul>
+        </section>
+
+        <section class="method">
+          <h2>Modo de preparo</h2>
+          <ol>
+            <li>No processador de alimentos, bata todos os ingredientes, exceto o queijo, até obter uma massa homogênea, aproximadamente três minutos.</li>
+            <li>Pegue pequenas porções, recheie com o queijo, molde e passe na farinha de linhaça.</li>
+          </ol>
+        </section>
+      </div>
+      <footer class="recipe-footer">
+        <img class="recipe-leaf" src="../assets/leaf.png" alt="" width="34" height="38" />
+        <div id="categories" class="chip-list" aria-label="Categorias"></div>
+      </footer>
+    </article>
+
+    <script src="../js/recipes.js"></script>
+    <script>
+      window.RECIPE = (window.RECIPES || []).find(function (recipe) {
+        return recipe.slug === document.body.getAttribute("data-recipe");
+      });
+    </script>
+    <script src="../js/classify.js"></script>
+    <script src="../js/page-transition.js"></script>
+    <script src="../js/recipe-page.js"></script>
+  </body>
+</html>

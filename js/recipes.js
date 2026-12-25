@@ -830,4 +830,111 @@ window.RECIPES = [
     ],
     notes: "",
   },
+  {
+    slug: "lasanha-de-abobrinha-com-frango",
+    href: "recipes/lasanha-de-abobrinha-com-frango.html",
+    name: "Lasanha de Abobrinha com Frango",
+    subtitle: "",
+    servings: null,
+    ingredients: [
+      "2 abobrinhas médias",
+      "1 cebola média",
+      "1 colher de chá de alho",
+      "1 pitada de páprica picante",
+      "400 g de frango desfiado",
+      "2 colheres de extrato de tomate",
+      "Sal a gosto",
+      "1 fio de azeite",
+      "100 g de queijo parmesão ralado",
+      "2 tomates picados em cubos",
+      "1 copo de requeijão",
+      "½ caixa de creme de leite"
+    ],
+    steps: [
+      "Lave bem as abobrinhas e corte-as em fatias finas no sentido do comprimento, mantendo a casca.",
+      "Salpique um pouco de sal e deixe-as descansando por 20 minutos para eliminar o excesso de água. Enquanto isso, refogue numa panela a cebola, o alho e a páprica picante. Quando a cebola já estiver quase transparente, misture o frango desfiado.",
+      "Adicione então o extrato de tomate e acerte o sal. Esse recheio tem que ficar mais sequinho, uma vez que a abobrinha solta muita água.",
+      "Montagem: unte a assadeira com azeite. Coloque uma camada de abobrinha (seque-as de leve depois de tirar da água com sal), os tomates picados, o queijo parmesão ralado e uma camada do frango. Repita quantas vezes for necessário e termine com uma camada de abobrinha.",
+      "Por último, despeje o requeijão diluído com o creme de leite, só para ficar numa textura boa para espalhar por cima da abobrinha.",
+      "Salpique um pouco mais de queijo parmesão e leve ao forno em temperatura média por aproximadamente 30 minutos, ou até que, ao espetar um garfo, você sinta a abobrinha bem macia."
+    ],
+    notes: "",
+  },
+  {
+    slug: "macarrao-ao-molho-branco-com-alho-poro",
+    href: "recipes/macarrao-ao-molho-branco-com-alho-poro.html",
+    name: "Macarrão ao Molho Branco com Alho-poró",
+    subtitle: "",
+    servings: null,
+    ingredients: [
+      "Macarrão fettuccine",
+      "1 caixinha de creme de leite",
+      "Cebola",
+      "Alho-poró cortado em tiras (10 cm)",
+      "1 dente de alho grande triturado",
+      "1 colher (sopa) de manteiga",
+      "Caldo de carne",
+      "Queijo parmesão ralado e outros queijos",
+      "2 tomates pequenos picados",
+      "Pimenta-do-reino",
+      "Pimenta calabresa",
+      "Sal a gosto",
+      "Fio de azeite"
+    ],
+    steps: [
+      "Enquanto ferve a água com um fio de azeite e uma pitada de sal, prepare o molho.",
+      "Em outra panela, coloque a manteiga e refogue o alho, a cebola e o alho-poró.",
+      "Coloque o caldo de carne, a pimenta-do-reino, a pimenta calabresa e o sal a gosto, até amolecer a cebola e o alho-poró. Coloque metade do tomate picado e deixe soltar um pouco de água.",
+      "Depois que a água ferver, coloque o macarrão por 8 minutos para ficar al dente.",
+      "Coloque o creme de leite e mexa bem até esquentar.",
+      "Coloque o queijo ralado e o resto do tomate, mexa e desligue antes que se dissolvam por completo.",
+      "Retire o macarrão, escorra a água e junte ao molho. Sirva e finalize com tempero e queijo ralado."
+    ],
+    notes: "",
+  },
+  {
+    slug: "molho-branco",
+    href: "recipes/molho-branco.html",
+    name: "Molho Branco",
+    subtitle: "",
+    servings: null,
+    ingredients: [
+      "1 cebola pequena picada",
+      "1 colher de margarina",
+      "1 caixa de creme de leite",
+      "1/2 litro de leite",
+      "1 colher (sopa) de maisena",
+      "1 xícara de queijo ralado",
+      "Pimenta-do-reino",
+      "1 colher (sobremesa) de sal"
+    ],
+    steps: [
+      "Em uma panela, derreta a margarina e acrescente a cebola, o sal e a pimenta-do-reino.",
+      "Quando a cebola estiver bem transparente, acrescente o creme de leite e misture.",
+      "Dissolva a maisena no leite e adicione ao molho.",
+      "Quando o molho estiver com uma consistência firme, desligue o fogo e acrescente o queijo, mexendo bem, para ele não grudar.",
+      "Sirva com macarrão ou arroz de forno."
+    ],
+    notes: "",
+  },
+  {
+    slug: "coxinha-de-frango-de-tapioca",
+    href: "recipes/coxinha-de-frango-de-tapioca.html",
+    name: "Coxinha de Frango de Tapioca",
+    subtitle: "",
+    servings: null,
+    ingredients: [
+      "200 g de frango cozido e desfiado",
+      "100 g de goma de tapioca",
+      "1 ovo",
+      "1 colher de tempero verde",
+      "Queijo minas",
+      "Farinha de linhaça dourada para empanar"
+    ],
+    steps: [
+      "No processador de alimentos, bata todos os ingredientes, exceto o queijo, até obter uma massa homogênea, aproximadamente três minutos.",
+      "Pegue pequenas porções, recheie com o queijo, molde e passe na farinha de linhaça."
+    ],
+    notes: "",
+  }
 ];
