@@ -120,9 +120,7 @@
 }
 
 .type-specimen .search-bar {
-  max-width: none;
-  box-shadow: none;
-  border-color: var(--muted);
+  max-width: 243px;
 }
 
 .type-specimen .recipe-list {
