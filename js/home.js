@@ -140,6 +140,12 @@
           escapeHtml(item.recipe.href) +
           '"><span class="recipe-name">' +
           escapeHtml(item.recipe.name) +
+          '</span><span class="recipe-list-tags chip-list">' +
+          item.categories
+            .map(function (category) {
+              return '<span class="chip chip-category">' + escapeHtml(category) + "</span>";
+            })
+            .join("") +
           "</span></a></li>"
         );
       })
