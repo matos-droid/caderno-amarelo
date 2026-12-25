@@ -125,11 +125,13 @@ section h2 {
 
 .method {
   --method-size: 22px;
+  --method-line: 32px;
   --step-circle: 22px;
   --step-gap: 12px;
+  --step-shift: calc((var(--method-line) - var(--step-circle)) / 2);
   font-family: var(--serif);
   font-size: var(--method-size);
-  line-height: 32px;
+  line-height: var(--method-line);
 }
 
 .method h2 {
@@ -189,7 +191,7 @@ section h2 {
 
 .method ol > li:first-child::before,
 .method ol > li:first-child::after {
-  top: 0;
+  top: var(--step-shift);
 }
 
 .method ol > li:last-child {
@@ -199,7 +201,7 @@ section h2 {
 
 .method ol > li:not(:first-child)::before,
 .method ol > li:not(:first-child)::after {
-  top: 14px;
+  top: calc(14px + var(--step-shift));
 }
 
 .method .item-note {
@@ -340,8 +342,9 @@ section h2 {
 
   .method {
     --method-size: 17px;
+    --method-line: 26px;
     --step-circle: 22px;
-    line-height: 26px;
+    line-height: var(--method-line);
     margin-bottom: 0;
     padding-bottom: 0;
     border-top: 1px solid var(--ink);
