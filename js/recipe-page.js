@@ -9,6 +9,14 @@
     }
   });
 
+  const handNote = document.querySelector(".hand-note");
+  if (handNote) {
+    const rotate = (Math.random() * 8 - 4).toFixed(2);
+    const right = Math.round(32 + Math.random() * 58);
+    handNote.style.setProperty("--hand-note-rotate", rotate + "deg");
+    handNote.style.right = right + "px";
+  }
+
   const recipeBody = document.querySelector(".recipe-body");
   const method = recipeBody && recipeBody.querySelector(".method");
   const methodList = method && method.querySelector("ol");
