@@ -1,13 +1,6 @@
 (function () {
   var root = document.documentElement;
   var title = document.querySelector(".home-title");
-  var seenKey = "cadernoHomeSeen";
-
-  function markSeen() {
-    try {
-      sessionStorage.setItem(seenKey, "1");
-    } catch (error) {}
-  }
 
   function clearIntro() {
     root.classList.remove("home-intro");
@@ -18,15 +11,11 @@
 
   function showHome() {
     clearIntro();
-    markSeen();
   }
 
   if (!root.classList.contains("home-intro") || !title) {
-    markSeen();
     return;
   }
-
-  markSeen();
 
   function bottomInset() {
     return window.matchMedia("(max-width: 700px)").matches ? 16 : 23;

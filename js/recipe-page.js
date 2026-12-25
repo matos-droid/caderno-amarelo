@@ -1,6 +1,6 @@
 (function () {
   try {
-    sessionStorage.setItem("cadernoHomeSeen", "1");
+    sessionStorage.setItem("cadernoFromRecipe", "1");
   } catch (error) {}
 
   document.addEventListener("keydown", function (event) {

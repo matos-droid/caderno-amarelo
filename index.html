@@ -12,11 +12,13 @@
     <script>
       (function () {
         try {
-          if (sessionStorage.getItem("cadernoHomeSeen")) return;
-          if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-            sessionStorage.setItem("cadernoHomeSeen", "1");
-            return;
-          }
+          if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+          var fromRecipe = false;
+          try {
+            fromRecipe = sessionStorage.getItem("cadernoFromRecipe") === "1";
+            sessionStorage.removeItem("cadernoFromRecipe");
+          } catch (error) {}
+          if (fromRecipe || /\/recipes\/[^/?#]+\.html/.test(document.referrer)) return;
           document.documentElement.classList.add("home-intro");
         } catch (error) {}
       })();
