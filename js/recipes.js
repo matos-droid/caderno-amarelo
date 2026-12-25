@@ -806,4 +806,28 @@ window.RECIPES = [
     ],
     notes: "Não abra o forno nos primeiros 15 minutos. A queda de temperatura prejudica o crescimento.",
   },
+  {
+    slug: "frango-teriyaki",
+    href: "recipes/frango-teriyaki.html",
+    name: "Frango Teriyaki",
+    subtitle: "",
+    servings: null,
+    ingredients: [
+      "02 dentes de alho",
+      "½ xícara de shoyu",
+      "01 colher de açúcar",
+      "Água, um pouco",
+      "Frango",
+      "Amido de milho (Maizena)",
+      "Gergelim",
+    ],
+    steps: [
+      "Pique o alho bem pequeno.",
+      "Misture o shoyu, o açúcar e a água.",
+      "Corte o frango em tiras e passe um pouco de amido de milho dos dois lados.",
+      "Aqueça uma frigideira e doure o frango dos dois lados. Quando estiver bem dourado, junte o alho e mexa. Depois de cerca de 2 minutos, acrescente o molho e deixe reduzir.",
+      "Finalize com gergelim.",
+    ],
+    notes: "",
+  },
 ];
