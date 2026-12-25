@@ -3,67 +3,31 @@ body.home::before {
   margin: 23px var(--page-x) 0;
 }
 
-.home-intro-rule {
-  display: none;
-}
-
-html.home-intro .home-intro-rule,
-html.home-intro-play .home-intro-rule {
-  display: block;
-  position: fixed;
-  right: var(--page-x);
-  bottom: 23px;
-  left: var(--page-x);
-  z-index: 2;
-  height: 1px;
-  background: var(--ink);
-  pointer-events: none;
-}
-
-html.home-intro .home-title {
-  position: fixed;
-  top: 50%;
-  right: var(--page-x);
-  left: var(--page-x);
-  z-index: 2;
-  padding: 0;
-  transform: translateY(-50%);
-}
-
-html.home-intro .home-toolbar,
-html.home-intro .recipe-list,
-html.home-intro .home-leaf,
-html.home-intro .empty {
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-}
-
-html.home-intro .home-toolbar {
-  position: absolute;
-  width: 1px;
-  height: 1px;
+html.home-intro,
+html.home-intro body.home {
   overflow: hidden;
-  border: 0;
-  padding: 0;
+}
+
+html.home-intro .home-title,
+html.home-intro-play .home-title {
+  padding-top: var(--intro-pad-top);
+  padding-bottom: var(--intro-pad-bottom);
 }
 
 html.home-intro-play .home-title {
-  transition: transform 800ms ease;
+  transition: padding-top 800ms ease, padding-bottom 800ms ease;
 }
 
-html.home-intro-play .home-toolbar,
-html.home-intro-play .recipe-list,
-html.home-intro-play .home-leaf,
-html.home-intro-play .empty {
-  opacity: 1;
-  visibility: visible;
-  transition: opacity 300ms ease 500ms;
+html.home-intro:not(.home-intro-play) .home-toolbar {
+  border-bottom-color: transparent;
 }
 
-html.home-intro-play .home-intro-rule {
-  opacity: 0;
-  transition: opacity 800ms ease;
+html.home-intro:not(.home-intro-play) .search-bar,
+html.home-intro:not(.home-intro-play) .filter-bar,
+html.home-intro:not(.home-intro-play) .recipe-list,
+html.home-intro:not(.home-intro-play) .home-leaf,
+html.home-intro:not(.home-intro-play) .empty {
+  visibility: hidden;
 }
 
 body.home .page {
@@ -326,11 +290,6 @@ body.home .page {
 @media (max-width: 700px) {
   body.home::before {
     margin-top: 16px;
-  }
-
-  html.home-intro .home-intro-rule,
-  html.home-intro-play .home-intro-rule {
-    bottom: 16px;
   }
 
   .home-title {
