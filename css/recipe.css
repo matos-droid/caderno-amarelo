@@ -66,6 +66,7 @@ section h2 {
   font-size: 13px;
   font-weight: 600;
   letter-spacing: 0.08em;
+  line-height: 19px;
   text-transform: uppercase;
 }
 
@@ -76,6 +77,7 @@ section h2 {
   font-size: 13px;
   font-weight: 400;
   letter-spacing: 0.08em;
+  line-height: 19px;
   text-transform: uppercase;
   white-space: nowrap;
 }
@@ -272,6 +274,11 @@ section h2 {
   justify-content: center;
   width: 100%;
   padding: 12px 0;
+}
+
+.recipe-footer .chip {
+  border-color: #846f3c;
+  color: #846f3c;
 }
 
 @media (max-width: 700px) {

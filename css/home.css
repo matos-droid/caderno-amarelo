@@ -368,6 +368,11 @@ body.home .page {
     font-size: 17px;
   }
 
+  .recipe-list a:hover .recipe-list-tags,
+  .recipe-list a:focus-visible .recipe-list-tags {
+    display: none;
+  }
+
   .home-leaf {
     width: 28px;
   }
