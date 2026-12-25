@@ -159,103 +159,144 @@ h1 {
   }
 }
 
+html.page-nav-forward::view-transition-group(root),
+html.page-nav-back::view-transition-group(root) {
+  overflow: visible;
+}
+
 html.page-nav-forward::view-transition-old(root),
 html.page-nav-back::view-transition-old(root),
 html.page-nav-forward::view-transition-new(root),
 html.page-nav-back::view-transition-new(root) {
-  animation-duration: 460ms;
+  animation-duration: 500ms;
   animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
   animation-fill-mode: both;
   mix-blend-mode: normal;
 }
 
 html.page-nav-forward::view-transition-old(root) {
-  animation-name: page-shift-left;
+  z-index: 1;
+  animation-name: page-darken;
 }
 
 html.page-nav-forward::view-transition-new(root) {
-  animation-name: page-slide-from-right;
-}
-
-html.page-nav-back::view-transition-old(root) {
-  animation-name: page-shift-right;
+  z-index: 2;
+  animation-name: page-slide-from-bottom;
 }
 
 html.page-nav-back::view-transition-new(root) {
-  animation-name: page-slide-from-left;
+  z-index: 1;
+  animation-name: page-undarken;
+}
+
+html.page-nav-back::view-transition-old(root) {
+  z-index: 2;
+  animation-name: page-slide-to-bottom;
 }
 
 html.page-enter,
-html.page-leave {
-  overflow-x: hidden;
+html.page-leave,
+html.page-nav-forward,
+html.page-nav-back {
+  overflow: hidden;
 }
 
 html.page-enter-forward body,
-html.page-enter-back body,
-html.page-leave-forward body,
 html.page-leave-back body {
   will-change: transform;
 }
 
 html.page-enter-forward body {
-  animation: page-slide-from-right 460ms cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-html.page-enter-back body {
-  animation: page-slide-from-left 460ms cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-html.page-leave-forward body {
-  animation: page-shift-left 280ms cubic-bezier(0.4, 0, 1, 1) both;
+  animation: page-slide-from-bottom 500ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 html.page-leave-back body {
-  animation: page-shift-right 280ms cubic-bezier(0.4, 0, 1, 1) both;
+  animation: page-slide-to-bottom 500ms cubic-bezier(0.4, 0, 1, 1) both;
 }
 
-@keyframes page-slide-from-right {
+html.page-leave-forward::after,
+html.page-enter-back::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  background: #000;
+  pointer-events: none;
+}
+
+html.page-leave-forward::after {
+  animation: overlay-in 500ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+html.page-enter-back::after {
+  animation: overlay-out 500ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes page-slide-from-bottom {
   from {
-    transform: translate3d(100%, 0, 0);
+    transform: translate3d(0, 100%, 0);
   }
   to {
     transform: translate3d(0, 0, 0);
   }
 }
 
-@keyframes page-slide-from-left {
+@keyframes page-slide-to-bottom {
   from {
-    transform: translate3d(-100%, 0, 0);
+    transform: translate3d(0, 0, 0);
   }
   to {
-    transform: translate3d(0, 0, 0);
+    transform: translate3d(0, 100%, 0);
   }
 }
 
-@keyframes page-shift-left {
+@keyframes page-darken {
   from {
-    transform: translate3d(0, 0, 0);
+    filter: brightness(1);
   }
   to {
-    transform: translate3d(-22%, 0, 0);
+    filter: brightness(0.2);
   }
 }
 
-@keyframes page-shift-right {
+@keyframes page-undarken {
   from {
-    transform: translate3d(0, 0, 0);
+    filter: brightness(0.2);
   }
   to {
-    transform: translate3d(22%, 0, 0);
+    filter: brightness(1);
+  }
+}
+
+@keyframes overlay-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 0.8;
+  }
+}
+
+@keyframes overlay-out {
+  from {
+    opacity: 0.8;
+  }
+  to {
+    opacity: 0;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html.page-enter-forward body,
-  html.page-enter-back body,
-  html.page-leave-forward body,
   html.page-leave-back body {
     animation: none;
     transform: none;
+  }
+
+  html.page-leave-forward::after,
+  html.page-enter-back::after {
+    animation: none;
+    opacity: 0;
   }
 }
 

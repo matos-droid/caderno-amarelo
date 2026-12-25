@@ -47,7 +47,7 @@
     root.classList.add("page-leave", "page-leave-" + kind);
     window.setTimeout(function () {
       window.location.href = href;
-    }, 280);
+    }, 500);
   }
 
   window.cadernoNavigate = function (href) {
@@ -103,7 +103,12 @@
 
   document.body.addEventListener("animationend", function (event) {
     if (event.target !== document.body) return;
-    if (root.classList.contains("page-enter")) clearMotion();
+    if (root.classList.contains("page-enter-forward")) clearMotion();
+  });
+
+  root.addEventListener("animationend", function (event) {
+    if (event.target !== root) return;
+    if (root.classList.contains("page-enter-back")) clearMotion();
   });
 
   window.addEventListener("pageshow", function (event) {
