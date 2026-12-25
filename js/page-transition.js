@@ -99,6 +99,15 @@
     else root.classList.add("page-enter", "page-enter-" + kind);
   }
 
+  function unlockWhenIdle() {
+    if (document.activeViewTransition) return;
+    clearMotion();
+  }
+
+  function unlockSoon() {
+    window.setTimeout(unlockWhenIdle, 800);
+  }
+
   window.addEventListener("pageswap", function (event) {
     if (reducedMotion()) return;
     var kind = null;
@@ -108,25 +117,40 @@
     if (kind !== "forward" && kind !== "back") kind = kindFromHistory(event);
     if (kind !== "forward" && kind !== "back") return;
     remember(kind);
-    if (!event.viewTransition) return;
+    if (!event.viewTransition) {
+      clearMotion();
+      return;
+    }
     try {
       event.viewTransition.types.add(kind);
     } catch (error) {}
     root.classList.add("page-nav-" + kind);
+    event.viewTransition.finished.finally(clearMotion);
+    unlockSoon();
   });
 
   window.addEventListener("pagereveal", function (event) {
-    if (reducedMotion()) return;
+    if (reducedMotion()) {
+      clearMotion();
+      return;
+    }
     var kind = null;
     try {
       kind = sessionStorage.getItem("cadernoNav");
       if (kind === "forward" || kind === "back") sessionStorage.removeItem("cadernoNav");
     } catch (error) {}
     if (kind === "forward" || kind === "back") applyNavClass(kind);
-    if (!event.viewTransition) return;
+    if (!event.viewTransition) {
+      clearMotion();
+      return;
+    }
     root.classList.remove("page-enter", "page-enter-forward", "page-enter-back");
     event.viewTransition.finished.finally(clearMotion);
+    unlockSoon();
   });
+
+  if (document.readyState === "complete") unlockSoon();
+  else window.addEventListener("load", unlockSoon);
 
   document.body.addEventListener("animationend", function (event) {
     if (event.target !== document.body) return;
@@ -139,9 +163,8 @@
   });
 
   window.addEventListener("pageshow", function (event) {
-    if (event.persisted) {
-      leaving = false;
-      clearMotion();
-    }
+    leaving = false;
+    if (event.persisted) clearMotion();
+    else unlockSoon();
   });
 })();
