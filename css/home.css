@@ -294,6 +294,11 @@ body.home .page {
   background: #ebcc84;
 }
 
+.recipe-list a:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: -2px;
+}
+
 .recipe-list a:hover .recipe-list-tags,
 .recipe-list a:focus-visible .recipe-list-tags {
   display: flex;

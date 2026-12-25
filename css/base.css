@@ -68,11 +68,18 @@ body::before {
   text-transform: uppercase;
   text-decoration: none;
   flex: 0 0 auto;
+  width: fit-content;
+  justify-self: start;
 }
 
 .back-link:hover,
 .back-link:focus-visible {
   color: var(--list);
+}
+
+.back-link:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
 }
 
 .back-arrow {
