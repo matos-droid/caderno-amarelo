@@ -25,63 +25,70 @@
 
       <section class="patterns-section">
         <h2>Cores</h2>
-        <p class="patterns-note">As cores vivem em variáveis no CSS. Qualquer peça nova deve partir destes nomes.</p>
-        <div class="swatch-list">
-          <article class="swatch">
-            <span class="swatch-chip" style="background: var(--ink)"></span>
-            <p class="swatch-name">Ink</p>
-            <p class="swatch-value">--ink · #010403 · texto principal</p>
-          </article>
-          <article class="swatch">
-            <span class="swatch-chip" style="background: var(--muted)"></span>
-            <p class="swatch-name">Muted</p>
-            <p class="swatch-value">--muted · #846f3c · texto secundário</p>
-          </article>
-          <article class="swatch">
-            <span class="swatch-chip" style="background: var(--line)"></span>
-            <p class="swatch-name">Line</p>
-            <p class="swatch-value">--line · #010403 · traços da página</p>
-          </article>
-          <article class="swatch">
-            <span class="swatch-chip" style="background: var(--divider)"></span>
-            <p class="swatch-name">Divider</p>
-            <p class="swatch-value">--divider · #e0bc66 · linhas da lista</p>
-          </article>
-          <article class="swatch">
-            <span class="swatch-chip" style="background: var(--paper)"></span>
-            <p class="swatch-name">Paper</p>
-            <p class="swatch-value">--paper · #edd08b · fundo da página</p>
-          </article>
-          <article class="swatch">
-            <span class="swatch-chip" style="background: var(--list)"></span>
-            <p class="swatch-name">List</p>
-            <p class="swatch-value">--list · #543d0d · nomes da lista</p>
-          </article>
-          <article class="swatch">
-            <span class="swatch-chip" style="background: var(--ingredient-ink)"></span>
-            <p class="swatch-name">Ingredient</p>
-            <p class="swatch-value">--ingredient-ink · #79622b · texto dos ingredientes</p>
-          </article>
-          <article class="swatch">
-            <span class="swatch-chip" style="background: var(--accent)"></span>
-            <p class="swatch-name">Accent</p>
-            <p class="swatch-value">--accent · #010403 · traço e tags</p>
-          </article>
-          <article class="swatch">
-            <span class="swatch-chip" style="background: var(--search)"></span>
-            <p class="swatch-name">Search</p>
-            <p class="swatch-value">--search · transparente · campo de busca</p>
-          </article>
-          <article class="swatch">
-            <span class="swatch-chip" style="background: var(--category-bg)"></span>
-            <p class="swatch-name">Category bg</p>
-            <p class="swatch-value">--category-bg · transparente · fundo do chip</p>
-          </article>
-          <article class="swatch">
-            <span class="swatch-chip" style="background: var(--category-ink)"></span>
-            <p class="swatch-name">Category ink</p>
-            <p class="swatch-value">--category-ink · #010403 · texto e contorno do chip</p>
-          </article>
+        <p class="patterns-note">Cada cor aparece uma vez. Quando outro nome usa o mesmo valor, ele fica anotado na mesma linha.</p>
+        <div class="swatch-groups">
+          <section class="swatch-group">
+            <h3>Texto</h3>
+            <article class="swatch">
+              <span class="swatch-chip" style="background: var(--ink)"></span>
+              <div>
+                <p class="swatch-name">Ink</p>
+                <p class="swatch-value">--ink · #010403</p>
+                <p class="swatch-use">Texto principal. O mesmo valor aparece em --line, --accent e --category-ink.</p>
+              </div>
+            </article>
+            <article class="swatch">
+              <span class="swatch-chip" style="background: var(--list)"></span>
+              <div>
+                <p class="swatch-name">List</p>
+                <p class="swatch-value">--list · #543d0d</p>
+                <p class="swatch-use">Nomes da lista de receitas.</p>
+              </div>
+            </article>
+            <article class="swatch">
+              <span class="swatch-chip" style="background: var(--ingredient-ink)"></span>
+              <div>
+                <p class="swatch-name">Ingredient</p>
+                <p class="swatch-value">--ingredient-ink · #79622b</p>
+                <p class="swatch-use">Texto dos ingredientes.</p>
+              </div>
+            </article>
+            <article class="swatch">
+              <span class="swatch-chip" style="background: var(--muted)"></span>
+              <div>
+                <p class="swatch-name">Muted</p>
+                <p class="swatch-value">--muted · #846f3c</p>
+                <p class="swatch-use">Texto secundário e detalhes da busca.</p>
+              </div>
+            </article>
+          </section>
+          <section class="swatch-group">
+            <h3>Traço e fundo</h3>
+            <article class="swatch">
+              <span class="swatch-chip" style="background: var(--divider)"></span>
+              <div>
+                <p class="swatch-name">Divider</p>
+                <p class="swatch-value">--divider · #e0bc66</p>
+                <p class="swatch-use">Linhas da lista e dos ingredientes.</p>
+              </div>
+            </article>
+            <article class="swatch">
+              <span class="swatch-chip" style="background: var(--paper)"></span>
+              <div>
+                <p class="swatch-name">Paper</p>
+                <p class="swatch-value">--paper · #edd08b</p>
+                <p class="swatch-use">Fundo da página. --search usa o mesmo valor.</p>
+              </div>
+            </article>
+            <article class="swatch">
+              <span class="swatch-chip swatch-chip-clear"></span>
+              <div>
+                <p class="swatch-name">Category bg</p>
+                <p class="swatch-value">--category-bg · transparente</p>
+                <p class="swatch-use">Fundo do chip. O contorno usa --category-ink.</p>
+              </div>
+            </article>
+          </section>
         </div>
       </section>
 
@@ -128,7 +135,7 @@
           <article class="type-sample">
             <div class="type-legend">
               <p class="sample-name">Ingredient</p>
-              <p class="sample-meta">--ingredient · ingredientes · 14px · #79622b</p>
+              <p class="sample-meta">--ingredient · 14px · #79622b</p>
             </div>
             <div class="type-specimen">
               <p class="type-ingredient">1 kg de filé mignon em tiras</p>
@@ -146,7 +153,7 @@
           <article class="type-sample">
             <div class="type-legend">
               <p class="sample-name">Section label</p>
-              <p class="sample-meta">h2 · seções da receita</p>
+              <p class="sample-meta">h2 · seções da receita · 13px</p>
             </div>
             <div class="type-specimen">
               <p class="type-section-label">Ingredientes</p>
@@ -157,12 +164,12 @@
 
       <section class="patterns-section">
         <h2>Espaço</h2>
-        <p class="patterns-note">O espaço principal da página acompanha a largura da tela.</p>
+        <p class="patterns-note">A margem lateral da página muda com a largura da tela. Tags e busca usam cantos retos.</p>
         <div class="space-list">
           <article class="space-sample">
-            <p class="sample-name">Space</p>
-            <p class="sample-meta">--space · intervalo entre blocos da página</p>
-            <span class="space-bar" style="width: var(--space)"></span>
+            <p class="sample-name">Page margin</p>
+            <p class="sample-meta">--page-x · 40px no desktop · 24px no celular</p>
+            <span class="space-bar" style="width: var(--page-x)"></span>
           </article>
           <article class="space-sample">
             <p class="sample-name">Card radius</p>
@@ -189,7 +196,7 @@
           <article class="type-sample">
             <div class="type-legend">
               <p class="sample-name">Category chip</p>
-              <p class="sample-meta">IBM Plex Sans Condensed · 10 · semibold · contorno preto</p>
+              <p class="sample-meta">IBM Plex Sans Condensed · 10 · semibold</p>
             </div>
             <div class="type-specimen">
               <div class="patterns-row">
@@ -210,7 +217,7 @@
                   <button type="button" class="chip chip-category chip-filter" aria-pressed="false">Pratos principais</button>
                   <button type="button" class="chip chip-category chip-filter" aria-pressed="true">Molhos</button>
                 </div>
-                <span class="filter-separator" aria-hidden="true"></span>
+                <span class="filter-sep" aria-hidden="true"></span>
                 <div class="filter-group" role="group">
                   <button type="button" class="chip chip-category chip-filter" aria-pressed="false">Carnes</button>
                   <button type="button" class="chip chip-category chip-filter" aria-pressed="false">Aves</button>
@@ -286,17 +293,6 @@
                   <p class="subtitle">Filé e fritas à moda peruana com aji panco</p>
                 </div>
               </header>
-            </div>
-          </article>
-          <article class="type-sample">
-            <div class="type-legend">
-              <p class="sample-name">Porções</p>
-            </div>
-            <div class="type-specimen">
-              <div class="ingredients-head">
-                <h2>Ingredientes</h2>
-                <p class="servings">4 porções</p>
-              </div>
             </div>
           </article>
         </div>
