@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pão de Queijo Mineiro · Caderno Amarelo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@400;500;600&family=Lora:wght@400;500;600;700&family=Syne:wght@800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../css/base.css" />
+    <link rel="stylesheet" href="../css/recipe.css" />
+  </head>
+  <body data-recipe="pao-de-queijo-mineiro">
+    <article class="page">
+      <header class="recipe-header">
+        <div class="kicker-row">
+          <a class="back-link" href="../index.html"><svg class="back-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M9.5 3.25 4 8l5.5 4.75"></path><path d="M4 8h8.5"></path></svg> Receitas</a>
+        </div>
+        <div class="recipe-heading">
+          <h1>Pão de Queijo Mineiro</h1>
+        </div>
+      </header>
+
+      <div class="recipe-rule" aria-hidden="true"><span></span><span></span></div>
+
+      <div class="recipe-body">
+        <section class="ingredients">
+          <div class="ingredients-head">
+            <h2>Ingredientes</h2>
+          </div>
+          <ul>
+            <li>01 kg de polvilho doce</li>
+            <li>02 copos americanos de leite até a linha</li>
+            <li>02 copos americanos de água até a linha</li>
+            <li>2/3 de copo americano de óleo</li>
+            <li>01 colher de sal</li>
+            <li>Queijo Canastra ralado (quanto mais, melhor)</li>
+            <li>06 ovos</li>
+          </ul>
+        </section>
+
+        <section class="method">
+          <h2>Modo de preparo</h2>
+          <ol>
+            <li>Ferva a água, o leite, o óleo e o sal até o leite subir.</li>
+            <li>Jogue no polvilho doce aos poucos, mexendo com uma colher para não queimar a mão.</li>
+            <li>
+              Espere esfriar e jogue os ovos aos poucos.
+              <ul class="item-note">
+                <li>Se não esperar esfriar, os ovos cozinham.</li>
+              </ul>
+            </li>
+            <li>Vá jogando o queijo e misturando a massa com a mão para finalizar.</li>
+            <li>Com uma colher de sopa, retire mini porções da massa e enrole com a outra mão untada em óleo.</li>
+            <li>Leve ao forno pré-aquecido a 220°C e mantenha essa temperatura por cerca de 8 a 10 minutos, até começarem a crescer e firmar. Abaixe para 180°C e deixe por mais 15 a 20 minutos, até ficar com cara de delícia.</li>
+          </ol>
+        </section>
+
+        <ul class="notes">
+          <li>Não abra o forno nos primeiros 15 minutos. A queda de temperatura prejudica o crescimento.</li>
+        </ul>
+      </div>
+      <footer class="recipe-footer">
+        <img class="recipe-leaf" src="../assets/leaf.png" alt="" width="34" height="38" />
+        <div id="categories" class="chip-list" aria-label="Categorias"></div>
+      </footer>
+    </article>
+
+    <script src="../js/recipes.js"></script>
+    <script>
+      window.RECIPE = (window.RECIPES || []).find(function (recipe) {
+        return recipe.slug === document.body.getAttribute("data-recipe");
+      });
+    </script>
+    <script src="../js/classify.js"></script>
+    <script src="../js/recipe-page.js"></script>
+  </body>
+</html>
