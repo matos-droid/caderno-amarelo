@@ -96,6 +96,14 @@
       } catch (error) {}
     }
 
+    const label = control.querySelector(".wake-label");
+    if (label) {
+      label.addEventListener("click", function () {
+        button.focus();
+        button.click();
+      });
+    }
+
     button.addEventListener("click", async function () {
       if (pending) return;
       pending = true;
