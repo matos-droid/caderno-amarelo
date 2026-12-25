@@ -23,7 +23,7 @@ body[data-recipe] .page {
   display: grid;
   grid-template-columns: minmax(16rem, 0.72fr) minmax(20rem, 1.45fr);
   gap: 40px;
-  margin: 0 0 34px;
+  margin: 0;
 }
 
 .recipe-rule span {
@@ -37,7 +37,7 @@ body[data-recipe] .page {
   justify-content: space-between;
   align-items: baseline;
   gap: 0.75rem;
-  margin-bottom: 18px;
+  margin-bottom: 15px;
 }
 
 .ingredients-head h2,
@@ -71,12 +71,12 @@ section h2 {
   align-items: start;
   align-content: start;
   min-height: 0;
-  padding: 0 23px;
+  padding: 0;
 }
 
 .method-column {
   display: grid;
-  gap: 18px;
+  gap: 0;
   align-content: start;
 }
 
@@ -84,7 +84,7 @@ section h2 {
 .method {
   background: transparent;
   border: 0;
-  padding: 0;
+  padding: 32px 24px 20px;
 }
 
 .ingredients {
@@ -100,8 +100,12 @@ section h2 {
 }
 
 .ingredients li {
-  padding: 11px 0 10px;
-  border-bottom: 1px solid color-mix(in srgb, var(--ink) 28%, var(--paper));
+  padding: 5.7px 0;
+  border-bottom: 1px solid var(--divider);
+}
+
+.ingredients li:last-child {
+  border-bottom: 0;
 }
 
 .ingredients-subtitle {
@@ -128,7 +132,12 @@ section h2 {
 }
 
 .method h2 {
-  margin-bottom: 18px;
+  margin-bottom: 16px;
+}
+
+.method {
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--ink);
 }
 
 .method ol {
@@ -140,8 +149,8 @@ section h2 {
 
 .method ol > li {
   position: relative;
-  padding: 16px 0 16px calc(var(--step-circle) + var(--step-gap));
-  border-bottom: 1px solid color-mix(in srgb, var(--ink) 28%, var(--paper));
+  padding: 14px 0 14px calc(var(--step-circle) + var(--step-gap));
+  border-bottom: 1px solid var(--divider);
   counter-increment: method-step;
 }
 
@@ -183,7 +192,13 @@ section h2 {
 }
 
 .method ol > li:last-child {
-  padding-bottom: 16px;
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.method ol > li:not(:first-child)::before,
+.method ol > li:not(:first-child)::after {
+  top: 14px;
 }
 
 .method .item-note {
@@ -201,8 +216,8 @@ section h2 {
 
 .notes {
   margin: 0;
-  padding: 14px 0 0;
-  border-top: 1px solid var(--ink);
+  padding: 0 24px;
+  border: 0;
   color: var(--muted);
   font-family: var(--serif);
   font-size: 14px;
@@ -221,19 +236,22 @@ section h2 {
 .recipe-footer {
   display: grid;
   justify-items: center;
-  gap: 28px;
+  gap: 0;
   margin-top: auto;
-  padding: 48px 0 8px;
+  padding: 48px 0 0;
 }
 
 .recipe-leaf {
   display: block;
   width: 34px;
   height: auto;
+  margin-bottom: 48px;
 }
 
 .recipe-footer .chip-list {
   justify-content: center;
+  width: 100%;
+  padding: 12px 0;
 }
 
 @media (max-width: 700px) {
@@ -258,21 +276,18 @@ section h2 {
     padding-right: 0;
   }
 
-  .recipe-rule {
-    margin-bottom: 22px;
-  }
-
   .recipe-rule span + span {
     display: none;
   }
 
   .method {
     --method-size: 16px;
+    border-top: 1px solid var(--ink);
   }
 
   .recipe-footer {
     justify-items: start;
-    padding-top: 40px;
+    padding-top: 48px;
   }
 
   .recipe-leaf {
