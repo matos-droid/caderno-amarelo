@@ -163,14 +163,15 @@
 
 .type-method {
   margin: 0;
-  font-size: clamp(1.15rem, 1.6vw, 1.35rem);
-  line-height: 1.5;
+  font-size: 22px;
+  line-height: 32px;
 }
 
 .type-ingredient {
   margin: 0;
+  color: var(--ingredient-ink);
   font-size: var(--ingredient);
-  line-height: 1.4;
+  line-height: 19px;
 }
 
 .type-small {

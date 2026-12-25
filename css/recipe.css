@@ -88,9 +88,10 @@ section h2 {
 }
 
 .ingredients {
+  color: var(--ingredient-ink);
   font-family: var(--serif);
   font-size: var(--ingredient);
-  line-height: 1.4;
+  line-height: 19px;
 }
 
 .ingredients ul {
@@ -123,12 +124,12 @@ section h2 {
 }
 
 .method {
-  --method-size: 18px;
+  --method-size: 22px;
   --step-circle: 22px;
   --step-gap: 12px;
   font-family: var(--serif);
   font-size: var(--method-size);
-  line-height: 1.45;
+  line-height: 32px;
 }
 
 .method h2 {
@@ -281,7 +282,8 @@ section h2 {
   }
 
   .method {
-    --method-size: 16px;
+    --method-size: 18px;
+    line-height: 26px;
     border-top: 1px solid var(--ink);
   }
 

@@ -2,6 +2,7 @@
   --ink: #010403;
   --muted: #846f3c;
   --list: #543d0d;
+  --ingredient-ink: #79622b;
   --line: #010403;
   --divider: #e0bc66;
   --paper: #edd08b;
@@ -15,7 +16,7 @@
   --page-x: 40px;
   --title: 32px;
   --body: 18px;
-  --ingredient: 18px;
+  --ingredient: 14px;
   --small: 15px;
   --sans: "IBM Plex Sans Condensed", ui-sans-serif, system-ui, sans-serif;
   --serif: "Lora", "Iowan Old Style", Palatino, Georgia, serif;
@@ -147,7 +148,7 @@ h1 {
     --page-x: 24px;
     --title: 28px;
     --body: 16px;
-    --ingredient: 16px;
+    --ingredient: 14px;
   }
 
   body::before {
