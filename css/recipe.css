@@ -54,10 +54,10 @@ section h2 {
 
 .servings {
   margin: 0;
-  color: var(--ink);
+  color: var(--muted);
   font-family: var(--sans);
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 400;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   white-space: nowrap;
