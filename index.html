@@ -15,25 +15,27 @@
       <header class="home-header">
         <h1 class="home-title">Caderno Amarelo</h1>
         <div class="home-toolbar">
-          <form class="search-bar" id="search-form" role="search">
-            <label class="search-field">
-              <span class="visually-hidden">Buscar receita</span>
-              <input
-                class="search"
-                id="search"
-                type="search"
-                placeholder="Busca"
-                autocomplete="off"
-              />
-            </label>
-            <span class="search-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-                <circle cx="11" cy="11" r="7"></circle>
-                <path d="M20 20l-3.5-3.5"></path>
-              </svg>
-            </span>
-            <button class="search-submit" type="submit">Buscar</button>
-          </form>
+          <div class="home-search">
+            <form class="search-bar" id="search-form" role="search">
+              <label class="search-field">
+                <span class="visually-hidden">Buscar receita</span>
+                <input
+                  class="search"
+                  id="search"
+                  type="search"
+                  placeholder="Busca"
+                  autocomplete="off"
+                />
+              </label>
+              <span class="search-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                  <circle cx="11" cy="11" r="7"></circle>
+                  <path d="M20 20l-3.5-3.5"></path>
+                </svg>
+              </span>
+              <button class="search-submit" type="submit">Buscar</button>
+            </form>
+          </div>
           <div class="filter-bar">
             <div id="filters" class="chip-list chip-list-filters" aria-label="Filtrar por categoria">
               <button
