@@ -10,6 +10,8 @@
     }
   });
 
+  setupWakeLock();
+
   const handNote = document.querySelector(".hand-note");
   if (handNote) {
     const rotate = (Math.random() * 8 - 4).toFixed(2);
@@ -49,6 +51,93 @@
         return '<span class="chip chip-category">' + escapeHtml(item) + "</span>";
       })
       .join("");
+  }
+
+  function setupWakeLock() {
+    const control = document.querySelector(".wake-control");
+    const button = control && control.querySelector(".wake-switch");
+    const text = button && button.querySelector(".wake-switch-text");
+    if (!control || !button || !text) return;
+
+    if (!("wakeLock" in navigator)) {
+      control.hidden = true;
+      return;
+    }
+
+    let sentinel = null;
+    let wanted = false;
+    let pending = false;
+
+    function render(on) {
+      button.setAttribute("aria-checked", on ? "true" : "false");
+      text.textContent = on ? "On" : "Off";
+    }
+
+    async function acquire() {
+      try {
+        const next = await navigator.wakeLock.request("screen");
+        sentinel = next;
+        next.addEventListener("release", function () {
+          if (sentinel === next) sentinel = null;
+        });
+        return true;
+      } catch (error) {
+        sentinel = null;
+        return false;
+      }
+    }
+
+    async function release() {
+      const current = sentinel;
+      sentinel = null;
+      if (!current) return;
+      try {
+        await current.release();
+      } catch (error) {}
+    }
+
+    button.addEventListener("click", async function () {
+      if (pending) return;
+      pending = true;
+      try {
+        if (wanted) {
+          wanted = false;
+          render(false);
+          await release();
+          return;
+        }
+        wanted = true;
+        const ok = await acquire();
+        if (!ok || !wanted) {
+          wanted = false;
+          render(false);
+          await release();
+          return;
+        }
+        render(true);
+      } finally {
+        pending = false;
+      }
+    });
+
+    document.addEventListener("visibilitychange", async function () {
+      if (document.visibilityState !== "visible" || !wanted || sentinel || pending) return;
+      pending = true;
+      try {
+        const ok = await acquire();
+        if (!ok) {
+          wanted = false;
+          render(false);
+        }
+      } finally {
+        pending = false;
+      }
+    });
+
+    window.addEventListener("pagehide", function () {
+      wanted = false;
+      release();
+    });
   }
 
   function escapeHtml(value) {
