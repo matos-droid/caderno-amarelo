@@ -51,11 +51,58 @@
   renderFilters();
   renderList();
 
-  searchInput.addEventListener("input", renderList);
+  const searchClear = document.getElementById("search-clear");
+  const searchGlass = searchClear && searchClear.querySelector(".search-icon-glass");
+  const searchClearIcon = searchClear && searchClear.querySelector(".search-icon-clear");
+
+  function syncSearchClear() {
+    if (!searchClear || !searchGlass || !searchClearIcon) return;
+    const hasQuery = searchInput.value.length > 0;
+    searchForm.classList.toggle("has-query", hasQuery);
+    searchClear.classList.toggle("is-clear", hasQuery);
+    searchClear.setAttribute("aria-label", hasQuery ? "Limpar busca" : "Buscar");
+    searchClear.tabIndex = hasQuery ? 0 : -1;
+    if (hasQuery) {
+      searchGlass.setAttribute("hidden", "");
+      searchClearIcon.removeAttribute("hidden");
+    } else {
+      searchGlass.removeAttribute("hidden");
+      searchClearIcon.setAttribute("hidden", "");
+    }
+  }
+
+  function clearSearch() {
+    searchInput.value = "";
+    syncSearchClear();
+    renderList();
+    searchInput.focus();
+  }
+
+  searchInput.addEventListener("input", function () {
+    syncSearchClear();
+    renderList();
+  });
   searchForm.addEventListener("submit", function (event) {
     event.preventDefault();
     renderList();
+    searchInput.blur();
   });
+  searchInput.addEventListener("keydown", function (event) {
+    if (event.key === "Escape") {
+      event.preventDefault();
+      clearSearch();
+    }
+  });
+  if (searchClear) {
+    searchClear.addEventListener("click", function () {
+      if (!searchInput.value) {
+        searchInput.focus();
+        return;
+      }
+      clearSearch();
+    });
+  }
+  syncSearchClear();
 
   toggle.addEventListener("click", function () {
     expanded = !expanded;
