@@ -50,6 +50,10 @@
 
   renderFilters();
   renderList();
+  window.cadernoPreparePage = function () {
+    if (!filtersRoot.childNodes.length) renderFilters();
+    if (!listRoot.childNodes.length) renderList();
+  };
 
   const searchClear = document.getElementById("search-clear");
   const searchGlass = searchClear && searchClear.querySelector(".search-icon-glass");
