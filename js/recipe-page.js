@@ -236,6 +236,7 @@
       if (!section.classList.contains("is-shopping") || event.button !== 0) return;
       const row = event.target.closest(".shop-item");
       if (!row || !section.contains(row)) return;
+      if (event.pointerType === "touch" && event.target !== row.querySelector("input")) return;
       const item = row.closest("li");
       const input = row.querySelector("input");
       if (!item || !input) return;

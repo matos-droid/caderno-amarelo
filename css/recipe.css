@@ -226,7 +226,7 @@ body[data-recipe] .page {
   user-select: none;
 }
 
-.ingredients.is-shopping .shop-item {
+.ingredients.is-shopping .shop-item input {
   touch-action: none;
 }
 
