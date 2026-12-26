@@ -29,10 +29,12 @@
   setupWakeLock();
   placeHandNote();
   fillRecipeCategories();
+  setupShoppingList();
   window.cadernoPreparePage = function () {
     setupWakeLock();
     placeHandNote();
     fillRecipeCategories();
+    setupShoppingList();
   };
 
   const recipeBody = document.querySelector(".recipe-body");
@@ -77,6 +79,94 @@
         return '<span class="chip chip-category">' + escapeHtml(item) + "</span>";
       })
       .join("");
+  }
+
+  function setupShoppingList() {
+    const section = document.querySelector(".ingredients");
+    const head = section && section.querySelector(".ingredients-head");
+    if (!section || !head || head.dataset.shopReady === "1") return;
+    head.dataset.shopReady = "1";
+
+    const slug = document.body.getAttribute("data-recipe") || "recipe";
+    const storageKey = "cadernoShop:" + slug;
+    const items = Array.prototype.slice.call(section.querySelectorAll("ul > li"));
+    const button = document.createElement("button");
+    button.className = "shop-toggle";
+    button.type = "button";
+    button.setAttribute("aria-pressed", "false");
+    button.setAttribute("aria-label", "Lista de compras");
+    button.innerHTML =
+      '<svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">' +
+      '<rect class="shop-toggle-frame" x="0.75" y="0.75" width="30.5" height="30.5" fill="none" stroke="currentColor" stroke-width="1.5"></rect>' +
+      '<path d="M7.2 10.2 8.6 11.6 11.4 8.6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"></path>' +
+      '<path d="M14 10.4h11" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"></path>' +
+      '<path d="M7.2 16.2 8.6 17.6 11.4 14.6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"></path>' +
+      '<path d="M14 16.4h11" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"></path>' +
+      '<path d="M7.2 22.2 8.6 23.6 11.4 20.6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"></path>' +
+      '<path d="M14 22.4h11" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"></path>' +
+      "</svg>";
+    head.appendChild(button);
+
+    function readChecks() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(storageKey) || "[]");
+        return Array.isArray(saved) ? saved : [];
+      } catch (error) {
+        return [];
+      }
+    }
+
+    function writeChecks(checks) {
+      try {
+        localStorage.setItem(storageKey, JSON.stringify(checks));
+      } catch (error) {}
+    }
+
+    function setShopping(on) {
+      section.classList.toggle("is-shopping", on);
+      button.setAttribute("aria-pressed", on ? "true" : "false");
+      const checks = readChecks();
+      items.forEach(function (item, index) {
+        const label = item.querySelector(".shop-item");
+        if (!on) {
+          if (label) item.textContent = label.querySelector("span").textContent;
+          item.classList.remove("is-checked");
+          return;
+        }
+        if (!label) {
+          const text = item.textContent;
+          item.textContent = "";
+          const row = document.createElement("label");
+          row.className = "shop-item";
+          const input = document.createElement("input");
+          input.type = "checkbox";
+          input.checked = checks.indexOf(index) !== -1;
+          const span = document.createElement("span");
+          span.textContent = text;
+          row.appendChild(input);
+          row.appendChild(span);
+          item.appendChild(row);
+          input.addEventListener("change", function () {
+            item.classList.toggle("is-checked", input.checked);
+            const next = items
+              .map(function (entry, entryIndex) {
+                const box = entry.querySelector("input");
+                return box && box.checked ? entryIndex : -1;
+              })
+              .filter(function (entryIndex) {
+                return entryIndex !== -1;
+              });
+            writeChecks(next);
+          });
+        }
+        const input = item.querySelector("input");
+        item.classList.toggle("is-checked", !!(input && input.checked));
+      });
+    }
+
+    button.addEventListener("click", function () {
+      setShopping(button.getAttribute("aria-pressed") !== "true");
+    });
   }
 
   function setupWakeLock() {
