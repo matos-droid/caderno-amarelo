@@ -223,7 +223,7 @@
       let finished = false;
       function finish(event) {
         if (finished || token !== shopMotion) return;
-        if (event && (event.target !== sample || event.propertyName !== "width")) return;
+        if (event && (event.target !== sample || event.propertyName !== "transform")) return;
         finished = true;
         if (sample) sample.removeEventListener("transitionend", finish);
         unmountChecks();
