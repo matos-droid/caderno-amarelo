@@ -33,11 +33,14 @@
   );
 
   const featured = ["Pratos principais", "Acompanhamentos", "Molhos", "Sobremesas", "Arrozes"];
+  const mealTypes = ["Pratos principais", "Acompanhamentos", "Lanches", "Molhos", "Sobremesas", "Arrozes", "Massas"];
   const overflowGroups = [
+    ["Lanches", "Massas"],
     ["Carnes", "Aves", "Peixes e frutos do mar"],
     ["Assados", "Grelhados", "Fritos", "Salteados"],
     ["Brasileira", "Italiana", "Peruana"],
   ];
+  const mobileQuery = window.matchMedia("(max-width: 700px)");
   const featuredVisible = featured.filter(function (category) {
     return categories.indexOf(category) !== -1;
   });
@@ -47,6 +50,7 @@
 
   let activeCategory = "";
   let expanded = false;
+  let searchOpen = false;
 
   renderFilters();
   renderList();
@@ -61,7 +65,7 @@
     searchForm.classList.toggle("has-query", hasQuery);
     searchClear.classList.toggle("is-clear", hasQuery);
     searchClear.setAttribute("aria-label", hasQuery ? "Limpar busca" : "Buscar");
-    searchClear.tabIndex = hasQuery ? 0 : -1;
+    searchClear.tabIndex = hasQuery || mobileQuery.matches ? 0 : -1;
     if (hasQuery) {
       searchGlass.setAttribute("hidden", "");
       searchClearIcon.removeAttribute("hidden");
@@ -74,12 +78,14 @@
   function clearSearch() {
     searchInput.value = "";
     syncSearchClear();
+    syncMobileChrome();
     renderList();
     searchInput.focus();
   }
 
   searchInput.addEventListener("input", function () {
     syncSearchClear();
+    syncMobileChrome();
     renderList();
   });
   searchForm.addEventListener("submit", function (event) {
@@ -95,6 +101,10 @@
   });
   if (searchClear) {
     searchClear.addEventListener("click", function () {
+      if (mobileQuery.matches && !searchOpen) {
+        openMobileSearch();
+        return;
+      }
       if (!searchInput.value) {
         searchInput.focus();
         return;
@@ -103,31 +113,112 @@
     });
   }
   syncSearchClear();
+  syncMobileChrome();
+
+  searchInput.addEventListener("focus", function () {
+    if (!mobileQuery.matches) return;
+    searchOpen = true;
+    expanded = false;
+    syncExpanded();
+    syncMobileChrome();
+  });
+
+  searchInput.addEventListener("blur", function () {
+    if (!mobileQuery.matches || searchInput.value) return;
+    window.setTimeout(function () {
+      if (document.activeElement === searchInput || document.activeElement === searchClear) return;
+      searchOpen = false;
+      syncMobileChrome();
+    }, 0);
+  });
 
   toggle.addEventListener("click", function () {
     expanded = !expanded;
+    if (mobileQuery.matches && expanded) {
+      searchOpen = false;
+      searchInput.blur();
+    }
     syncExpanded();
+    syncMobileChrome();
   });
 
+  document.querySelector(".filter-bar").addEventListener("click", function (event) {
+    const button = event.target.closest("[data-category]");
+    if (!button) return;
+    const category = button.getAttribute("data-category");
+    activeCategory = activeCategory === category ? "" : category;
+    Array.prototype.forEach.call(document.querySelectorAll("[data-category]"), function (item) {
+      item.setAttribute("aria-pressed", item.getAttribute("data-category") === activeCategory ? "true" : "false");
+    });
+    if (!mobileQuery.matches && overflow.indexOf(activeCategory) !== -1) {
+      expanded = true;
+      syncExpanded();
+    }
+    renderList();
+  });
+
+  mobileQuery.addEventListener("change", function () {
+    searchOpen = false;
+    expanded = false;
+    renderFilters();
+    syncMobileChrome();
+  });
+
+  function openMobileSearch() {
+    searchOpen = true;
+    expanded = false;
+    syncExpanded();
+    syncMobileChrome();
+    searchInput.focus();
+  }
+
+  function syncMobileChrome() {
+    const toolbar = document.querySelector(".home-toolbar");
+    if (!toolbar) return;
+    const mobile = mobileQuery.matches;
+    if (!mobile) searchOpen = false;
+    toolbar.classList.toggle("is-search-open", mobile && (searchOpen || searchInput.value.length > 0));
+    toolbar.classList.toggle("is-categories-open", mobile && expanded);
+    if (typeof searchClear !== "undefined" && searchClear && mobile) searchClear.tabIndex = 0;
+  }
+
   function renderFilters() {
-    filtersRoot.innerHTML = featuredVisible.map(chipHtml).join("");
-    moreRoot.innerHTML = groupedOverflowHtml();
+    if (mobileQuery.matches) {
+      filtersRoot.innerHTML = "";
+      moreRoot.innerHTML = '<div class="filter-groups">' + groupedHtml(mobileGroups()) + "</div>";
+    } else {
+      filtersRoot.innerHTML = featuredVisible.map(chipHtml).join("");
+      moreRoot.innerHTML = groupedOverflowHtml();
+    }
     toggle.hidden = overflow.length === 0;
     syncExpanded();
+    syncPressed();
+  }
 
-    document.querySelector(".filter-bar").addEventListener("click", function (event) {
-      const button = event.target.closest("[data-category]");
-      if (!button) return;
-      const category = button.getAttribute("data-category");
-      activeCategory = activeCategory === category ? "" : category;
-      Array.prototype.forEach.call(document.querySelectorAll("[data-category]"), function (item) {
-        item.setAttribute("aria-pressed", item.getAttribute("data-category") === activeCategory ? "true" : "false");
+  function mobileGroups() {
+    return [mealTypes]
+      .concat(overflowGroups.slice(1))
+      .map(function (group) {
+        return group.filter(function (category) {
+          return categories.indexOf(category) !== -1;
+        });
+      })
+      .filter(function (group) {
+        return group.length > 0;
       });
-      if (overflow.indexOf(activeCategory) !== -1) {
-        expanded = true;
-        syncExpanded();
-      }
-      renderList();
+  }
+
+  function groupedHtml(groups) {
+    return groups
+      .map(function (group) {
+        return '<div class="filter-group">' + group.map(chipHtml).join("") + "</div>";
+      })
+      .join("");
+  }
+
+  function syncPressed() {
+    Array.prototype.forEach.call(document.querySelectorAll("[data-category]"), function (item) {
+      item.setAttribute("aria-pressed", item.getAttribute("data-category") === activeCategory ? "true" : "false");
     });
   }
 
@@ -167,7 +258,7 @@
   }
 
   function syncExpanded() {
-    moreRoot.hidden = !expanded;
+    moreRoot.hidden = mobileQuery.matches ? false : !expanded;
     toggle.setAttribute("aria-expanded", expanded ? "true" : "false");
     toggle.setAttribute("aria-label", expanded ? "Mostrar menos categorias" : "Mostrar mais categorias");
   }

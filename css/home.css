@@ -234,6 +234,7 @@ body.home .page {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 6px;
   width: 23px;
   height: 23px;
   padding: 0;
@@ -241,6 +242,14 @@ body.home .page {
   background: transparent;
   color: var(--ink);
   cursor: pointer;
+}
+
+.filter-toggle-label {
+  display: none;
+}
+
+.filter-group {
+  display: contents;
 }
 
 .filter-toggle svg {
@@ -375,9 +384,133 @@ body.home .page {
     line-height: 28px;
   }
 
+  .home-toolbar {
+    display: grid;
+    grid-template-columns: 32px 1fr;
+    align-items: center;
+    gap: 0;
+    padding: 16px 0;
+  }
+
+  .search-bar {
+    grid-column: 1;
+    grid-row: 1;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .search-field {
+    display: none;
+  }
+
+  .search-icon {
+    order: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .filter-bar {
+    display: contents;
+  }
+
+  .filter-tags {
+    display: grid;
+    grid-template-rows: 0fr;
+    grid-column: 1 / -1;
+    grid-row: 2;
+    width: 100%;
+    overflow: hidden;
+    visibility: hidden;
+    transition: grid-template-rows 0.35s ease, visibility 0s linear 0.35s;
+  }
+
+  .chip-list-filters {
+    display: none;
+  }
+
+  .chip-list-more,
+  .chip-list-more[hidden] {
+    display: block;
+    width: 100%;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .filter-groups {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    width: 100%;
+    padding: 16px 0 0;
+  }
+
+  .filter-group {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+  }
+
   .filter-toggle {
-    width: 28px;
-    height: 28px;
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
+    width: auto;
+    height: 32px;
+    padding: 0;
+    white-space: nowrap;
+  }
+
+  .filter-toggle svg {
+    transition: transform 0.35s ease;
+  }
+
+  .filter-toggle-label {
+    display: inline;
+    font-family: var(--sans);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .home-toolbar.is-search-open {
+    grid-template-columns: 1fr;
+  }
+
+  .home-toolbar.is-search-open .search-bar {
+    grid-column: 1 / -1;
+    width: 100%;
+    padding: 0 8px 0 10px;
+    justify-content: flex-start;
+  }
+
+  .home-toolbar.is-search-open .search-field {
+    display: flex;
+  }
+
+  .home-toolbar.is-search-open .search-icon {
+    order: 2;
+    width: 16px;
+    height: 16px;
+  }
+
+  .home-toolbar.is-search-open .filter-toggle {
+    display: none;
+  }
+
+  .home-toolbar.is-categories-open .filter-tags {
+    grid-template-rows: 1fr;
+    visibility: visible;
+    transition: grid-template-rows 0.35s ease, visibility 0s;
+  }
+
+  .chip-list-more .filter-sep {
+    display: none;
   }
 
   .recipe-name {
@@ -391,5 +524,13 @@ body.home .page {
 
   .home-leaf {
     width: 28px;
+  }
+}
+
+@media (max-width: 700px) and (prefers-reduced-motion: reduce) {
+  .filter-tags,
+  .home-toolbar.is-categories-open .filter-tags,
+  .filter-toggle svg {
+    transition: none;
   }
 }
