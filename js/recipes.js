@@ -936,5 +936,32 @@ window.RECIPES = [
       "Pegue pequenas porções, recheie com o queijo, molde e passe na farinha de linhaça."
     ],
     notes: "",
+  },
+  {
+    slug: "bolo-de-cenoura",
+    href: "recipes/bolo-de-cenoura.html",
+    name: "Bolo de Cenoura",
+    subtitle: "",
+    servings: null,
+    ingredients: [
+      "3 cenouras médias raladas",
+      "2 xícaras de açúcar",
+      "2 xícaras e meia de farinha de trigo",
+      "½ xícara de óleo",
+      "3 ovos grandes ou 4 pequenos",
+      "1 colher (sopa) de fermento em pó",
+      "2 colheres (sopa) de manteiga",
+      "3 colheres (sopa) de chocolate em pó",
+      "1 xícara de leite",
+      "1 xícara de açúcar",
+    ],
+    steps: [
+      "No liquidificador, bata os ovos, o óleo, o açúcar e a cenoura.",
+      "Passe a mistura para uma tigela e acrescente a farinha de trigo. Depois, misture o fermento em pó.",
+      "Despeje a massa em uma forma e asse em forno preaquecido a 180°C por aproximadamente 40 minutos.",
+      "Cobertura: em uma panela, derreta a manteiga. Acrescente o chocolate em pó e misture bem. Junte o açúcar e o leite e mexa até engrossar.",
+      "Depois de assado, despeje a cobertura por cima do bolo.",
+    ],
+    notes: "",
   }
 ];
