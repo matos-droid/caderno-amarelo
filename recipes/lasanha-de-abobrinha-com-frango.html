@@ -31,13 +31,6 @@
       <header class="recipe-header">
         <div class="kicker-row">
           <a class="back-link" href="../index.html"><svg class="back-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M9.5 3.25 4 8l5.5 4.75"></path><path d="M4 8h8.5"></path></svg> Receitas</a>
-          <div class="wake-control">
-            <button class="wake-switch" type="button" role="switch" aria-checked="false" aria-labelledby="wake-label">
-              <span class="wake-switch-text" aria-hidden="true">Off</span>
-              <span class="wake-switch-thumb" aria-hidden="true"></span>
-            </button>
-            <span class="wake-label" id="wake-label">Tela acesa</span>
-          </div>
         </div>
         <div class="recipe-heading">
           <h1>Lasanha de Abobrinha com Frango</h1>
@@ -85,6 +78,17 @@
       </footer>
     </article>
 
+    <div class="wake-reveal">
+      <footer class="wake-footer">
+        <div class="wake-control">
+          <button class="wake-switch" type="button" role="switch" aria-checked="false" aria-labelledby="wake-label">
+            <span class="wake-switch-text" aria-hidden="true">Off</span>
+            <span class="wake-switch-thumb" aria-hidden="true"></span>
+          </button>
+          <span class="wake-label" id="wake-label">Manter tela acesa</span>
+        </div>
+      </footer>
+    </div>
     <script src="../js/recipes.js"></script>
     <script>
       window.RECIPE = (window.RECIPES || []).find(function (recipe) {
