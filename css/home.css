@@ -385,15 +385,16 @@ body.home .page {
   }
 
   .home-toolbar {
-    flex-direction: row;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: 32px 1fr;
     align-items: center;
-    justify-content: space-between;
     gap: 0;
     padding: 16px 0;
   }
 
   .search-bar {
+    grid-column: 1;
+    grid-row: 1;
     width: 32px;
     height: 32px;
     padding: 0;
@@ -411,19 +412,61 @@ body.home .page {
   }
 
   .filter-bar {
-    margin-left: auto;
-    align-items: center;
+    display: contents;
   }
 
-  .filter-tags,
+  .filter-tags {
+    display: grid;
+    grid-template-rows: 0fr;
+    grid-column: 1 / -1;
+    grid-row: 2;
+    width: 100%;
+    overflow: hidden;
+    visibility: hidden;
+    transition: grid-template-rows 0.35s ease, visibility 0s linear 0.35s;
+  }
+
   .chip-list-filters {
     display: none;
   }
 
+  .chip-list-more,
+  .chip-list-more[hidden] {
+    display: block;
+    width: 100%;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .filter-groups {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    width: 100%;
+    padding: 16px 0 0;
+  }
+
+  .filter-group {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+  }
+
   .filter-toggle {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
     width: auto;
     height: 32px;
     padding: 0;
+    white-space: nowrap;
+  }
+
+  .filter-toggle svg {
+    transition: transform 0.35s ease;
   }
 
   .filter-toggle-label {
@@ -435,7 +478,12 @@ body.home .page {
     text-transform: uppercase;
   }
 
+  .home-toolbar.is-search-open {
+    grid-template-columns: 1fr;
+  }
+
   .home-toolbar.is-search-open .search-bar {
+    grid-column: 1 / -1;
     width: 100%;
     padding: 0 8px 0 10px;
     justify-content: flex-start;
@@ -451,49 +499,14 @@ body.home .page {
     height: 16px;
   }
 
-  .home-toolbar.is-search-open .filter-bar {
+  .home-toolbar.is-search-open .filter-toggle {
     display: none;
   }
 
-  .home-toolbar.is-categories-open {
-    display: grid;
-    grid-template-columns: 32px 1fr;
-    align-items: center;
-  }
-
-  .home-toolbar.is-categories-open .filter-bar {
-    display: contents;
-  }
-
-  .home-toolbar.is-categories-open .search-bar {
-    grid-column: 1;
-    grid-row: 1;
-  }
-
-  .home-toolbar.is-categories-open .filter-toggle {
-    grid-column: 2;
-    grid-row: 1;
-    justify-self: end;
-    white-space: nowrap;
-  }
-
-  .home-toolbar.is-categories-open .filter-tags,
-  .home-toolbar.is-categories-open .chip-list-more {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    width: 100%;
-    gap: 16px;
-    grid-column: 1 / -1;
-    grid-row: 2;
-  }
-
-  .home-toolbar.is-categories-open .filter-group {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 6px;
-    width: 100%;
+  .home-toolbar.is-categories-open .filter-tags {
+    grid-template-rows: 1fr;
+    visibility: visible;
+    transition: grid-template-rows 0.35s ease, visibility 0s;
   }
 
   .chip-list-more .filter-sep {
@@ -511,5 +524,13 @@ body.home .page {
 
   .home-leaf {
     width: 28px;
+  }
+}
+
+@media (max-width: 700px) and (prefers-reduced-motion: reduce) {
+  .filter-tags,
+  .home-toolbar.is-categories-open .filter-tags,
+  .filter-toggle svg {
+    transition: none;
   }
 }

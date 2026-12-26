@@ -185,7 +185,7 @@
   function renderFilters() {
     if (mobileQuery.matches) {
       filtersRoot.innerHTML = "";
-      moreRoot.innerHTML = groupedHtml(mobileGroups());
+      moreRoot.innerHTML = '<div class="filter-groups">' + groupedHtml(mobileGroups()) + "</div>";
     } else {
       filtersRoot.innerHTML = featuredVisible.map(chipHtml).join("");
       moreRoot.innerHTML = groupedOverflowHtml();
@@ -258,7 +258,7 @@
   }
 
   function syncExpanded() {
-    moreRoot.hidden = !expanded;
+    moreRoot.hidden = mobileQuery.matches ? false : !expanded;
     toggle.setAttribute("aria-expanded", expanded ? "true" : "false");
     toggle.setAttribute("aria-label", expanded ? "Mostrar menos categorias" : "Mostrar mais categorias");
   }
