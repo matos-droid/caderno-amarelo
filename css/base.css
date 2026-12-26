@@ -37,6 +37,10 @@ body {
   line-height: 1.45;
 }
 
+body[data-recipe] {
+  overscroll-behavior-y: none;
+}
+
 body {
   min-height: 100dvh;
 }
