@@ -52,7 +52,7 @@
 
   window.cadernoNavigate = function (href) {
     var kind = kindOf(href) || "back";
-    if (reducedMotion()) {
+    if (reducedMotion() || leaving) {
       window.location.href = href;
       return;
     }

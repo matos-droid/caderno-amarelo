@@ -3,12 +3,28 @@
     sessionStorage.setItem("cadernoFromRecipe", "1");
   } catch (error) {}
 
-  document.addEventListener("keydown", function (event) {
-    if (event.key === "Escape") {
-      if (window.cadernoNavigate) window.cadernoNavigate("../index.html");
-      else window.location.href = "../index.html";
+  var recipeClosing = false;
+
+  function closeRecipeOnEscape(event) {
+    if (event.key !== "Escape" && event.key !== "Esc") return;
+    if (event.repeat || recipeClosing) return;
+    recipeClosing = true;
+    event.preventDefault();
+    event.stopPropagation();
+    if (document.activeViewTransition) {
+      try {
+        document.activeViewTransition.skipTransition();
+      } catch (error) {}
     }
-  });
+    if (window.cadernoNavigate) window.cadernoNavigate("../index.html");
+    else window.location.href = "../index.html";
+    window.setTimeout(function () {
+      if (document.body && document.body.hasAttribute("data-recipe")) recipeClosing = false;
+    }, 800);
+  }
+
+  document.addEventListener("keydown", closeRecipeOnEscape, true);
+  document.addEventListener("keyup", closeRecipeOnEscape, true);
 
   setupWakeLock();
   placeHandNote();
