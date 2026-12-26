@@ -47,7 +47,7 @@
     root.classList.add("page-leave", "page-leave-" + kind);
     window.setTimeout(function () {
       window.location.href = href;
-    }, 500);
+    }, 680);
   }
 
   window.cadernoNavigate = function (href) {
@@ -105,7 +105,32 @@
   }
 
   function unlockSoon() {
-    window.setTimeout(unlockWhenIdle, 800);
+    window.setTimeout(unlockWhenIdle, 1800);
+  }
+
+  function whenDocumentReady() {
+    if (document.readyState !== "loading") return Promise.resolve();
+    return new Promise(function (resolve) {
+      document.addEventListener("DOMContentLoaded", resolve, { once: true });
+    });
+  }
+
+  function preparePage() {
+    if (typeof window.cadernoPreparePage === "function") window.cadernoPreparePage();
+  }
+
+  function pageReady() {
+    return whenDocumentReady()
+      .then(function () {
+        preparePage();
+        if (document.fonts && document.fonts.ready) return document.fonts.ready;
+      })
+      .then(function () {
+        preparePage();
+      })
+      .catch(function () {
+        preparePage();
+      });
   }
 
   window.addEventListener("pageswap", function (event) {
@@ -145,6 +170,11 @@
       return;
     }
     root.classList.remove("page-enter", "page-enter-forward", "page-enter-back");
+    if (typeof event.viewTransition.waitUntil === "function") {
+      event.viewTransition.waitUntil(pageReady());
+    } else {
+      pageReady();
+    }
     event.viewTransition.finished.finally(clearMotion);
     unlockSoon();
   });

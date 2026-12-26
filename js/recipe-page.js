@@ -11,16 +11,13 @@
   });
 
   setupWakeLock();
-
-  const handNote = document.querySelector(".hand-note");
-  if (handNote) {
-    const rotate = (Math.random() * 8 - 4).toFixed(2);
-    const right = Math.round(32 + Math.random() * 58);
-    const shift = Math.round(Math.random() * 16 - 8);
-    handNote.style.setProperty("--hand-note-rotate", rotate + "deg");
-    handNote.style.setProperty("--hand-note-shift", shift + "px");
-    handNote.style.right = right + "px";
-  }
+  placeHandNote();
+  fillRecipeCategories();
+  window.cadernoPreparePage = function () {
+    setupWakeLock();
+    placeHandNote();
+    fillRecipeCategories();
+  };
 
   const recipeBody = document.querySelector(".recipe-body");
   const method = recipeBody && recipeBody.querySelector(".method");
@@ -37,11 +34,24 @@
     column.appendChild(notes);
   }
 
-  const recipe = window.RECIPE;
-  if (!recipe || !window.RecipeClassify) return;
+  function placeHandNote() {
+    const handNote = document.querySelector(".hand-note");
+    if (!handNote || handNote.dataset.placed === "1") return;
+    const rotate = (Math.random() * 8 - 4).toFixed(2);
+    const right = Math.round(32 + Math.random() * 58);
+    const shift = Math.round(Math.random() * 16 - 8);
+    handNote.style.setProperty("--hand-note-rotate", rotate + "deg");
+    handNote.style.setProperty("--hand-note-shift", shift + "px");
+    handNote.style.right = right + "px";
+    handNote.dataset.placed = "1";
+  }
 
-  const result = window.RecipeClassify.classify(recipe);
-  fillChips("categories", result.categories);
+  function fillRecipeCategories() {
+    const recipe = window.RECIPE;
+    const root = document.getElementById("categories");
+    if (!recipe || !window.RecipeClassify || !root || root.childNodes.length) return;
+    fillChips("categories", window.RecipeClassify.classify(recipe).categories);
+  }
 
   function fillChips(id, items) {
     const root = document.getElementById(id);
@@ -57,7 +67,8 @@
     const control = document.querySelector(".wake-control");
     const button = control && control.querySelector(".wake-switch");
     const text = button && button.querySelector(".wake-switch-text");
-    if (!control || !button || !text) return;
+    if (!control || !button || !text || control.dataset.ready === "1") return;
+    control.dataset.ready = "1";
 
     if (!("wakeLock" in navigator)) {
       control.hidden = true;
