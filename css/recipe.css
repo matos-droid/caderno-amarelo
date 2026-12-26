@@ -176,8 +176,8 @@ body[data-recipe] .page {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 32px;
-  height: 32px;
+  width: 23px;
+  height: 23px;
   margin-left: auto;
   padding: 0;
   border: 0;
@@ -189,8 +189,8 @@ body[data-recipe] .page {
 
 .shop-toggle svg {
   display: block;
-  width: 32px;
-  height: 32px;
+  width: 23px;
+  height: 23px;
 }
 
 .shop-toggle:focus {
@@ -594,6 +594,12 @@ section h2 {
 
   .ingredients-head {
     margin-bottom: 8px;
+  }
+
+  .shop-toggle,
+  .shop-toggle svg {
+    width: 32px;
+    height: 32px;
   }
 
   .shop-item input {
