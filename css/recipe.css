@@ -1,5 +1,5 @@
 :root {
-  --wake-footer-height: 84px;
+  --wake-footer-height: 92px;
 }
 
 body[data-recipe] .page {
@@ -27,7 +27,7 @@ body[data-recipe] .page {
 .wake-control {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   flex: 0 0 auto;
 }
 
@@ -38,9 +38,9 @@ body[data-recipe] .page {
 .wake-switch {
   position: relative;
   box-sizing: border-box;
-  width: 35px;
-  height: 20px;
-  max-height: 20px;
+  width: 48px;
+  height: 28px;
+  max-height: 28px;
   padding: 0;
   border: 1.5px solid var(--ink);
   border-radius: 999px;
@@ -52,11 +52,11 @@ body[data-recipe] .page {
 
 .wake-switch-thumb {
   position: absolute;
-  top: 1.5px;
-  left: 1.5px;
+  top: 2.5px;
+  left: 2.5px;
   box-sizing: border-box;
-  width: 14px;
-  height: 14px;
+  width: 20px;
+  height: 20px;
   border: 1.5px solid var(--ink);
   border-radius: 50%;
   background: var(--paper);
@@ -66,14 +66,14 @@ body[data-recipe] .page {
 .wake-switch-text {
   position: absolute;
   top: 0;
-  right: 4px;
+  right: 5px;
   bottom: 0;
-  left: 17px;
+  left: 24px;
   display: flex;
   align-items: center;
   justify-content: center;
   font-family: var(--sans);
-  font-size: 6px;
+  font-size: 8px;
   font-weight: 600;
   letter-spacing: 0.06em;
   line-height: 1;
@@ -87,14 +87,14 @@ body[data-recipe] .page {
 
 .wake-switch[aria-checked="true"] .wake-switch-thumb {
   left: auto;
-  right: 1.5px;
+  right: 2.5px;
   border-color: var(--paper);
   background: var(--paper);
 }
 
 .wake-switch[aria-checked="true"] .wake-switch-text {
-  right: 17px;
-  left: 4px;
+  right: 24px;
+  left: 5px;
 }
 
 .wake-switch:focus {
