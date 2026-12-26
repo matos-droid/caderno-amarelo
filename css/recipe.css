@@ -118,7 +118,9 @@ body[data-recipe] .page {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .wake-switch-thumb {
+  .wake-switch-thumb,
+  .ingredients li,
+  .shop-item input {
     transition: none;
   }
 }
@@ -219,10 +221,18 @@ body[data-recipe] .page {
   color: var(--ingredient-ink);
 }
 
+.ingredients.is-painting {
+  user-select: none;
+}
+
+.ingredients.is-shopping .shop-item {
+  touch-action: none;
+}
+
 .shop-item {
   display: flex;
   align-items: flex-start;
-  gap: 10px;
+  gap: 0;
   cursor: pointer;
 }
 
@@ -231,12 +241,33 @@ body[data-recipe] .page {
   box-sizing: border-box;
   width: 16px;
   height: 16px;
-  margin: 2px 0 0;
+  margin: 2px 10px 0 0;
   border: 1.5px solid var(--ink);
   border-radius: 0;
   background: transparent;
   flex: 0 0 auto;
   cursor: pointer;
+  transform-origin: left center;
+  transition:
+    width 220ms ease,
+    height 220ms ease,
+    margin 220ms ease,
+    border-width 220ms ease,
+    opacity 220ms ease,
+    transform 220ms ease;
+}
+
+.ingredients.is-shop-collapsed .shop-item {
+  pointer-events: none;
+}
+
+.ingredients.is-shop-collapsed .shop-item input {
+  width: 0;
+  height: 0;
+  margin-right: 0;
+  border-width: 0;
+  opacity: 0;
+  transform: scale(0.2);
 }
 
 .shop-item input:checked {
@@ -322,6 +353,7 @@ section h2 {
 .ingredients li {
   padding: 5.7px 0;
   border-bottom: 1px solid var(--divider);
+  transition: color 220ms ease;
 }
 
 .ingredients li:last-child {
@@ -602,9 +634,17 @@ section h2 {
     height: 32px;
   }
 
+  .shop-toggle svg [stroke] {
+    stroke-width: 1;
+  }
+
   .shop-item input {
     width: 18px;
     height: 18px;
+    margin-top: 3px;
+  }
+
+  .ingredients.is-shop-collapsed .shop-item input {
     margin-top: 3px;
   }
 

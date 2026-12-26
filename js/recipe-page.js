@@ -122,47 +122,151 @@
       } catch (error) {}
     }
 
-    function setShopping(on) {
-      section.classList.toggle("is-shopping", on);
-      button.setAttribute("aria-pressed", on ? "true" : "false");
+    function saveChecks() {
+      const next = items
+        .map(function (entry, entryIndex) {
+          const box = entry.querySelector("input");
+          return box && box.checked ? entryIndex : -1;
+        })
+        .filter(function (entryIndex) {
+          return entryIndex !== -1;
+        });
+      writeChecks(next);
+    }
+
+    function applyCheck(item, checked) {
+      const input = item && item.querySelector("input");
+      if (!input || input.checked === checked) return;
+      input.checked = checked;
+      item.classList.toggle("is-checked", checked);
+    }
+
+    let painting = false;
+    let paintChecked = false;
+    let suppressClick = false;
+    let shopMotion = 0;
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    function stopPaint() {
+      painting = false;
+      section.classList.remove("is-painting");
+    }
+
+    function mountChecks() {
       const checks = readChecks();
       items.forEach(function (item, index) {
-        const label = item.querySelector(".shop-item");
-        if (!on) {
-          if (label) item.textContent = label.querySelector("span").textContent;
-          item.classList.remove("is-checked");
-          return;
-        }
+        let label = item.querySelector(".shop-item");
         if (!label) {
           const text = item.textContent;
           item.textContent = "";
-          const row = document.createElement("label");
-          row.className = "shop-item";
+          label = document.createElement("label");
+          label.className = "shop-item";
           const input = document.createElement("input");
           input.type = "checkbox";
           input.checked = checks.indexOf(index) !== -1;
           const span = document.createElement("span");
           span.textContent = text;
-          row.appendChild(input);
-          row.appendChild(span);
-          item.appendChild(row);
+          label.appendChild(input);
+          label.appendChild(span);
+          item.appendChild(label);
           input.addEventListener("change", function () {
             item.classList.toggle("is-checked", input.checked);
-            const next = items
-              .map(function (entry, entryIndex) {
-                const box = entry.querySelector("input");
-                return box && box.checked ? entryIndex : -1;
-              })
-              .filter(function (entryIndex) {
-                return entryIndex !== -1;
-              });
-            writeChecks(next);
+            saveChecks();
           });
         }
-        const input = item.querySelector("input");
+        const input = label.querySelector("input");
         item.classList.toggle("is-checked", !!(input && input.checked));
       });
     }
+
+    function unmountChecks() {
+      items.forEach(function (item) {
+        const label = item.querySelector(".shop-item");
+        if (label) item.textContent = label.querySelector("span").textContent;
+        item.classList.remove("is-checked");
+      });
+      section.classList.remove("is-shopping", "is-shop-collapsed");
+    }
+
+    function setShopping(on) {
+      const token = ++shopMotion;
+      button.setAttribute("aria-pressed", on ? "true" : "false");
+      if (!on) stopPaint();
+
+      if (on) {
+        section.classList.add("is-shopping", "is-shop-collapsed");
+        mountChecks();
+        if (reduceMotion.matches) {
+          section.classList.remove("is-shop-collapsed");
+          return;
+        }
+        section.offsetWidth;
+        window.requestAnimationFrame(function () {
+          if (token !== shopMotion) return;
+          section.classList.remove("is-shop-collapsed");
+        });
+        return;
+      }
+
+      if (!section.querySelector(".shop-item")) {
+        section.classList.remove("is-shopping", "is-shop-collapsed");
+        return;
+      }
+
+      section.classList.add("is-shop-collapsed");
+      if (reduceMotion.matches) {
+        unmountChecks();
+        return;
+      }
+
+      const sample = section.querySelector(".shop-item input");
+      let finished = false;
+      function finish(event) {
+        if (finished || token !== shopMotion) return;
+        if (event && (event.target !== sample || event.propertyName !== "width")) return;
+        finished = true;
+        if (sample) sample.removeEventListener("transitionend", finish);
+        unmountChecks();
+      }
+      if (sample) sample.addEventListener("transitionend", finish);
+      window.setTimeout(finish, 280);
+    }
+
+    section.addEventListener("pointerdown", function (event) {
+      if (!section.classList.contains("is-shopping") || event.button !== 0) return;
+      const row = event.target.closest(".shop-item");
+      if (!row || !section.contains(row)) return;
+      const item = row.closest("li");
+      const input = row.querySelector("input");
+      if (!item || !input) return;
+      painting = true;
+      paintChecked = !input.checked;
+      applyCheck(item, paintChecked);
+      saveChecks();
+      section.classList.add("is-painting");
+      section.setPointerCapture(event.pointerId);
+      suppressClick = true;
+      event.preventDefault();
+    });
+
+    section.addEventListener("click", function (event) {
+      if (!suppressClick) return;
+      suppressClick = false;
+      event.preventDefault();
+      event.stopPropagation();
+    }, true);
+
+    section.addEventListener("pointermove", function (event) {
+      if (!painting) return;
+      const target = document.elementFromPoint(event.clientX, event.clientY);
+      const row = target && target.closest(".shop-item");
+      if (!row || !section.contains(row)) return;
+      applyCheck(row.closest("li"), paintChecked);
+      saveChecks();
+    });
+
+    section.addEventListener("pointerup", stopPaint);
+    section.addEventListener("pointercancel", stopPaint);
 
     button.addEventListener("click", function () {
       setShopping(button.getAttribute("aria-pressed") !== "true");
