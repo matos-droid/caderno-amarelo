@@ -125,27 +125,29 @@ button.feedback-open svg {
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding: 20px 24px 18px;
+  min-height: 40px;
+  padding: 12px 24px 11px;
   border-bottom: 1px solid var(--ink);
 }
 
 .feedback-title {
   margin: 0;
   font-family: var(--sans);
-  font-size: 18px;
+  font-size: 13px;
   font-weight: 600;
-  letter-spacing: 0.06em;
-  line-height: 22px;
+  letter-spacing: 0.08em;
+  line-height: 1.45;
   text-transform: uppercase;
 }
 
 .feedback-lead {
   margin: 0;
-  padding: 28px 24px 0;
+  padding: 24px 24px 0;
   color: var(--muted);
-  font-family: var(--serif);
+  font-family: var(--sans);
   font-size: 16px;
-  line-height: 1.45;
+  font-weight: 400;
+  line-height: 24px;
   text-transform: none;
 }
 
@@ -155,7 +157,8 @@ button.feedback-open svg {
   justify-content: center;
   width: 32px;
   height: 32px;
-  margin-right: -6px;
+  /* Keeps the tap area from stretching the header row. */
+  margin: -8px -6px -8px 0;
   padding: 0;
   border: 0;
   background: transparent;
@@ -165,18 +168,18 @@ button.feedback-open svg {
 
 .feedback-close svg {
   display: block;
-  width: 16px;
-  height: 16px;
+  width: 20px;
+  height: 20px;
 }
 
 .feedback-form {
-  padding: 20px 24px 24px;
+  padding: 8px 24px 24px;
 }
 
 .feedback-text {
   display: block;
   width: 100%;
-  min-height: 148px;
+  min-height: 129px;
   margin: 0;
   padding: 12px;
   border: 1px solid var(--ink);
@@ -198,14 +201,14 @@ button.feedback-open svg {
   align-items: center;
   justify-content: flex-end;
   gap: 16px;
-  margin-top: 16px;
+  margin-top: 10px;
 }
 
 .feedback-status {
   flex: 1 1 auto;
   margin: 0;
   color: var(--muted);
-  font-family: var(--serif);
+  font-family: var(--sans);
   font-size: 14px;
   line-height: 1.35;
   text-transform: none;
@@ -217,14 +220,14 @@ button.feedback-open svg {
 
 .feedback-send {
   flex: 0 0 auto;
-  min-height: 32px;
+  min-height: 29px;
   margin: 0;
-  padding: 7px 16px;
+  padding: 6px 16px;
   border: 0;
   background: var(--ink);
   color: var(--paper);
   font-family: var(--sans);
-  font-size: 12px;
+  font-size: 10px;
   font-weight: 600;
   letter-spacing: 0.1em;
   line-height: 16px;
@@ -245,6 +248,12 @@ html.home-intro .wake-reveal {
   visibility: hidden;
 }
 
+@media (min-width: 701px) {
+  html.ink-ready .feedback-title {
+    filter: url(#ink-body);
+  }
+}
+
 @media (max-width: 700px) {
   .feedback-layer {
     align-items: flex-end;
@@ -259,6 +268,15 @@ html.home-intro .wake-reveal {
 
   .feedback-panel::before {
     height: 6px;
+  }
+
+  .feedback-head {
+    min-height: 48px;
+    padding: 14px 24px 13px;
+  }
+
+  .feedback-title {
+    font-size: 14px;
   }
 
   button.feedback-open {
