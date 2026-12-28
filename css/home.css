@@ -1,6 +1,6 @@
 body.home::before {
   height: 3px;
-  margin: 23px var(--page-x) 0;
+  margin: 40px var(--page-x) 0;
 }
 
 html.home-intro,
@@ -31,7 +31,7 @@ html.home-intro:not(.home-intro-play) .empty {
 }
 
 body.home .page {
-  min-height: calc(100dvh - 26px);
+  min-height: calc(100dvh - 43px);
   padding-top: 0;
   padding-bottom: 0;
 }
@@ -391,7 +391,11 @@ body.home .page {
 
 @media (max-width: 700px) {
   body.home::before {
-    margin-top: 16px;
+    margin-top: 24px;
+  }
+
+  body.home .page {
+    min-height: calc(100dvh - 27px);
   }
 
   .home-title {
