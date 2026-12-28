@@ -251,25 +251,8 @@ body.home .page {
   overflow: hidden;
 }
 
-.chip-list-more:has(.filter-scroll) {
-  position: relative;
-}
-
-.chip-list-more:has(.filter-scroll)::after {
-  content: "";
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  z-index: 0;
-  height: 1px;
-  background: #010403;
-  pointer-events: none;
-}
-
 .filter-scroll {
   position: relative;
-  z-index: 1;
   display: flex;
   align-items: flex-end;
   gap: 4px;
@@ -286,8 +269,24 @@ body.home .page {
   display: none;
 }
 
+.filter-scroll::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 2;
+  height: 1px;
+  background: #010403;
+  pointer-events: none;
+}
+
 .filter-scroll.is-dragging {
   cursor: grabbing;
+}
+
+html.ink-ready .filter-scroll .chip {
+  filter: none;
 }
 
 .filter-scroll .chip {
@@ -296,17 +295,17 @@ body.home .page {
   flex: 0 0 auto;
   margin-bottom: 0;
   border-color: #846f3c;
+  border-bottom-color: #010403;
   background: var(--paper);
   color: #846f3c;
 }
 
 .filter-scroll .chip[aria-pressed="true"] {
+  z-index: 3;
   border-color: #010403;
   border-bottom-color: transparent;
   background: var(--paper);
   color: #010403;
-  margin-bottom: -1px;
-  padding-bottom: 3px;
 }
 
 .filter-sep {
