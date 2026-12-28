@@ -197,7 +197,8 @@
     if (mobileQuery.matches) {
       moreRoot.innerHTML = '<div class="filter-groups">' + groupedHtml(mobileGroups()) + "</div>";
     } else {
-      moreRoot.innerHTML = '<div class="filter-scroll">' + desktopTabsHtml() + "</div>";
+      moreRoot.innerHTML =
+        '<div class="filter-scroll"><div class="filter-scroll-track">' + desktopTabsHtml() + "</div></div>";
     }
     toggle.hidden = categories.length === 0;
     syncExpanded();

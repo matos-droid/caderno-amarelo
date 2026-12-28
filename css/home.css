@@ -252,11 +252,6 @@ body.home .page {
 }
 
 .filter-scroll {
-  position: relative;
-  display: flex;
-  align-items: flex-end;
-  gap: 4px;
-  padding: 10px var(--page-x) 0;
   overflow-x: auto;
   overflow-y: hidden;
   cursor: grab;
@@ -269,7 +264,18 @@ body.home .page {
   display: none;
 }
 
-.filter-scroll::after {
+.filter-scroll-track {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  box-sizing: border-box;
+  width: max-content;
+  min-width: 100%;
+  padding: 10px var(--page-x) 0;
+}
+
+.filter-scroll-track::after {
   content: "";
   position: absolute;
   right: 0;
