@@ -22,7 +22,7 @@
   layer.className = "feedback-layer";
   layer.hidden = true;
   layer.innerHTML =
-    '<div class="feedback-panel" role="dialog" aria-modal="true" aria-labelledby="feedback-title">' +
+    '<div class="feedback-panel" role="dialog" aria-modal="true" tabindex="-1" aria-labelledby="feedback-title">' +
     '<div class="feedback-head">' +
     '<h2 class="feedback-title" id="feedback-title">Deixar sugestão</h2>' +
     '<button class="feedback-close" type="button" aria-label="Fechar">' +
@@ -47,6 +47,8 @@
   var closeButton = layer.querySelector(".feedback-close");
   var sending = false;
   var lastFocus = null;
+  var isOpen = false;
+  var escapeHandled = false;
 
   function pageLabel() {
     var title = document.querySelector("h1");
@@ -72,19 +74,56 @@
     status.appendChild(link);
   }
 
+  function isAnimated() {
+    return getComputedStyle(panel).animationName !== "none";
+  }
+
   function openPanel() {
+    if (isOpen) return;
+    isOpen = true;
     lastFocus = document.activeElement;
+    layer.classList.remove("is-closing");
     layer.hidden = false;
     setStatus("");
     send.disabled = false;
     send.textContent = "Enviar";
-    text.focus();
+    // Focusing the field while the sheet is off screen makes phones scroll to it mid-slide.
+    if (isAnimated()) panel.focus({ preventScroll: true });
+    else text.focus();
   }
 
   function closePanel() {
-    if (sending) return;
+    if (sending || !isOpen) return;
+    isOpen = false;
+    layer.classList.add("is-closing");
+    if (!isAnimated()) hideLayer();
+    if (lastFocus && typeof lastFocus.focus === "function") lastFocus.focus({ preventScroll: true });
+  }
+
+  function hideLayer() {
     layer.hidden = true;
-    if (lastFocus && typeof lastFocus.focus === "function") lastFocus.focus();
+    layer.classList.remove("is-closing");
+  }
+
+  function onSheetAnimation(event) {
+    if (event.target !== panel) return;
+    if (event.animationName === "feedback-sheet-out" && !isOpen) hideLayer();
+    if (event.animationName === "feedback-sheet-in" && isOpen && document.activeElement === panel) {
+      text.focus({ preventScroll: true });
+    }
+  }
+
+  // The recipe page closes on Escape keydown and keyup, from a capture listener on document.
+  // Listening on window runs first, and one key press must be consumed through its keyup.
+  function onEscape(event) {
+    if (event.key !== "Escape" && event.key !== "Esc") return;
+    var isKeydown = event.type === "keydown";
+    if (isKeydown && !event.repeat) escapeHandled = false;
+    if (!isOpen && !escapeHandled) return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    if (!escapeHandled) closePanel();
+    escapeHandled = isKeydown;
   }
 
   function submitFeedback(event) {
@@ -136,19 +175,19 @@
     if (event.target === layer) closePanel();
   });
 
+  panel.addEventListener("animationend", onSheetAnimation);
+  panel.addEventListener("animationcancel", onSheetAnimation);
+  window.addEventListener("keydown", onEscape, true);
+  window.addEventListener("keyup", onEscape, true);
+
   document.addEventListener("keydown", function (event) {
-    if (layer.hidden) return;
-    if (event.key === "Escape") {
-      event.preventDefault();
-      closePanel();
-      return;
-    }
+    if (!isOpen) return;
     if (event.key !== "Tab") return;
     var focusable = panel.querySelectorAll("button, textarea, a");
     if (!focusable.length) return;
     var first = focusable[0];
     var last = focusable[focusable.length - 1];
-    if (event.shiftKey && document.activeElement === first) {
+    if (event.shiftKey && (document.activeElement === first || document.activeElement === panel)) {
       event.preventDefault();
       last.focus();
     } else if (!event.shiftKey && document.activeElement === last) {
