@@ -9,11 +9,14 @@
   var openButton = document.createElement("button");
   openButton.className = "feedback-open";
   openButton.type = "button";
-  openButton.textContent = "Feedback";
+  openButton.innerHTML =
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+    '<path d="M5 6.5h14v9.2H9.2L5 19.2V6.5z"></path>' +
+    "</svg><span>Deixar sugestão</span>";
 
-  var anchor = document.querySelector(".recipe-footer") || document.querySelector(".home-leaf");
-  if (!anchor || !anchor.parentNode) return;
-  anchor.parentNode.insertBefore(openButton, anchor.nextSibling);
+  var footer = document.querySelector(".wake-footer");
+  if (!footer) return;
+  footer.appendChild(openButton);
 
   var layer = document.createElement("div");
   layer.className = "feedback-layer";
@@ -21,13 +24,14 @@
   layer.innerHTML =
     '<div class="feedback-panel" role="dialog" aria-modal="true" aria-labelledby="feedback-title">' +
     '<div class="feedback-head">' +
-    '<h2 class="feedback-title" id="feedback-title">Feedback</h2>' +
+    '<h2 class="feedback-title" id="feedback-title">Deixar sugestão</h2>' +
     '<button class="feedback-close" type="button" aria-label="Fechar">' +
     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">' +
     '<path d="M6 6l12 12"></path><path d="M18 6L6 18"></path>' +
     "</svg></button></div>" +
+    '<p class="feedback-lead">Pode ser sobre uma receita, uma dúvida ou uma ideia para o caderno.</p>' +
     '<form class="feedback-form">' +
-    '<label class="feedback-label" for="feedback-text">Mensagem</label>' +
+    '<label class="feedback-label" for="feedback-text">Sua sugestão</label>' +
     '<textarea class="feedback-text" id="feedback-text" name="message" required maxlength="2000"></textarea>' +
     '<div class="feedback-actions">' +
     '<p class="feedback-status" hidden></p>' +
@@ -112,14 +116,14 @@
     })
       .then(function () {
         text.value = "";
-        setStatus("Obrigado. Seu feedback foi enviado.");
+        setStatus("Sugestão enviada. Obrigado.");
         send.textContent = "Enviado";
       })
       .catch(function () {
         sending = false;
         send.disabled = false;
         send.textContent = "Enviar";
-        setStatus("Não foi possível enviar.", true);
+        setStatus("Não foi possível enviar a sugestão.", true);
       })
       .then(function () {
         sending = false;

@@ -284,8 +284,6 @@
 
     if (!("wakeLock" in navigator)) {
       control.hidden = true;
-      const reveal = document.querySelector(".wake-reveal");
-      if (reveal) reveal.hidden = true;
       return;
     }
 
