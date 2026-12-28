@@ -27,6 +27,9 @@
   --ink-line-edge: 1.15;
   --ink-line-frequency: 0.75;
   --ink-line-wear: 0.38;
+  --ink-body-edge: 0.4;
+  --ink-body-frequency: 1.15;
+  --ink-body-wear: 0.2;
 }
 
 * {
@@ -90,6 +93,27 @@ html.ink-ready .method::after {
 html.ink-ready h1,
 html.ink-ready h2 {
   filter: url(#ink-title);
+}
+
+html.ink-ready .back-link,
+html.ink-ready .subtitle,
+html.ink-ready .servings,
+html.ink-ready .ingredients li,
+html.ink-ready .ingredients-subtitle,
+html.ink-ready .method li,
+html.ink-ready .notes,
+html.ink-ready .chip,
+html.ink-ready .recipe-list a,
+html.ink-ready .search,
+html.ink-ready .empty,
+html.ink-ready .hand-note,
+html.ink-ready .wake-label,
+html.ink-ready .patterns-lead,
+html.ink-ready .patterns-note,
+html.ink-ready .swatch-name,
+html.ink-ready .swatch-value,
+html.ink-ready .swatch-use {
+  filter: url(#ink-body);
 }
 
 .page {

@@ -61,6 +61,9 @@
   var lineEdge = token("--ink-line-edge", 1.15);
   var lineFrequency = token("--ink-line-frequency", 0.75);
   var lineWear = token("--ink-line-wear", 0.38);
+  var bodyEdge = token("--ink-body-edge", 0.4);
+  var bodyFrequency = token("--ink-body-frequency", 1.15);
+  var bodyWear = token("--ink-body-wear", 0.2);
 
   var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
   svg.setAttribute("aria-hidden", "true");
@@ -72,6 +75,7 @@
     "<defs>" +
     filterMarkup("ink-title", titleEdge, titleFrequency, titleWear, 2) +
     filterMarkup("ink-line", lineEdge, lineFrequency, lineWear, 9) +
+    filterMarkup("ink-body", bodyEdge, bodyFrequency, bodyWear, 6) +
     "</defs>";
   root.appendChild(svg);
 
