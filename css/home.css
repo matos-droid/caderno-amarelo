@@ -272,13 +272,7 @@ body.home .page {
   box-sizing: border-box;
   width: max-content;
   min-width: 100%;
-  padding: 10px var(--page-x) 0;
-}
-
-@media (min-width: 701px) {
-  .filter-scroll-track {
-    padding-top: 24px;
-  }
+  padding: 24px var(--page-x) 0;
 }
 
 .filter-scroll-track::after {
