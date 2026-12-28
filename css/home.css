@@ -275,6 +275,12 @@ body.home .page {
   padding: 10px var(--page-x) 0;
 }
 
+@media (min-width: 701px) {
+  .filter-scroll-track {
+    padding-top: 24px;
+  }
+}
+
 .filter-scroll-track::after {
   content: "";
   position: absolute;
@@ -545,6 +551,12 @@ html.ink-ready .filter-scroll .chip {
     height: 100%;
   }
 
+  .search-icon svg,
+  .search-icon .search-icon-glass {
+    width: 16px;
+    height: 16px;
+  }
+
   .filter-bar {
     display: contents;
   }
@@ -612,12 +624,31 @@ html.ink-ready .filter-scroll .chip {
 
   .home-toolbar.is-search-open .search-field {
     display: flex;
+    overflow: hidden;
+  }
+
+  .home-toolbar.is-search-open .search {
+    /* Keep 16px so iOS does not zoom, then scale the glyphs down to the reference size. */
+    width: calc(100% / 0.75);
+    transform: scale(0.75);
+    transform-origin: left center;
   }
 
   .home-toolbar.is-search-open .search-icon {
     order: 2;
+    width: 20px;
+    height: 20px;
+  }
+
+  .home-toolbar.is-search-open .search-icon svg,
+  .home-toolbar.is-search-open .search-icon .search-icon-glass {
     width: 16px;
     height: 16px;
+  }
+
+  .home-toolbar.is-search-open .search-icon .search-icon-clear {
+    width: 18px;
+    height: 18px;
   }
 
   .home-toolbar.is-search-open .filter-toggle {
