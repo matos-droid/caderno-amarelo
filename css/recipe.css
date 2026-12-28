@@ -1,5 +1,5 @@
 :root {
-  --wake-footer-height: 136px;
+  --wake-footer-height: 200px;
 }
 
 body[data-recipe] .page {
@@ -591,10 +591,10 @@ section h2 {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 20px;
+  gap: 56px;
   box-sizing: border-box;
   height: var(--wake-footer-height);
-  padding: 28px 24px 32px;
+  padding: 40px 24px;
   background: #010403;
   pointer-events: auto;
 }

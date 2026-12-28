@@ -4,12 +4,9 @@ body.home .page {
   background: var(--paper);
 }
 
-body.home {
-  --wake-footer-height: 80px;
-}
-
+body.home,
 body[data-recipe]:has(.wake-control[hidden]) {
-  --wake-footer-height: 80px;
+  --wake-footer-height: 96px;
 }
 
 body.home .wake-reveal {
@@ -46,13 +43,13 @@ body.home .wake-reveal .wake-footer::after {
   pointer-events: none;
 }
 
-.feedback-open {
+button.feedback-open {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 10px;
   margin: 0;
-  padding: 0;
+  padding: 8px 4px;
   border: 0;
   background: transparent;
   color: #edd08b;
@@ -65,10 +62,11 @@ body.home .wake-reveal .wake-footer::after {
   cursor: pointer;
 }
 
-.feedback-open svg {
+button.feedback-open svg {
   display: block;
-  width: 16px;
-  height: 16px;
+  flex: 0 0 auto;
+  width: 20px;
+  height: 18px;
 }
 
 .feedback-open:hover,
@@ -108,12 +106,18 @@ body.home .wake-reveal .wake-footer::after {
 }
 
 .feedback-panel {
-  width: min(100%, 420px);
-  padding: 22px 22px 20px;
+  width: min(100%, 640px);
   border: 1px solid var(--ink);
   background: var(--paper);
   color: var(--ink);
   box-shadow: 0 16px 40px rgba(1, 4, 3, 0.18);
+}
+
+.feedback-panel::before {
+  content: "";
+  display: block;
+  height: 8px;
+  background: var(--ink);
 }
 
 .feedback-head {
@@ -121,24 +125,27 @@ body.home .wake-reveal .wake-footer::after {
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  margin-bottom: 8px;
+  padding: 20px 24px 18px;
+  border-bottom: 1px solid var(--ink);
 }
 
 .feedback-title {
   margin: 0;
   font-family: var(--sans);
-  font-size: 12px;
+  font-size: 18px;
   font-weight: 600;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
+  line-height: 22px;
   text-transform: uppercase;
 }
 
 .feedback-lead {
-  margin: 0 0 16px;
+  margin: 0;
+  padding: 28px 24px 0;
   color: var(--muted);
   font-family: var(--serif);
-  font-size: 15px;
-  line-height: 1.4;
+  font-size: 16px;
+  line-height: 1.45;
   text-transform: none;
 }
 
@@ -146,8 +153,9 @@ body.home .wake-reveal .wake-footer::after {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 28px;
-  height: 28px;
+  width: 32px;
+  height: 32px;
+  margin-right: -6px;
   padding: 0;
   border: 0;
   background: transparent;
@@ -157,34 +165,27 @@ body.home .wake-reveal .wake-footer::after {
 
 .feedback-close svg {
   display: block;
-  width: 14px;
-  height: 14px;
+  width: 16px;
+  height: 16px;
 }
 
-.feedback-label {
-  display: block;
-  margin-bottom: 8px;
-  color: var(--muted);
-  font-family: var(--sans);
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+.feedback-form {
+  padding: 20px 24px 24px;
 }
 
 .feedback-text {
   display: block;
   width: 100%;
-  min-height: 132px;
-  margin: 0 0 16px;
-  padding: 10px 12px;
+  min-height: 148px;
+  margin: 0;
+  padding: 12px;
   border: 1px solid var(--ink);
   border-radius: 0;
   background: transparent;
   color: var(--ink);
   font-family: var(--serif);
   font-size: 16px;
-  line-height: 1.4;
+  line-height: 1.45;
   resize: vertical;
 }
 
@@ -195,11 +196,13 @@ body.home .wake-reveal .wake-footer::after {
 .feedback-actions {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
+  justify-content: flex-end;
+  gap: 16px;
+  margin-top: 16px;
 }
 
 .feedback-status {
+  flex: 1 1 auto;
   margin: 0;
   color: var(--muted);
   font-family: var(--serif);
@@ -213,15 +216,18 @@ body.home .wake-reveal .wake-footer::after {
 }
 
 .feedback-send {
-  margin-left: auto;
-  padding: 8px 14px 7px;
-  border: 1px solid var(--ink);
+  flex: 0 0 auto;
+  min-height: 32px;
+  margin: 0;
+  padding: 7px 16px;
+  border: 0;
   background: var(--ink);
   color: var(--paper);
   font-family: var(--sans);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.1em;
+  line-height: 16px;
   text-transform: uppercase;
   cursor: pointer;
 }
@@ -247,13 +253,16 @@ html.home-intro .wake-reveal {
 
   .feedback-panel {
     width: 100%;
-    padding: 20px 24px 28px;
-    border-right: 0;
-    border-bottom: 0;
-    border-left: 0;
+    border: 0;
+    box-shadow: none;
   }
 
-  .feedback-open {
+  .feedback-panel::before {
+    height: 6px;
+  }
+
+  button.feedback-open {
+    gap: 12px;
     font-size: 14px;
   }
 }

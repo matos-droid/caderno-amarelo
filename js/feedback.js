@@ -10,8 +10,8 @@
   openButton.className = "feedback-open";
   openButton.type = "button";
   openButton.innerHTML =
-    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
-    '<path d="M5 6.5h14v9.2H9.2L5 19.2V6.5z"></path>' +
+    '<svg viewBox="0 0 18 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+    '<path d="M1 1.4h15.2v9.1H6.2L1 14.6V1.4z"></path>' +
     "</svg><span>Deixar sugestão</span>";
 
   var footer = document.querySelector(".wake-footer");
@@ -29,9 +29,9 @@
     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">' +
     '<path d="M6 6l12 12"></path><path d="M18 6L6 18"></path>' +
     "</svg></button></div>" +
-    '<p class="feedback-lead">Pode ser sobre uma receita, uma dúvida ou uma ideia para o caderno.</p>' +
+    '<p class="feedback-lead">Ajude a melhorar o site compartilhando suas ideias e sugestões.</p>' +
     '<form class="feedback-form">' +
-    '<label class="feedback-label" for="feedback-text">Sua sugestão</label>' +
+    '<label class="visually-hidden" for="feedback-text">Sua sugestão</label>' +
     '<textarea class="feedback-text" id="feedback-text" name="message" required maxlength="2000"></textarea>' +
     '<div class="feedback-actions">' +
     '<p class="feedback-status" hidden></p>' +
@@ -75,7 +75,6 @@
   function openPanel() {
     lastFocus = document.activeElement;
     layer.hidden = false;
-    document.documentElement.classList.add("feedback-open");
     setStatus("");
     send.disabled = false;
     send.textContent = "Enviar";
@@ -85,7 +84,6 @@
   function closePanel() {
     if (sending) return;
     layer.hidden = true;
-    document.documentElement.classList.remove("feedback-open");
     if (lastFocus && typeof lastFocus.focus === "function") lastFocus.focus();
   }
 
