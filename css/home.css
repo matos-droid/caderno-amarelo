@@ -507,7 +507,7 @@ html.ink-ready .filter-scroll .chip {
 
   .home-toolbar {
     display: grid;
-    grid-template-columns: 32px 1px 1fr 1px auto;
+    grid-template-columns: 32px 1fr auto;
     align-items: center;
     gap: 0;
     min-height: 0;
@@ -525,11 +525,8 @@ html.ink-ready .filter-scroll .chip {
     justify-content: center;
   }
 
-  .home-toolbar > .toolbar-rule {
-    grid-column: 2;
-    grid-row: 1;
-    height: 32px;
-    align-self: center;
+  .toolbar-rule {
+    display: none;
   }
 
   .search-field {
@@ -544,13 +541,6 @@ html.ink-ready .filter-scroll .chip {
 
   .filter-bar {
     display: contents;
-  }
-
-  .filter-bar .toolbar-rule {
-    grid-column: 4;
-    grid-row: 1;
-    height: 32px;
-    align-self: center;
   }
 
   .filter-tags {
@@ -575,7 +565,7 @@ html.ink-ready .filter-scroll .chip {
   }
 
   .filter-toggle {
-    grid-column: 5;
+    grid-column: 3;
     grid-row: 1;
     justify-self: end;
     width: auto;
