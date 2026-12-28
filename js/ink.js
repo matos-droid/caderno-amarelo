@@ -83,11 +83,42 @@
   root.style.setProperty("--ink-rule-gold", lineImage("#e0bc66", lineEdge, lineFrequency, lineWear));
   root.classList.add("ink-ready");
 
-  var mobileQuery = window.matchMedia("(max-width: 700px)");
+  var LITE_KEY = "cadernoInkLiteUntil";
+  var LITE_DAYS = 30;
+  var SLOW_FRAME = 40;
+  var SAMPLE_TIME = 600;
+
+  var narrowQuery = window.matchMedia("(max-width: 700px)");
+  var touchQuery = window.matchMedia("(hover: none) and (pointer: coarse)");
+  // WebKit runs SVG filters on the CPU. That is Safari and every browser on iPad and iPhone,
+  // where Chrome is WebKit too, so the vendor is what tells them apart from desktop Chrome.
+  var webkitFilters = /^Apple/.test(navigator.vendor || "");
+  var measuredSlow = false;
+  var lite = false;
+
+  function rememberedSlow() {
+    try {
+      return Number(localStorage.getItem(LITE_KEY)) > Date.now();
+    } catch (error) {
+      return false;
+    }
+  }
+
+  function applyMode() {
+    lite =
+      webkitFilters ||
+      narrowQuery.matches ||
+      touchQuery.matches ||
+      measuredSlow ||
+      rememberedSlow();
+    root.classList.toggle("ink-lite", lite);
+    if (!lite) root.classList.remove("ink-busy");
+  }
+
   var busyTimer = 0;
 
   window.cadernoInkBusy = function (duration) {
-    if (!mobileQuery.matches) return;
+    if (!lite) return;
     root.classList.add("ink-busy");
     window.clearTimeout(busyTimer);
     busyTimer = window.setTimeout(function () {
@@ -95,15 +126,61 @@
     }, duration || 160);
   };
 
+  // Any other browser starts with full ink and is judged by its real frame times while scrolling.
+  // Two slow samples in a row are needed, so a single hiccup does not cost a good device its ink.
+  var watching = false;
+  var lastScroll = 0;
+  var lastFrame = 0;
+  var sampled = 0;
+  var slow = 0;
+  var slowSamples = 0;
+
+  function watchFrame(now) {
+    if (lite || document.hidden || now - lastScroll > 200) {
+      watching = false;
+      return;
+    }
+    if (lastFrame) {
+      var delta = now - lastFrame;
+      sampled += delta;
+      if (delta > SLOW_FRAME) slow += delta;
+    }
+    lastFrame = now;
+    if (sampled >= SAMPLE_TIME) {
+      slowSamples = slow / sampled > 0.5 ? slowSamples + 1 : 0;
+      sampled = 0;
+      slow = 0;
+      if (slowSamples === 2) {
+        measuredSlow = true;
+        try {
+          localStorage.setItem(LITE_KEY, String(Date.now() + LITE_DAYS * 86400000));
+        } catch (error) {}
+        applyMode();
+      }
+    }
+    window.requestAnimationFrame(watchFrame);
+  }
+
   window.addEventListener(
     "scroll",
     function () {
-      window.cadernoInkBusy(160);
+      if (lite) {
+        window.cadernoInkBusy(160);
+        return;
+      }
+      lastScroll = performance.now();
+      if (watching) return;
+      watching = true;
+      lastFrame = 0;
+      window.requestAnimationFrame(watchFrame);
     },
     { passive: true, capture: true }
   );
 
-  mobileQuery.addEventListener("change", function () {
-    if (!mobileQuery.matches) root.classList.remove("ink-busy");
+  narrowQuery.addEventListener("change", applyMode);
+  touchQuery.addEventListener("change", applyMode);
+  window.addEventListener("pageshow", function (event) {
+    if (event.persisted) applyMode();
   });
+  applyMode();
 })();

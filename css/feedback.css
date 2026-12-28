@@ -252,10 +252,8 @@ html.home-intro .wake-reveal {
   visibility: hidden;
 }
 
-@media (min-width: 701px) {
-  html.ink-ready .feedback-title {
-    filter: url(#ink-body);
-  }
+html.ink-ready .feedback-title {
+  filter: var(--ink-filter-body);
 }
 
 @media (max-width: 700px) {
