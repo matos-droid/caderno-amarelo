@@ -259,6 +259,14 @@ html.home-intro .wake-reveal {
 }
 
 @media (max-width: 700px) {
+  html:has(.feedback-layer:not([hidden])) {
+    overflow: hidden;
+  }
+
+  .feedback-text {
+    overscroll-behavior: contain;
+  }
+
   .feedback-layer {
     align-items: flex-end;
     padding: 0;
