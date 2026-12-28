@@ -86,7 +86,8 @@ html.ink-ready .kicker-row::after,
 html.ink-ready .recipe-rule span,
 html.ink-ready .ingredients li::after,
 html.ink-ready .method::before,
-html.ink-ready .method::after {
+html.ink-ready .method::after,
+html.ink-ready .filter-toggle svg {
   filter: url(#ink-line);
 }
 
@@ -104,7 +105,9 @@ html.ink-ready .method li,
 html.ink-ready .notes,
 html.ink-ready .chip,
 html.ink-ready .recipe-list a,
-html.ink-ready .search,
+html.ink-ready .search-bar,
+html.ink-ready .filter-toggle-label,
+html.ink-ready .shop-toggle,
 html.ink-ready .empty,
 html.ink-ready .hand-note,
 html.ink-ready .wake-label,
