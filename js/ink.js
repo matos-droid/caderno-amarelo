@@ -82,4 +82,28 @@
   root.style.setProperty("--ink-rule", lineImage("#010403", lineEdge, lineFrequency, lineWear));
   root.style.setProperty("--ink-rule-gold", lineImage("#e0bc66", lineEdge, lineFrequency, lineWear));
   root.classList.add("ink-ready");
+
+  var mobileQuery = window.matchMedia("(max-width: 700px)");
+  var busyTimer = 0;
+
+  window.cadernoInkBusy = function (duration) {
+    if (!mobileQuery.matches) return;
+    root.classList.add("ink-busy");
+    window.clearTimeout(busyTimer);
+    busyTimer = window.setTimeout(function () {
+      root.classList.remove("ink-busy");
+    }, duration || 160);
+  };
+
+  window.addEventListener(
+    "scroll",
+    function () {
+      window.cadernoInkBusy(160);
+    },
+    { passive: true, capture: true }
+  );
+
+  mobileQuery.addEventListener("change", function () {
+    if (!mobileQuery.matches) root.classList.remove("ink-busy");
+  });
 })();

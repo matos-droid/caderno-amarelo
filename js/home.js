@@ -181,8 +181,19 @@
     if (!toolbar) return;
     const mobile = mobileQuery.matches;
     if (!mobile) searchOpen = false;
-    toolbar.classList.toggle("is-search-open", mobile && (searchOpen || searchInput.value.length > 0));
-    toolbar.classList.toggle("is-categories-open", mobile && expanded);
+    const searchWasOpen = toolbar.classList.contains("is-search-open");
+    const categoriesWereOpen = toolbar.classList.contains("is-categories-open");
+    const searchIsOpen = mobile && (searchOpen || searchInput.value.length > 0);
+    const categoriesAreOpen = mobile && expanded;
+    toolbar.classList.toggle("is-search-open", searchIsOpen);
+    toolbar.classList.toggle("is-categories-open", categoriesAreOpen);
+    if (
+      mobile &&
+      (searchWasOpen !== searchIsOpen || categoriesWereOpen !== categoriesAreOpen) &&
+      typeof window.cadernoInkBusy === "function"
+    ) {
+      window.cadernoInkBusy(400);
+    }
     if (typeof searchClear !== "undefined" && searchClear && mobile) searchClear.tabIndex = 0;
   }
 
