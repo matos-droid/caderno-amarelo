@@ -192,6 +192,7 @@
       const token = ++shopMotion;
       button.setAttribute("aria-pressed", on ? "true" : "false");
       if (!on) stopPaint();
+      if (typeof window.cadernoInkBusy === "function") window.cadernoInkBusy(280);
 
       if (on) {
         section.classList.add("is-shopping", "is-shop-collapsed");

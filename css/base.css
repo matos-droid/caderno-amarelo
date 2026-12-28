@@ -96,13 +96,6 @@ html.ink-ready h2 {
   filter: url(#ink-title);
 }
 
-@media (max-width: 700px) {
-  html.home-intro.ink-ready h1,
-  html.home-intro.ink-ready h2 {
-    filter: none;
-  }
-}
-
 html.ink-ready .back-link,
 html.ink-ready .subtitle,
 html.ink-ready .servings,
@@ -431,7 +424,13 @@ html.page-enter-back::after {
     font-size: 11px;
   }
 
-  /* Body filters are the costly pass on a phone: every list row, chip, and recipe line. */
+  /* Phone keeps plain type and paper. Line ink returns only while the page is still. */
+  body::after {
+    display: none;
+  }
+
+  html.ink-ready h1,
+  html.ink-ready h2,
   html.ink-ready .back-link,
   html.ink-ready .subtitle,
   html.ink-ready .servings,
@@ -453,5 +452,67 @@ html.page-enter-back::after {
   html.ink-ready .swatch-value,
   html.ink-ready .swatch-use {
     filter: none;
+  }
+
+  html.home-intro.ink-ready body::before,
+  html.page-enter.ink-ready body::before,
+  html.page-leave.ink-ready body::before,
+  html.ink-busy.ink-ready body::before,
+  html.home-intro.ink-ready .ink-line,
+  html.page-enter.ink-ready .ink-line,
+  html.page-leave.ink-ready .ink-line,
+  html.ink-busy.ink-ready .ink-line,
+  html.home-intro.ink-ready .home-toolbar::before,
+  html.page-enter.ink-ready .home-toolbar::before,
+  html.page-leave.ink-ready .home-toolbar::before,
+  html.ink-busy.ink-ready .home-toolbar::before,
+  html.home-intro.ink-ready .home-toolbar::after,
+  html.page-enter.ink-ready .home-toolbar::after,
+  html.page-leave.ink-ready .home-toolbar::after,
+  html.ink-busy.ink-ready .home-toolbar::after,
+  html.home-intro.ink-ready .recipe-list a::after,
+  html.page-enter.ink-ready .recipe-list a::after,
+  html.page-leave.ink-ready .recipe-list a::after,
+  html.ink-busy.ink-ready .recipe-list a::after,
+  html.home-intro.ink-ready .kicker-row::after,
+  html.page-enter.ink-ready .kicker-row::after,
+  html.page-leave.ink-ready .kicker-row::after,
+  html.ink-busy.ink-ready .kicker-row::after,
+  html.home-intro.ink-ready .recipe-rule span,
+  html.page-enter.ink-ready .recipe-rule span,
+  html.page-leave.ink-ready .recipe-rule span,
+  html.ink-busy.ink-ready .recipe-rule span,
+  html.home-intro.ink-ready .ingredients li::after,
+  html.page-enter.ink-ready .ingredients li::after,
+  html.page-leave.ink-ready .ingredients li::after,
+  html.ink-busy.ink-ready .ingredients li::after,
+  html.home-intro.ink-ready .method::before,
+  html.page-enter.ink-ready .method::before,
+  html.page-leave.ink-ready .method::before,
+  html.ink-busy.ink-ready .method::before,
+  html.home-intro.ink-ready .method::after,
+  html.page-enter.ink-ready .method::after,
+  html.page-leave.ink-ready .method::after,
+  html.ink-busy.ink-ready .method::after,
+  html.home-intro.ink-ready .filter-toggle svg,
+  html.page-enter.ink-ready .filter-toggle svg,
+  html.page-leave.ink-ready .filter-toggle svg,
+  html.ink-busy.ink-ready .filter-toggle svg {
+    filter: none;
+  }
+
+  html.home-intro.ink-ready .method ol > li,
+  html.page-enter.ink-ready .method ol > li,
+  html.page-leave.ink-ready .method ol > li,
+  html.ink-busy.ink-ready .method ol > li {
+    background-image: linear-gradient(var(--divider), var(--divider));
+    background-size: 100% 1px;
+  }
+
+  html.home-intro.ink-ready .method ol > li:last-child,
+  html.page-enter.ink-ready .method ol > li:last-child,
+  html.page-leave.ink-ready .method ol > li:last-child,
+  html.ink-busy.ink-ready .method ol > li:last-child {
+    background-image: none;
   }
 }
