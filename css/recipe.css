@@ -61,7 +61,7 @@ body[data-recipe] .page {
   border: 1.5px solid #edd08b;
   border-radius: 50%;
   background: #010403;
-  transition: left 160ms ease, right 160ms ease, background-color 160ms ease, border-color 160ms ease;
+  transition: transform 160ms ease, background-color 160ms ease, border-color 160ms ease;
 }
 
 .wake-switch-text {
@@ -99,8 +99,7 @@ body[data-recipe] .page {
 }
 
 .wake-switch[aria-checked="true"] .wake-switch-thumb {
-  left: auto;
-  right: 2.5px;
+  transform: translateX(20px);
   border-color: #010403;
   background: #010403;
 }
