@@ -20,6 +20,16 @@
   --small: 15px;
   --sans: "IBM Plex Sans Condensed", ui-sans-serif, system-ui, sans-serif;
   --serif: "Lora", "Iowan Old Style", Palatino, Georgia, serif;
+  --paper-grain: 0.22;
+  --ink-title-edge: 1.05;
+  --ink-title-frequency: 0.9;
+  --ink-title-wear: 0.42;
+  --ink-line-edge: 1.15;
+  --ink-line-frequency: 0.75;
+  --ink-line-wear: 0.38;
+  --ink-body-edge: 0.4;
+  --ink-body-frequency: 1.15;
+  --ink-body-wear: 0.2;
 }
 
 * {
@@ -50,6 +60,63 @@ body::before {
   display: block;
   height: 8px;
   background: var(--ink);
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+  opacity: var(--paper-grain);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  background-size: 160px 160px;
+  mix-blend-mode: multiply;
+}
+
+html.ink-ready body::before {
+  filter: url(#ink-line);
+}
+
+html.ink-ready .ink-line,
+html.ink-ready .home-toolbar::before,
+html.ink-ready .home-toolbar::after,
+html.ink-ready .recipe-list a::after,
+html.ink-ready .kicker-row::after,
+html.ink-ready .recipe-rule span,
+html.ink-ready .ingredients li::after,
+html.ink-ready .method::before,
+html.ink-ready .method::after,
+html.ink-ready .filter-toggle svg {
+  filter: url(#ink-line);
+}
+
+html.ink-ready h1,
+html.ink-ready h2 {
+  filter: url(#ink-title);
+}
+
+html.ink-ready .back-link,
+html.ink-ready .subtitle,
+html.ink-ready .servings,
+html.ink-ready .ingredients li,
+html.ink-ready .ingredients-subtitle,
+html.ink-ready .method li,
+html.ink-ready .notes,
+html.ink-ready .chip,
+html.ink-ready .recipe-list a,
+html.ink-ready .search-bar,
+html.ink-ready .filter-toggle-label,
+html.ink-ready .shop-toggle,
+html.ink-ready .empty,
+html.ink-ready .hand-note,
+html.ink-ready .wake-label,
+html.ink-ready .patterns-lead,
+html.ink-ready .patterns-note,
+html.ink-ready .swatch-name,
+html.ink-ready .swatch-value,
+html.ink-ready .swatch-use {
+  filter: url(#ink-body);
 }
 
 .page {

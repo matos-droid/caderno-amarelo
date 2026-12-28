@@ -18,8 +18,8 @@ html.home-intro-play .home-title {
   transition: padding-top 450ms ease, padding-bottom 450ms ease;
 }
 
-html.home-intro:not(.home-intro-play) .home-toolbar {
-  border-bottom-color: transparent;
+html.home-intro:not(.home-intro-play) .home-toolbar::after {
+  opacity: 0;
 }
 
 html.home-intro:not(.home-intro-play) .search-bar,
@@ -56,13 +56,31 @@ body.home .page {
 }
 
 .home-toolbar {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px 24px;
   padding: 21px 0;
-  border-top: 1px solid var(--ink);
-  border-bottom: 1px solid var(--ink);
+}
+
+.home-toolbar::before,
+.home-toolbar::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  left: 0;
+  height: 6px;
+  background: linear-gradient(var(--ink), var(--ink)) center / 100% 1px no-repeat;
+  pointer-events: none;
+}
+
+.home-toolbar::before {
+  top: -3px;
+}
+
+.home-toolbar::after {
+  bottom: -3px;
 }
 
 .search-bar {
@@ -279,11 +297,22 @@ body.home .page {
   padding: 12px 20px;
   color: var(--list);
   text-decoration: none;
-  border-bottom: 1px solid var(--divider);
+  position: relative;
 }
 
-.recipe-list li:last-child a {
-  border-bottom-color: var(--ink);
+.recipe-list a::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: -3px;
+  left: 0;
+  height: 6px;
+  background: linear-gradient(var(--divider), var(--divider)) center / 100% 1px no-repeat;
+  pointer-events: none;
+}
+
+.recipe-list li:last-child a::after {
+  background: linear-gradient(var(--ink), var(--ink)) center / 100% 1px no-repeat;
 }
 
 .recipe-list-tags {
