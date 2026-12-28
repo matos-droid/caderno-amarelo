@@ -24,6 +24,8 @@ html.home-intro:not(.home-intro-play) .home-toolbar::after {
 
 html.home-intro:not(.home-intro-play) .search-bar,
 html.home-intro:not(.home-intro-play) .filter-bar,
+html.home-intro:not(.home-intro-play) .toolbar-rule,
+html.home-intro:not(.home-intro-play) .filter-tags,
 html.home-intro:not(.home-intro-play) .recipe-list,
 html.home-intro:not(.home-intro-play) .home-leaf,
 html.home-intro:not(.home-intro-play) .empty {
@@ -58,10 +60,11 @@ body.home .page {
 .home-toolbar {
   position: relative;
   display: flex;
-  align-items: center;
+  align-items: stretch;
   justify-content: space-between;
-  gap: 16px 24px;
-  padding: 21px 0;
+  gap: 0;
+  min-height: 72px;
+  padding: 0;
 }
 
 .home-toolbar::before,
@@ -70,17 +73,32 @@ body.home .page {
   position: absolute;
   right: 0;
   left: 0;
-  height: 6px;
-  background: linear-gradient(var(--ink), var(--ink)) center / 100% 1px no-repeat;
   pointer-events: none;
 }
 
 .home-toolbar::before {
-  top: -3px;
+  top: 0;
+  height: 3px;
+  background: var(--ink);
 }
 
 .home-toolbar::after {
   bottom: -3px;
+  height: 6px;
+  background: linear-gradient(var(--ink), var(--ink)) center / 100% 1px no-repeat;
+}
+
+.toolbar-rule {
+  display: block;
+  width: 1px;
+  flex: 0 0 1px;
+  align-self: stretch;
+  background: var(--ink);
+}
+
+.search-bar {
+  align-self: center;
+  margin-right: 0;
 }
 
 .search-bar {
@@ -193,30 +211,62 @@ body.home .page {
 
 .filter-bar {
   display: flex;
+  flex: 1 1 auto;
   flex-wrap: nowrap;
-  align-items: flex-start;
+  align-items: stretch;
   justify-content: flex-end;
-  gap: 6px;
+  gap: 0;
   min-width: 0;
 }
 
 .filter-tags {
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  gap: 6px;
-  min-width: 0;
+  display: grid;
+  grid-template-rows: 0fr;
+  overflow: hidden;
+  visibility: hidden;
+  transition: grid-template-rows 0.35s ease, visibility 0s linear 0.35s;
 }
 
-.chip-list-filters,
-.chip-list-more {
-  justify-content: flex-end;
+.home-header.is-categories-open .filter-tags {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  transition: grid-template-rows 0.35s ease, visibility 0s;
+}
+
+.chip-list-filters {
+  display: none;
+}
+
+.chip-list-more,
+.chip-list-more[hidden] {
+  display: block;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.filter-scroll {
+  display: flex;
   align-items: center;
   gap: 6px;
+  padding: 12px 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  cursor: grab;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  user-select: none;
 }
 
-.chip-list-more[hidden] {
+.filter-scroll::-webkit-scrollbar {
   display: none;
+}
+
+.filter-scroll.is-dragging {
+  cursor: grabbing;
+}
+
+.filter-scroll .chip {
+  flex: 0 0 auto;
 }
 
 .filter-sep {
@@ -253,17 +303,24 @@ body.home .page {
   align-items: center;
   justify-content: center;
   gap: 6px;
-  width: 23px;
-  height: 23px;
+  width: auto;
+  height: auto;
+  margin-left: 16px;
   padding: 0;
   border: 0;
   background: transparent;
   color: var(--ink);
   cursor: pointer;
+  white-space: nowrap;
 }
 
 .filter-toggle-label {
-  display: none;
+  display: inline;
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 .filter-group {
@@ -273,7 +330,7 @@ body.home .page {
 .filter-toggle svg {
   width: 12px;
   height: 12px;
-  transition: transform 0.15s ease;
+  transition: transform 0.35s ease;
 }
 
 .filter-toggle[aria-expanded="true"] svg {
@@ -281,7 +338,7 @@ body.home .page {
 }
 
 .recipe-list {
-  margin: 0;
+  margin: 12px 0 0;
   padding: 0;
   list-style: none;
   background: transparent;
@@ -372,23 +429,6 @@ body.home .page {
   font-family: var(--serif);
 }
 
-@media (max-width: 900px) {
-  .home-toolbar {
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-  .search-bar {
-    width: 100%;
-  }
-
-  .filter-bar,
-  .chip-list-filters,
-  .chip-list-more {
-    justify-content: flex-start;
-  }
-}
-
 @media (max-width: 700px) {
   body.home::before {
     margin-top: 24px;
@@ -420,9 +460,10 @@ body.home .page {
 
   .home-toolbar {
     display: grid;
-    grid-template-columns: 32px 1fr;
+    grid-template-columns: 32px 1px 1fr 1px auto;
     align-items: center;
     gap: 0;
+    min-height: 0;
     padding: 16px 0;
   }
 
@@ -431,8 +472,16 @@ body.home .page {
     grid-row: 1;
     width: 32px;
     height: 32px;
+    margin-right: 0;
     padding: 0;
     justify-content: center;
+  }
+
+  .home-toolbar > .toolbar-rule {
+    grid-column: 2;
+    grid-row: 1;
+    height: 32px;
+    align-self: center;
   }
 
   .search-field {
@@ -449,27 +498,15 @@ body.home .page {
     display: contents;
   }
 
+  .filter-bar .toolbar-rule {
+    grid-column: 4;
+    grid-row: 1;
+    height: 32px;
+    align-self: center;
+  }
+
   .filter-tags {
-    display: grid;
-    grid-template-rows: 0fr;
-    grid-column: 1 / -1;
-    grid-row: 2;
     width: 100%;
-    overflow: hidden;
-    visibility: hidden;
-    transition: grid-template-rows 0.35s ease, visibility 0s linear 0.35s;
-  }
-
-  .chip-list-filters {
-    display: none;
-  }
-
-  .chip-list-more,
-  .chip-list-more[hidden] {
-    display: block;
-    width: 100%;
-    min-height: 0;
-    overflow: hidden;
   }
 
   .filter-groups {
@@ -490,11 +527,12 @@ body.home .page {
   }
 
   .filter-toggle {
-    grid-column: 2;
+    grid-column: 5;
     grid-row: 1;
     justify-self: end;
     width: auto;
     height: 32px;
+    margin-left: 12px;
     padding: 0;
     white-space: nowrap;
   }
@@ -514,6 +552,11 @@ body.home .page {
 
   .home-toolbar.is-search-open {
     grid-template-columns: 1fr;
+  }
+
+  .home-toolbar.is-search-open .toolbar-rule,
+  .home-toolbar.is-search-open .filter-bar {
+    display: none;
   }
 
   .home-toolbar.is-search-open .search-bar {
@@ -537,12 +580,6 @@ body.home .page {
     display: none;
   }
 
-  .home-toolbar.is-categories-open .filter-tags {
-    grid-template-rows: 1fr;
-    visibility: visible;
-    transition: grid-template-rows 0.35s ease, visibility 0s;
-  }
-
   .chip-list-more .filter-sep {
     display: none;
   }
@@ -561,9 +598,9 @@ body.home .page {
   }
 }
 
-@media (max-width: 700px) and (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce) {
   .filter-tags,
-  .home-toolbar.is-categories-open .filter-tags,
+  .home-header.is-categories-open .filter-tags,
   .filter-toggle svg {
     transition: none;
   }

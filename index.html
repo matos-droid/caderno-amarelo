@@ -71,18 +71,16 @@
             </button>
             <button class="search-submit" type="submit">Buscar</button>
           </form>
+          <span class="toolbar-rule" aria-hidden="true"></span>
           <div class="filter-bar">
-            <div class="filter-tags">
-              <div id="filters" class="chip-list chip-list-filters" aria-label="Filtrar por categoria"></div>
-              <div id="filters-more" class="chip-list chip-list-more" hidden></div>
-            </div>
+            <span class="toolbar-rule" aria-hidden="true"></span>
             <button
               class="filter-toggle"
               id="filter-toggle"
               type="button"
               aria-expanded="false"
               aria-controls="filters-more"
-              aria-label="Mostrar mais categorias"
+              aria-label="Mostrar categorias"
             >
               <span class="filter-toggle-label">Categorias</span>
               <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true">
@@ -90,6 +88,10 @@
               </svg>
             </button>
           </div>
+        </div>
+        <div class="filter-tags">
+          <div id="filters" class="chip-list chip-list-filters" aria-label="Filtrar por categoria"></div>
+          <div id="filters-more" class="chip-list chip-list-more" hidden></div>
         </div>
       </header>
 

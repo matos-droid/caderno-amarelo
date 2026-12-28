@@ -32,8 +32,13 @@
     }, [])
   );
 
-  const featured = ["Pratos principais", "Acompanhamentos", "Molhos", "Sobremesas", "Arrozes"];
   const mealTypes = ["Pratos principais", "Acompanhamentos", "Lanches", "Molhos", "Sobremesas", "Arrozes", "Massas"];
+  const desktopGroups = [
+    ["Pratos principais", "Acompanhamentos", "Molhos", "Sobremesas", "Arrozes"],
+    ["Carnes", "Aves", "Peixes e frutos do mar"],
+    ["Assados", "Grelhados", "Fritos", "Salteados"],
+    ["Brasileira", "Italiana", "Peruana"],
+  ];
   const overflowGroups = [
     ["Lanches", "Massas"],
     ["Carnes", "Aves", "Peixes e frutos do mar"],
@@ -41,12 +46,6 @@
     ["Brasileira", "Italiana", "Peruana"],
   ];
   const mobileQuery = window.matchMedia("(max-width: 700px)");
-  const featuredVisible = featured.filter(function (category) {
-    return categories.indexOf(category) !== -1;
-  });
-  const overflow = categories.filter(function (category) {
-    return featuredVisible.indexOf(category) === -1;
-  });
 
   let activeCategory = "";
   let expanded = false;
@@ -146,20 +145,16 @@
     syncMobileChrome();
   });
 
-  document.querySelector(".filter-bar").addEventListener("click", function (event) {
+  document.querySelector(".home-header").addEventListener("click", function (event) {
     const button = event.target.closest("[data-category]");
     if (!button) return;
     const category = button.getAttribute("data-category");
-    activeCategory = activeCategory === category ? "" : category;
-    Array.prototype.forEach.call(document.querySelectorAll("[data-category]"), function (item) {
-      item.setAttribute("aria-pressed", item.getAttribute("data-category") === activeCategory ? "true" : "false");
-    });
-    if (!mobileQuery.matches && overflow.indexOf(activeCategory) !== -1) {
-      expanded = true;
-      syncExpanded();
-    }
+    activeCategory = category === activeCategory ? "" : category;
+    syncPressed();
     renderList();
   });
+
+  bindTabDrag(moreRoot);
 
   mobileQuery.addEventListener("change", function () {
     searchOpen = false;
@@ -184,11 +179,11 @@
     const searchWasOpen = toolbar.classList.contains("is-search-open");
     const categoriesWereOpen = toolbar.classList.contains("is-categories-open");
     const searchIsOpen = mobile && (searchOpen || searchInput.value.length > 0);
-    const categoriesAreOpen = mobile && expanded;
+    const categoriesAreOpen = expanded;
     toolbar.classList.toggle("is-search-open", searchIsOpen);
-    toolbar.classList.toggle("is-categories-open", categoriesAreOpen);
+    toolbar.classList.toggle("is-categories-open", mobile && expanded);
+    document.querySelector(".home-header").classList.toggle("is-categories-open", categoriesAreOpen);
     if (
-      mobile &&
       (searchWasOpen !== searchIsOpen || categoriesWereOpen !== categoriesAreOpen) &&
       typeof window.cadernoInkBusy === "function"
     ) {
@@ -198,16 +193,96 @@
   }
 
   function renderFilters() {
+    filtersRoot.innerHTML = "";
     if (mobileQuery.matches) {
-      filtersRoot.innerHTML = "";
       moreRoot.innerHTML = '<div class="filter-groups">' + groupedHtml(mobileGroups()) + "</div>";
     } else {
-      filtersRoot.innerHTML = featuredVisible.map(chipHtml).join("");
-      moreRoot.innerHTML = groupedOverflowHtml();
+      moreRoot.innerHTML = '<div class="filter-scroll">' + desktopTabsHtml() + "</div>";
     }
-    toggle.hidden = overflow.length === 0;
+    toggle.hidden = categories.length === 0;
     syncExpanded();
     syncPressed();
+  }
+
+  function desktopTabsHtml() {
+    const used = [];
+    const groups = desktopGroups
+      .map(function (group) {
+        return group.filter(function (category) {
+          if (categories.indexOf(category) === -1) return false;
+          used.push(category);
+          return true;
+        });
+      })
+      .filter(function (group) {
+        return group.length > 0;
+      });
+    const rest = categories.filter(function (category) {
+      return used.indexOf(category) === -1;
+    });
+    if (rest.length) groups.push(rest);
+    return (
+      allChipHtml() +
+      groups
+        .map(function (group) {
+          return group.map(chipHtml).join("");
+        })
+        .join('<span class="filter-sep" aria-hidden="true"></span>')
+    );
+  }
+
+  function allChipHtml() {
+    return (
+      '<button type="button" class="chip chip-category chip-filter" data-category="" aria-pressed="true">Todos</button>'
+    );
+  }
+
+  function bindTabDrag(root) {
+    let drag = null;
+    root.addEventListener("pointerdown", function (event) {
+      const scroller = event.target.closest(".filter-scroll");
+      if (!scroller || (event.pointerType === "mouse" && event.button !== 0)) return;
+      drag = {
+        scroller: scroller,
+        pointerId: event.pointerId,
+        startX: event.clientX,
+        startScroll: scroller.scrollLeft,
+        moved: false,
+      };
+    });
+    root.addEventListener("pointermove", function (event) {
+      if (!drag || event.pointerId !== drag.pointerId) return;
+      const delta = event.clientX - drag.startX;
+      if (!drag.moved && Math.abs(delta) < 5) return;
+      drag.moved = true;
+      drag.scroller.classList.add("is-dragging");
+      drag.scroller.scrollLeft = drag.startScroll - delta;
+      if (drag.scroller.setPointerCapture) drag.scroller.setPointerCapture(event.pointerId);
+    });
+    function endDrag(event) {
+      if (!drag || (event && event.pointerId !== drag.pointerId)) return;
+      const scroller = drag.scroller;
+      const moved = drag.moved;
+      drag = null;
+      scroller.classList.remove("is-dragging");
+      if (!moved) return;
+      scroller.dataset.dragged = "1";
+      window.setTimeout(function () {
+        delete scroller.dataset.dragged;
+      }, 0);
+    }
+    root.addEventListener("pointerup", endDrag);
+    root.addEventListener("pointercancel", endDrag);
+    root.addEventListener(
+      "click",
+      function (event) {
+        const scroller = event.target.closest(".filter-scroll");
+        if (!scroller || scroller.dataset.dragged !== "1") return;
+        event.preventDefault();
+        event.stopPropagation();
+      },
+      true
+    );
   }
 
   function mobileGroups() {
@@ -233,7 +308,9 @@
 
   function syncPressed() {
     Array.prototype.forEach.call(document.querySelectorAll("[data-category]"), function (item) {
-      item.setAttribute("aria-pressed", item.getAttribute("data-category") === activeCategory ? "true" : "false");
+      const category = item.getAttribute("data-category");
+      const pressed = category === "" ? activeCategory === "" : category === activeCategory;
+      item.setAttribute("aria-pressed", pressed ? "true" : "false");
     });
   }
 
@@ -273,9 +350,9 @@
   }
 
   function syncExpanded() {
-    moreRoot.hidden = mobileQuery.matches ? false : !expanded;
+    moreRoot.hidden = false;
     toggle.setAttribute("aria-expanded", expanded ? "true" : "false");
-    toggle.setAttribute("aria-label", expanded ? "Mostrar menos categorias" : "Mostrar mais categorias");
+    toggle.setAttribute("aria-label", expanded ? "Ocultar categorias" : "Mostrar categorias");
   }
 
   function renderList() {
