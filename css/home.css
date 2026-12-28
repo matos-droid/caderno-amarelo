@@ -272,7 +272,7 @@ body.home .page {
   z-index: 1;
   display: flex;
   align-items: flex-end;
-  gap: 6px;
+  gap: 4px;
   padding: 10px var(--page-x) 0;
   overflow-x: auto;
   overflow-y: hidden;
@@ -295,11 +295,17 @@ body.home .page {
   z-index: 1;
   flex: 0 0 auto;
   margin-bottom: -1px;
+  border-color: #846f3c;
+  border-bottom-color: var(--ink);
   background: var(--paper);
+  color: #846f3c;
 }
 
 .filter-scroll .chip[aria-pressed="true"] {
-  border-bottom-color: var(--ink);
+  border-color: var(--ink);
+  border-bottom-color: transparent;
+  background: var(--paper);
+  color: var(--ink);
 }
 
 .filter-sep {
@@ -309,6 +315,14 @@ body.home .page {
   flex: 0 0 auto;
   background: var(--ink);
   clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+}
+
+.filter-scroll .filter-sep {
+  align-self: center;
+  width: 4px;
+  height: 4px;
+  margin: 0 0 1px;
+  background: #846f3c;
 }
 
 .chip-filter {
