@@ -18,7 +18,7 @@
   }
 
   function bottomInset() {
-    return window.matchMedia("(max-width: 700px)").matches ? 16 : 23;
+    return window.matchMedia("(max-width: 700px)").matches ? 24 : 40;
   }
 
   function readFinalPadding() {
