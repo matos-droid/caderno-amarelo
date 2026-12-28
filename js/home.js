@@ -84,7 +84,7 @@
     syncSearchClear();
     syncMobileChrome();
     renderList();
-    searchInput.focus();
+    searchInput.focus({ preventScroll: true });
   }
 
   searchInput.addEventListener("input", function () {
@@ -110,7 +110,7 @@
         return;
       }
       if (!searchInput.value) {
-        searchInput.focus();
+        searchInput.focus({ preventScroll: true });
         return;
       }
       clearSearch();
@@ -173,7 +173,7 @@
     expanded = false;
     syncExpanded();
     syncMobileChrome();
-    searchInput.focus();
+    searchInput.focus({ preventScroll: true });
   }
 
   function syncMobileChrome() {

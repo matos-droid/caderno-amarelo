@@ -417,4 +417,28 @@ html.page-enter-back::after {
     padding: 5px 10px 4px;
     font-size: 11px;
   }
+
+  /* Body filters are the costly pass on a phone: every list row, chip, and recipe line. */
+  html.ink-ready .back-link,
+  html.ink-ready .subtitle,
+  html.ink-ready .servings,
+  html.ink-ready .ingredients li,
+  html.ink-ready .ingredients-subtitle,
+  html.ink-ready .method li,
+  html.ink-ready .notes,
+  html.ink-ready .chip,
+  html.ink-ready .recipe-list a,
+  html.ink-ready .search-bar,
+  html.ink-ready .filter-toggle-label,
+  html.ink-ready .shop-toggle,
+  html.ink-ready .empty,
+  html.ink-ready .hand-note,
+  html.ink-ready .wake-label,
+  html.ink-ready .patterns-lead,
+  html.ink-ready .patterns-note,
+  html.ink-ready .swatch-name,
+  html.ink-ready .swatch-value,
+  html.ink-ready .swatch-use {
+    filter: none;
+  }
 }
