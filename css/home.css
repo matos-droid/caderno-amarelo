@@ -263,7 +263,7 @@ body.home .page {
   left: 0;
   z-index: 0;
   height: 1px;
-  background: var(--ink);
+  background: #010403;
   pointer-events: none;
 }
 
@@ -294,18 +294,19 @@ body.home .page {
   position: relative;
   z-index: 1;
   flex: 0 0 auto;
-  margin-bottom: -1px;
+  margin-bottom: 0;
   border-color: #846f3c;
-  border-bottom-color: var(--ink);
   background: var(--paper);
   color: #846f3c;
 }
 
 .filter-scroll .chip[aria-pressed="true"] {
-  border-color: var(--ink);
+  border-color: #010403;
   border-bottom-color: transparent;
   background: var(--paper);
-  color: var(--ink);
+  color: #010403;
+  margin-bottom: -1px;
+  padding-bottom: 3px;
 }
 
 .filter-sep {

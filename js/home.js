@@ -34,7 +34,7 @@
 
   const mealTypes = ["Pratos principais", "Acompanhamentos", "Lanches", "Molhos", "Sobremesas", "Arrozes", "Massas"];
   const desktopGroups = [
-    ["Pratos principais", "Acompanhamentos", "Molhos", "Sobremesas", "Arrozes"],
+    ["Pratos principais", "Acompanhamentos", "Lanches", "Molhos", "Sobremesas", "Arrozes", "Massas", "Sopas e caldos", "Saladas"],
     ["Carnes", "Aves", "Peixes e frutos do mar"],
     ["Assados", "Grelhados", "Fritos", "Salteados"],
     ["Brasileira", "Italiana", "Peruana"],
