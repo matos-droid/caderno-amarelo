@@ -42,12 +42,13 @@ body[data-recipe] .page {
   height: 28px;
   max-height: 28px;
   padding: 0;
-  border: 1.5px solid var(--ink);
+  border: 1.5px solid #edd08b;
   border-radius: 999px;
   background: transparent;
-  color: var(--ink);
+  color: #edd08b;
   cursor: pointer;
   flex: 0 0 auto;
+  isolation: isolate;
 }
 
 .wake-switch-thumb {
@@ -57,9 +58,9 @@ body[data-recipe] .page {
   box-sizing: border-box;
   width: 20px;
   height: 20px;
-  border: 1.5px solid var(--ink);
+  border: 1.5px solid #edd08b;
   border-radius: 50%;
-  background: var(--paper);
+  background: #010403;
   transition: left 160ms ease, right 160ms ease, background-color 160ms ease, border-color 160ms ease;
 }
 
@@ -81,15 +82,27 @@ body[data-recipe] .page {
 }
 
 .wake-switch[aria-checked="true"] {
-  background: var(--ink);
-  color: var(--paper);
+  border-color: #edd08b;
+  background: #edd08b;
+  color: #010403;
+}
+
+.wake-switch[aria-checked="true"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: #edd08b;
+  filter: blur(8px);
+  pointer-events: none;
 }
 
 .wake-switch[aria-checked="true"] .wake-switch-thumb {
   left: auto;
   right: 2.5px;
-  border-color: var(--paper);
-  background: var(--paper);
+  border-color: #010403;
+  background: #010403;
 }
 
 .wake-switch[aria-checked="true"] .wake-switch-text {
@@ -102,12 +115,12 @@ body[data-recipe] .page {
 }
 
 .wake-switch:focus-visible {
-  outline: 2px solid var(--ink);
+  outline: 2px solid #edd08b;
   outline-offset: 3px;
 }
 
 .wake-label {
-  color: var(--ink);
+  color: #edd08b;
   font-family: var(--sans);
   font-size: 13px;
   font-weight: 600;
@@ -535,7 +548,7 @@ section h2 {
   box-sizing: border-box;
   height: var(--wake-footer-height);
   padding: 32px 24px;
-  background: #e0bc66;
+  background: #010403;
   pointer-events: auto;
 }
 
@@ -546,7 +559,7 @@ section h2 {
   right: 0;
   left: 0;
   height: 100vh;
-  background: #e0bc66;
+  background: #010403;
   pointer-events: none;
 }
 
