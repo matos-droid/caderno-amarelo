@@ -96,6 +96,13 @@ html.ink-ready h2 {
   filter: url(#ink-title);
 }
 
+@media (max-width: 700px) {
+  html.home-intro.ink-ready h1,
+  html.home-intro.ink-ready h2 {
+    filter: none;
+  }
+}
+
 html.ink-ready .back-link,
 html.ink-ready .subtitle,
 html.ink-ready .servings,
@@ -378,6 +385,12 @@ html.page-enter-back::after {
   }
   to {
     opacity: 0;
+  }
+}
+
+@media (max-width: 700px) and (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: none;
   }
 }
 

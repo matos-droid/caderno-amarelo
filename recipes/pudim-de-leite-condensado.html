@@ -21,7 +21,8 @@
           if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
           if (nav !== "forward" && nav !== "back") return;
           var root = document.documentElement;
-          if ("onpagereveal" in window) root.classList.add("page-nav-" + nav);
+          var mobile = window.matchMedia("(max-width: 700px)").matches;
+          if ("onpagereveal" in window && !mobile) root.classList.add("page-nav-" + nav);
           else root.classList.add("page-enter", "page-enter-" + nav);
         } catch (error) {}
       })();

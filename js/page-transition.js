@@ -1,8 +1,13 @@
 (function () {
   var root = document.documentElement;
   var motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var mobileQuery = window.matchMedia("(max-width: 700px)");
   var crossDoc = "onpagereveal" in window;
   var leaving = false;
+
+  function crossDocNav() {
+    return crossDoc && !mobileQuery.matches;
+  }
 
   function reducedMotion() {
     return motionQuery.matches;
@@ -56,7 +61,7 @@
       window.location.href = href;
       return;
     }
-    if (crossDoc) {
+    if (crossDocNav()) {
       remember(kind);
       window.location.href = href;
       return;
@@ -76,7 +81,7 @@
     if (!((onHome && kind === "forward") || (onRecipe && kind === "back"))) return;
 
     remember(kind);
-    if (crossDoc) return;
+    if (crossDocNav()) return;
     event.preventDefault();
     leave(link.href, kind);
   });
@@ -95,7 +100,7 @@
 
   function applyNavClass(kind) {
     if (kind !== "forward" && kind !== "back") return;
-    if ("onpagereveal" in window) root.classList.add("page-nav-" + kind);
+    if (crossDocNav()) root.classList.add("page-nav-" + kind);
     else root.classList.add("page-enter", "page-enter-" + kind);
   }
 
@@ -142,8 +147,8 @@
     if (kind !== "forward" && kind !== "back") kind = kindFromHistory(event);
     if (kind !== "forward" && kind !== "back") return;
     remember(kind);
-    if (!event.viewTransition) {
-      clearMotion();
+    if (!event.viewTransition || !crossDocNav()) {
+      if (!mobileQuery.matches) clearMotion();
       return;
     }
     try {
@@ -165,8 +170,8 @@
       if (kind === "forward" || kind === "back") sessionStorage.removeItem("cadernoNav");
     } catch (error) {}
     if (kind === "forward" || kind === "back") applyNavClass(kind);
-    if (!event.viewTransition) {
-      clearMotion();
+    if (!event.viewTransition || !crossDocNav()) {
+      if (!mobileQuery.matches) clearMotion();
       return;
     }
     root.classList.remove("page-enter", "page-enter-forward", "page-enter-back");
