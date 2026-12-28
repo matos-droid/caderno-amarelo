@@ -1,12 +1,11 @@
 (function () {
   var root = document.documentElement;
   var motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-  var mobileQuery = window.matchMedia("(max-width: 700px)");
   var crossDoc = "onpagereveal" in window;
   var leaving = false;
 
   function crossDocNav() {
-    return crossDoc && !mobileQuery.matches;
+    return crossDoc;
   }
 
   function reducedMotion() {
@@ -148,7 +147,6 @@
     if (kind !== "forward" && kind !== "back") return;
     remember(kind);
     if (!event.viewTransition || !crossDocNav()) {
-      if (!mobileQuery.matches) clearMotion();
       return;
     }
     try {
@@ -171,7 +169,6 @@
     } catch (error) {}
     if (kind === "forward" || kind === "back") applyNavClass(kind);
     if (!event.viewTransition || !crossDocNav()) {
-      if (!mobileQuery.matches) clearMotion();
       return;
     }
     root.classList.remove("page-enter", "page-enter-forward", "page-enter-back");
