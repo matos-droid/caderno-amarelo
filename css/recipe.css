@@ -15,13 +15,24 @@ body[data-recipe] .page {
 }
 
 .kicker-row {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
   min-height: 40px;
   padding: 12px 0 11px;
-  border-bottom: 1px solid var(--ink);
+}
+
+.kicker-row::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: -3px;
+  left: 0;
+  height: 6px;
+  background: linear-gradient(var(--ink), var(--ink)) center / 100% 1px no-repeat;
+  pointer-events: none;
 }
 
 .wake-control {
@@ -168,8 +179,18 @@ body[data-recipe] .page {
 
 .recipe-rule span {
   display: block;
-  height: 1px;
-  background: var(--ink);
+  height: 6px;
+  margin: -2.5px 0;
+  background: linear-gradient(var(--ink), var(--ink)) center / 100% 1px no-repeat;
+}
+
+html.ink-ready .method ol > li {
+  background-image: var(--ink-rule-gold);
+  background-size: 100% 6px;
+}
+
+html.ink-ready .method ol > li:last-child {
+  background-image: none;
 }
 
 .ingredients-head {
@@ -363,13 +384,24 @@ section h2 {
 }
 
 .ingredients li {
+  position: relative;
   padding: 5.7px 0;
-  border-bottom: 1px solid var(--divider);
   transition: color 220ms ease;
 }
 
-.ingredients li:last-child {
-  border-bottom: 0;
+.ingredients li::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: -3px;
+  left: 0;
+  height: 6px;
+  background: linear-gradient(var(--divider), var(--divider)) center / 100% 1px no-repeat;
+  pointer-events: none;
+}
+
+.ingredients li:last-child::after {
+  display: none;
 }
 
 .ingredients-subtitle {
@@ -402,8 +434,19 @@ section h2 {
 }
 
 .method {
+  position: relative;
   margin-bottom: 12px;
-  border-bottom: 1px solid var(--ink);
+}
+
+.method::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: -3px;
+  left: 0;
+  height: 6px;
+  background: linear-gradient(var(--ink), var(--ink)) center / 100% 1px no-repeat;
+  pointer-events: none;
 }
 
 .method ol {
@@ -416,7 +459,10 @@ section h2 {
 .method ol > li {
   position: relative;
   padding: 14px 0 14px calc(var(--step-circle) + var(--step-gap));
-  border-bottom: 1px solid var(--divider);
+  background-image: linear-gradient(var(--divider), var(--divider));
+  background-repeat: no-repeat;
+  background-position: left bottom;
+  background-size: 100% 1px;
   counter-increment: method-step;
 }
 
@@ -459,7 +505,7 @@ section h2 {
 
 .method ol > li:last-child {
   padding-bottom: 0;
-  border-bottom: 0;
+  background-image: none;
 }
 
 .method ol > li:not(:first-child)::before,
@@ -689,7 +735,17 @@ section h2 {
     line-height: var(--method-line);
     margin-bottom: 0;
     padding-bottom: 0;
-    border-top: 1px solid var(--ink);
+  }
+
+  .method::before {
+    content: "";
+    position: absolute;
+    top: -3px;
+    right: 0;
+    left: 0;
+    height: 6px;
+    background: linear-gradient(var(--ink), var(--ink)) center / 100% 1px no-repeat;
+    pointer-events: none;
   }
 
   .method ol > li:last-child {
