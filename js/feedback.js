@@ -16,7 +16,9 @@
 
   var footer = document.querySelector(".wake-footer");
   if (!footer) return;
-  footer.appendChild(openButton);
+  var wakeControl = footer.querySelector(".wake-control");
+  if (wakeControl) footer.insertBefore(openButton, wakeControl);
+  else footer.appendChild(openButton);
 
   var layer = document.createElement("div");
   layer.className = "feedback-layer";
